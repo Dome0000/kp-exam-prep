@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 217 35% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 217 35% 15%;
+    --primary: 214 52% 25%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 214 25% 93%;
+    --secondary-foreground: 214 52% 22%;
+    --muted: 40 18% 93%;
+    --muted-foreground: 215 18% 40%;
+    --accent: 38 78% 52%;
+    --accent-foreground: 217 35% 14%;
+    --success: 152 62% 31%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 88% 40%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 87%;
+    --input: 214 20% 84%;
+    --ring: 214 52% 32%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 218 32% 10%;
+    --foreground: 40 20% 94%;
+    --card: 218 28% 14%;
+    --card-foreground: 40 20% 94%;
+    --primary: 210 72% 62%;
+    --primary-foreground: 218 35% 11%;
+    --secondary: 217 24% 21%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 217 24% 18%;
+    --muted-foreground: 215 16% 68%;
+    --accent: 39 82% 58%;
+    --accent-foreground: 218 35% 11%;
+    --success: 152 55% 44%;
+    --success-foreground: 218 35% 10%;
+    --warning: 36 90% 54%;
+    --warning-foreground: 218 35% 10%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 22% 24%;
+    --input: 217 22% 26%;
+    --ring: 210 72% 62%;
+  }
+
+  html {
+    font-size: 16px;
+    font-family: 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[data-font-size='large'] {
+    font-size: 18px;
+  }
+
+  html[data-font-size='xlarge'] {
+    font-size: 20px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+.thai-prose {
+  line-height: 1.85;
+  word-break: break-word;
+}

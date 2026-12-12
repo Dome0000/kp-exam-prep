@@ -1,0 +1,51 @@
+name: แจ้งข้อสอบผิด / Report a wrong question
+description: แจ้งข้อผิดพลาดของโจทย์ ตัวเลือก เฉลย คำอธิบาย หรือการอ้างอิงมาตรากฎหมาย
+title: "[ข้อสอบผิด] "
+labels: ["content", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ขอบคุณที่ช่วยตรวจสอบความถูกต้องของคลังข้อสอบ **พร้อมสอบ ก.พ.**
+        กรุณากรอกข้อมูลด้านล่างให้ครบถ้วนเพื่อให้ทีมงานแก้ไขได้รวดเร็วที่สุด
+  - type: input
+    id: pack-id
+    attributes:
+      label: รหัสชุดข้อสอบ (Pack ID)
+      placeholder: เช่น pak-kor
+      value: pak-kor
+    validations:
+      required: true
+  - type: input
+    id: question-id
+    attributes:
+      label: รหัสข้อสอบ (Question ID) หรือข้อความโจทย์บางส่วน
+      placeholder: เช่น q-civ-04 หรือ "ตาม พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน..."
+    validations:
+      required: true
+  - type: dropdown
+    id: error-type
+    attributes:
+      label: ประเภทข้อผิดพลาด
+      options:
+        - เฉลยไม่ถูกต้อง
+        - อ้างอิงมาตรากฎหมายผิด / กฎหมายมีการแก้ไขเพิ่มเติมแล้ว
+        - โจทย์หรือตัวเลือกกำกวม / พิมพ์ผิด
+        - คำอธิบายไม่ชัดเจนหรือคำนวณผิด
+        - อื่น ๆ
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: รายละเอียดข้อผิดพลาดและข้อมูลที่ถูกต้อง
+      placeholder: อธิบายจุดที่ผิดและคำตอบหรือตัวบทกฎหมายที่ถูกต้อง
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: แหล่งอ้างอิง (ถ้ามี)
+      placeholder: เช่น พ.ร.บ. ... มาตรา ... หรือ URL ราชกิจจานุเบกษา / สำนักงาน ก.พ.
+    validations:
+      required: false

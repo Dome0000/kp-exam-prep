@@ -1,0 +1,793 @@
+[
+  {
+    "id": "q-eng-01",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-dialogue-1",
+    "passageOrder": 1,
+    "stem": "Choose the most appropriate expression to fill in blank (1) in the conversation.",
+    "choices": [
+      "What do you want from me",
+      "How may I assist you today",
+      "Where did you come from",
+      "Why are you here so early"
+    ],
+    "answer": 1,
+    "explanation": "ในบริบทศูนย์บริการประชาชนแบบเบ็ดเสร็จ (One-Stop Service Center) เจ้าหน้าที่ควรใช้สำนวนต้อนรับและสอบถามความประสงค์อย่างสุภาพเป็นทางการว่า 'How may I assist you today?' ซึ่งสอดคล้องกับคำตอบของนิดาที่แจ้งความประสงค์จะต่ออายุใบทะเบียนพาณิชย์",
+    "references": [],
+    "tags": [
+      "english",
+      "conversation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-02",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-dialogue-1",
+    "passageOrder": 2,
+    "stem": "Choose the most appropriate expression to fill in blank (2) in the conversation.",
+    "choices": [
+      "Could I see",
+      "Did you lose",
+      "Why didn't you bring",
+      "Do you sell"
+    ],
+    "answer": 0,
+    "explanation": "นิดาตอบว่า 'Yes, here they are.' (ค่ะ นี่ค่ะ) แสดงว่าเจ้าหน้าที่ต้องขอตรวจดูบัตรประจำตัวประชาชนและใบทะเบียนฉบับเดิมอย่างสุภาพ สำนวนที่เหมาะสมที่สุดคือ 'Could I see...?'",
+    "references": [],
+    "tags": [
+      "english",
+      "conversation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-03",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-dialogue-1",
+    "passageOrder": 3,
+    "stem": "Choose the most appropriate expression to fill in blank (3) in the conversation.",
+    "choices": [
+      "Please come back next month",
+      "You must leave the office immediately",
+      "Please have a seat in the waiting area",
+      "Do not talk to anyone here"
+    ],
+    "answer": 2,
+    "explanation": "เจ้าหน้าที่แจ้งว่าใช้เวลาประมาณ 20 นาทีในการตรวจสอบเอกสาร ดังนั้นข้อความที่ต่อเนื่องและสุภาพที่สุดคือเชิญผู้มารับบริการนั่งรอที่พื้นที่พักคอย ('Please have a seat in the waiting area')",
+    "references": [],
+    "tags": [
+      "english",
+      "conversation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-04",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Somsak: Would you mind reviewing the draft agenda before the meeting?\nPim: ________________",
+    "choices": [
+      "Not at all. I will send my comments by noon.",
+      "Yes, I would love to mind it.",
+      "Never mind, I forgot the meeting.",
+      "You're welcome to review it yourself."
+    ],
+    "answer": 0,
+    "explanation": "คำถามขึ้นต้นด้วย 'Would you mind + V-ing...?' แปลว่า 'คุณจะรังเกียจไหมหากจะช่วย...' เมื่อผู้ตอบยินดีทำให้ ต้องตอบเชิงปฏิเสธว่า 'Not at all.' (ไม่รังเกียจเลย) ตามด้วยประโยคยืนยันความช่วยเหลือ",
+    "references": [],
+    "tags": [
+      "english",
+      "conversation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-05",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Caller: Good afternoon. May I speak to Mr. Anan in the Finance Division, please?\nReceptionist: I'm sorry, he is in a meeting right now. ________________",
+    "choices": [
+      "Would you like to leave a message?",
+      "Why don't you call somebody else?",
+      "He never answers phone calls.",
+      "You called the wrong building."
+    ],
+    "answer": 0,
+    "explanation": "ในมารยาทการรับโทรศัพท์สำนักงาน เมื่อผู้ที่ติดต่อขอสายไม่สะดวกรับสาย พนักงานต้อนรับควรเสนอรับฝากข้อความอย่างสุภาพด้วยสำนวน 'Would you like to leave a message?'",
+    "references": [],
+    "tags": [
+      "english",
+      "conversation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-06",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Attendance at the ethics orientation is _______ for all newly appointed civil servants; no exemptions are permitted.",
+    "choices": [
+      "optional",
+      "mandatory",
+      "temporary",
+      "hesitant"
+    ],
+    "answer": 1,
+    "explanation": "บริบทท้ายประโยคระบุว่า 'no exemptions are permitted' (ไม่อนุญาตให้มีการยกเว้น) แสดงว่าการเข้าร่วมปฐมนิเทศเป็นข้อบังคับ คำที่ตรงความหมายคือ mandatory (จำเป็น/บังคับ) ส่วน optional แปลว่าไม่บังคับ",
+    "references": [],
+    "tags": [
+      "english",
+      "vocabulary"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-07",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The ministry plans to _______ a larger share of next year's budget to rural healthcare clinics.",
+    "choices": [
+      "allocate",
+      "hesitate",
+      "complain",
+      "interrupt"
+    ],
+    "answer": 0,
+    "explanation": "ประโยคกล่าวถึงแผนการ 'จัดสรร' สัดส่วนงบประมาณปีหน้าให้คลินิกสาธารณสุขชนบทมากขึ้น คำกริยาที่ใช้คู่กับงบประมาณ (budget) คือ allocate (จัดสรรปันส่วน)",
+    "references": [],
+    "tags": [
+      "english",
+      "vocabulary"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-08",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Because the director is attending an international summit, the quarterly review meeting has been _______ until next Wednesday.",
+    "choices": [
+      "celebrated",
+      "postponed",
+      "translated",
+      "invented"
+    ],
+    "answer": 1,
+    "explanation": "เนื่องจากผู้อำนวยการไปร่วมประชุมสุดยอดนานาชาติ การประชุมทบทวนประจำไตรมาสจึงถูก 'เลื่อนออกไป' จนถึงวันพุธหน้า คำที่ถูกต้องคือ postponed (เลื่อนกำหนดการ)",
+    "references": [],
+    "tags": [
+      "english",
+      "vocabulary"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-09",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "To build public trust, procurement procedures must be completely _______ and open to independent auditing.",
+    "choices": [
+      "transparent",
+      "fragile",
+      "crowded",
+      "reluctant"
+    ],
+    "answer": 0,
+    "explanation": "บริบท 'build public trust' (สร้างความเชื่อมั่นแก่สาธารณชน) และ 'open to independent auditing' (เปิดให้ตรวจสอบอย่างอิสระ) สอดคล้องกับคำว่า transparent ซึ่งแปลว่า โปร่งใส ตรวจสอบได้",
+    "references": [],
+    "tags": [
+      "english",
+      "vocabulary"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-10",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Candidates with a bachelor's degree in any field are _______ to apply for this administrative position.",
+    "choices": [
+      "eligible",
+      "edible",
+      "illegible",
+      "negligent"
+    ],
+    "answer": 0,
+    "explanation": "สำนวน 'be eligible to + V.inf' หมายถึง มีคุณสมบัติครบถ้วนหรือมีสิทธิสมัคร ส่วน edible แปลว่ากินได้, illegible แปลว่าอ่านลายมือไม่ออก, และ negligent แปลว่าประมาทเลินเล่อ",
+    "references": [],
+    "tags": [
+      "english",
+      "vocabulary"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-11",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The list of approved training workshops _______ posted on the department's intranet every Monday.",
+    "choices": [
+      "is",
+      "are",
+      "were",
+      "have been"
+    ],
+    "answer": 0,
+    "explanation": "หลัก Subject-Verb Agreement: ประธานแท้จริงของประโยคคือ 'The list' (เอกพจน์) ไม่ใช่ 'workshops' ซึ่งเป็นส่วนขยายหลัง of และมีคำบอกเวลา 'every Monday' จึงใช้ Present Simple Passive เอกพจน์คือ 'is'",
+    "references": [],
+    "tags": [
+      "english",
+      "grammar"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-12",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "_______ the tight deadline, the research team submitted a thorough and accurate report on time.",
+    "choices": [
+      "Although",
+      "Because",
+      "Despite",
+      "However"
+    ],
+    "answer": 2,
+    "explanation": "ข้อความหลังช่องว่างคือ 'the tight deadline' ซึ่งเป็นนามวลี (ไม่มีประธานและกริยา) และมีความหมายขัดแย้งกับประโยคหลัก จึงต้องใช้คำบุพบทแสดงความขัดแย้งคือ Despite (ตัด Although เพราะต้องตามด้วยประโยค S+V)",
+    "references": [],
+    "tags": [
+      "english",
+      "grammar"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-13",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "If the provincial office _______ the new online queue system earlier, waiting times would have been much shorter.",
+    "choices": [
+      "adopts",
+      "adopted",
+      "had adopted",
+      "will adopt"
+    ],
+    "answer": 2,
+    "explanation": "ประโยคหลักใช้ 'would have been' ซึ่งเป็นโครงสร้าง Conditional Sentence Type 3 (สมมติเรื่องที่ตรงข้ามความจริงในอดีต) ดังนั้นอนุประโยค If ต้องใช้ Past Perfect คือ 'had + V.3' (had adopted)",
+    "references": [],
+    "tags": [
+      "english",
+      "grammar"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-14",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Ms. Supaporn _______ in the Policy and Planning Bureau since she graduated from university in 2019.",
+    "choices": [
+      "works",
+      "has worked",
+      "worked",
+      "is working"
+    ],
+    "answer": 1,
+    "explanation": "มีคำเชื่อมบอกจุดเริ่มต้นเวลาในอดีตต่อเนื่องถึงปัจจุบันคือ 'since + Past Simple' (since she graduated... in 2019) จึงต้องใช้ Present Perfect Tense คือ 'has worked'",
+    "references": [],
+    "tags": [
+      "english",
+      "grammar"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-15",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Neither the regional managers nor the chief coordinator _______ informed about the venue change yet.",
+    "choices": [
+      "has been",
+      "have been",
+      "were",
+      "are"
+    ],
+    "answer": 0,
+    "explanation": "โครงสร้าง Neither A nor B ให้ผันกริยาตามประธานตัวที่ใกล้กริยามากที่สุด (B = 'the chief coordinator' ซึ่งเป็นเอกพจน์) และมีคำว่า 'yet' ที่ใช้กับ Present Perfect จึงต้องใช้รูป Passive เอกพจน์คือ 'has been'",
+    "references": [],
+    "tags": [
+      "english",
+      "grammar"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-16",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-1",
+    "passageOrder": 1,
+    "stem": "What is the main purpose of this memorandum?",
+    "choices": [
+      "To announce the permanent closure of front-desk public counters",
+      "To introduce a six-month flexible remote work pilot program",
+      "To recruit new full-time employees for the HR division",
+      "To change daily office hours from Monday through Friday"
+    ],
+    "answer": 1,
+    "explanation": "หัวเรื่อง (Subject) และย่อหน้าแรกระบุชัดเจนว่าบันทึกข้อความนี้จัดทำขึ้นเพื่อแจ้งโครงการนำร่องการทำงานแบบยืดหยุ่น (Six-Month Pilot of Flexible Working Hours) ที่อนุญาตให้ทำงานทางไกลได้สูงสุดสัปดาห์ละ 2 วัน",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-17",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-1",
+    "passageOrder": 2,
+    "stem": "According to the memo, how many days per week may eligible staff work remotely during the pilot?",
+    "choices": [
+      "Up to one day per week",
+      "Up to two days per week",
+      "Up to three days per week",
+      "Five days per week"
+    ],
+    "answer": 1,
+    "explanation": "ย่อหน้าแรกระบุตรงตัวว่า '...allowing eligible full-time employees to work remotely up to two days per week.' (อนุญาตให้ทำงานทางไกลได้ไม่เกิน 2 วันต่อสัปดาห์)",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-18",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-1",
+    "passageOrder": 3,
+    "stem": "What must interested employees do by April 25?",
+    "choices": [
+      "Submit a proposed weekly schedule to their direct supervisor",
+      "Attend a mandatory workshop hosted by the HR committee",
+      "Complete a citizen satisfaction survey online",
+      "Transfer to a front-desk public counter position"
+    ],
+    "answer": 0,
+    "explanation": "ย่อหน้าที่สองระบุว่า 'Employees who wish to participate must submit a proposed weekly schedule to their direct supervisor no later than April 25.'",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-19",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 2,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-1",
+    "passageOrder": 4,
+    "stem": "What special requirement applies to front-desk public counter staff?",
+    "choices": [
+      "They are strictly forbidden from joining the pilot program.",
+      "They must work overtime on weekends to compensate.",
+      "They must coordinate shifts to ensure uninterrupted in-person service during office hours.",
+      "They must report directly to the Director of Human Resources every morning."
+    ],
+    "answer": 2,
+    "explanation": "บันทึกข้อความระบุว่าเจ้าหน้าที่ประจำเคาน์เตอร์บริการประชาชนต้องจัดตารางเวรร่วมกัน ('coordinate shifts') เพื่อให้มีการให้บริการต่อหน้าประชาชนอย่างครบถ้วนตลอดวันจันทร์ถึงวันศุกร์ เวลา 08:30–16:30 น.",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-20",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 2,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-1",
+    "passageOrder": 5,
+    "stem": "How will the department decide whether to make the policy permanent?",
+    "choices": [
+      "By holding a staff vote at the start of May",
+      "By reviewing productivity metrics and citizen satisfaction scores at the end of October",
+      "By calculating office electricity savings alone",
+      "By following a mandatory order from the national parliament"
+    ],
+    "answer": 1,
+    "explanation": "ประโยคสุดท้ายระบุว่าสิ้นเดือนตุลาคม คณะกรรมการฝ่ายทรัพยากรบุคคลจะประเมินตัวชี้วัดผลิตภาพและคะแนนความพึงพอใจของประชาชน ('evaluate productivity metrics and citizen satisfaction scores') ก่อนตัดสินใจกำหนดเป็นนโยบายถาวร",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-21",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-2",
+    "passageOrder": 1,
+    "stem": "Why are Asian city planners increasingly creating 'pocket parks'?",
+    "choices": [
+      "Large plots of land for traditional parks have become scarce and costly.",
+      "Urban residents no longer enjoy visiting traditional public parks.",
+      "Basketball courts have been banned in densely populated neighborhoods.",
+      "City populations across Asia are shrinking rapidly."
+    ],
+    "answer": 0,
+    "explanation": "ย่อหน้าแรกอธิบายว่าเมื่อประชากรเมืองขยายตัวรวดเร็ว ที่ดินแปลงใหญ่สำหรับสร้างสวนสาธารณะแบบดั้งเดิมจึงหายากและมีราคาแพง ('scarce and expensive') นักผังเมืองจึงปรับพื้นที่ว่างขนาดเล็กเป็นสวนขนาดย่อม",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-22",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 1,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-2",
+    "passageOrder": 2,
+    "stem": "According to the article, how can pocket parks affect afternoon street temperatures?",
+    "choices": [
+      "They have no measurable impact on surrounding temperatures.",
+      "They can reduce surrounding street temperatures by up to two degrees Celsius.",
+      "They increase street humidity by more than twenty percent.",
+      "They only cool indoor buildings located above the parks."
+    ],
+    "answer": 1,
+    "explanation": "ย่อหน้าที่สองระบุว่าที่นั่งใต้ร่มเงาและต้นไม้พื้นถิ่นช่วยลดอุณหภูมิถนนโดยรอบในช่วงบ่ายที่อากาศร้อนจัดได้สูงถึง 2 องศาเซลเซียส ('lower surrounding street temperatures by up to two degrees Celsius')",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-23",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 2,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-2",
+    "passageOrder": 3,
+    "stem": "What health-related benefit is associated with living within a five-minute walk of a green space?",
+    "choices": [
+      "Lower healthcare insurance premiums for all families",
+      "Higher daily physical activity and lower perceived stress",
+      "Complete immunity to seasonal respiratory illnesses",
+      "Longer working hours for neighborhood residents"
+    ],
+    "answer": 1,
+    "explanation": "บทความระบุว่าย่านที่อยู่อาศัยที่เดินถึงพื้นที่สีเขียวได้ภายใน 5 นาทีมีระดับกิจกรรมทางกายประจำวันสูงขึ้นและมีความเครียดที่รับรู้ได้ต่ำลง ('higher levels of daily physical activity and lower perceived stress')",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-24",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 2,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-2",
+    "passageOrder": 4,
+    "stem": "In paragraph 2, the word 'modest' is closest in meaning to _______.",
+    "choices": [
+      "enormous",
+      "small",
+      "expensive",
+      "permanent"
+    ],
+    "answer": 1,
+    "explanation": "ประโยคว่า 'Despite their modest size, research indicates that pocket parks yield measurable public benefits.' ใช้คำเชื่อมขัดแย้ง Despite เพื่อสื่อว่าแม้สวนจะมีขนาด 'เล็ก/ย่อมเยา' แต่ให้ประโยชน์ชัดเจน ดังนั้น modest จึงใกล้เคียงกับ small มากที่สุด",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-25",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "อ่านเพื่อความเข้าใจ",
+    "difficulty": 3,
+    "type": "passage-group",
+    "passageGroupId": "pg-en-passage-2",
+    "passageOrder": 5,
+    "stem": "What warning do city planners give regarding the success of pocket parks?",
+    "choices": [
+      "They should only be constructed on private residential rooftops.",
+      "They must replace all major roadways in metropolitan areas.",
+      "They require local community involvement in design and ongoing maintenance.",
+      "They should remain closed to the public during afternoon hours."
+    ],
+    "answer": 2,
+    "explanation": "ประโยคสุดท้ายของบทความเตือนว่าสวนขนาดย่อมจะประสบความสำเร็จก็ต่อเมื่อชุมชนท้องถิ่นมีส่วนร่วมในการออกแบบและดูแลรักษาอย่างต่อเนื่อง ('participate in their design and ongoing maintenance') มิฉะนั้นพื้นที่ที่มืดหรือถูกปล่อยปละละเลยจะเสียความเชื่อมั่นจากประชาชน",
+    "references": [],
+    "tags": [
+      "english",
+      "reading-en"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-26",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "บทสนทนาทางการ",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Colleague: Thank you so much for helping me prepare the annual presentation.\nYou: ________________",
+    "choices": [
+      "Don't mention it. I'm glad I could help.",
+      "Yes, you owe me a big favor.",
+      "I didn't want to do it anyway.",
+      "Never ask me again next year."
+    ],
+    "answer": 0,
+    "explanation": "เมื่อเพื่อนร่วมงานกล่าวขอบคุณอย่างสุภาพ สำนวนตอบรับที่เป็นธรรมชาติและเป็นมิตรในที่ทำงานคือ 'Don't mention it. I'm glad I could help.' (ไม่เป็นไรเลย ยินดีที่ได้ช่วย)",
+    "references": [],
+    "tags": ["english", "conversation"],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-27",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The provincial administration will _______ the new digital tax platform starting next quarter.",
+    "choices": [
+      "implement",
+      "hesitate",
+      "apologize",
+      "exaggerate"
+    ],
+    "answer": 0,
+    "explanation": "บริบทหมายถึงหน่วยงานจะ 'นำระบบภาษีอิเล็กทรอนิกส์ใหม่ไปปฏิบัติจริง' ตั้งแต่ไตรมาสหน้า คำกริยาที่ตรงความหมายคือ implement (นำไปปฏิบัติ/บังคับใช้)",
+    "references": [],
+    "tags": ["english", "vocabulary"],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-28",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "คำศัพท์ตามบริบท",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Because of severe flooding in three districts, emergency supplies were distributed _______ to affected households.",
+    "choices": [
+      "promptly",
+      "carelessly",
+      "rarely",
+      "reluctantly"
+    ],
+    "answer": 0,
+    "explanation": "ในสถานการณ์อุทกภัยรุนแรง สิ่งของบรรเทาทุกข์จำเป็นต้องแจกจ่ายอย่าง 'ทันท่วงที/รวดเร็ว' คำกริยาวิเศษณ์ที่ตรงความหมายคือ promptly",
+    "references": [],
+    "tags": ["english", "vocabulary"],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-29",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "All official documents _______ by the division chief before they are dispatched to external agencies.",
+    "choices": [
+      "must verify",
+      "must be verified",
+      "are verifying",
+      "have verified"
+    ],
+    "answer": 1,
+    "explanation": "ประธาน 'All official documents' เป็นผู้ถูกตรวจสอบ (Passive Voice) และตามหลัง Modal Verb 'must' จึงต้องใช้โครงสร้าง must + be + V.3 คือ 'must be verified'",
+    "references": [],
+    "tags": ["english", "grammar"],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-eng-30",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "โครงสร้างประโยค",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The committee recommended that every department _______ its cybersecurity guidelines annually.",
+    "choices": [
+      "reviews",
+      "reviewed",
+      "review",
+      "is reviewing"
+    ],
+    "answer": 2,
+    "explanation": "โครงสร้าง Subjunctive Mood หลังกริยาเสนอแนะ เช่น recommend / suggest / insist + that + ประธาน ต้องตามด้วยกริยารูปฐาน (V.infinitive ไม่ผันและไม่เติม s) แม้ประธานเป็นเอกพจน์ (every department) จึงใช้ 'review'",
+    "references": [],
+    "tags": ["english", "grammar"],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  }
+]

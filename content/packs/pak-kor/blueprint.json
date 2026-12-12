@@ -1,0 +1,171 @@
+{
+  "packId": "pak-kor",
+  "defaultLevelId": "bachelor",
+  "levels": [
+    {
+      "id": "bachelor",
+      "name": "ระดับปริญญาตรี",
+      "shortName": "ป.ตรี",
+      "description": "เกณฑ์ผ่านมาตรฐานตามประกาศสำนักงาน ก.พ. ต้องผ่านครบทุกวิชา (60% / 50% / 60%)",
+      "available": true,
+      "subjectPassThresholds": {
+        "analytical": 60,
+        "english": 50,
+        "civics": 60
+      }
+    },
+    {
+      "id": "master",
+      "name": "ระดับปริญญาโท",
+      "shortName": "ป.โท",
+      "description": "เกณฑ์ผ่านระดับปริญญาโท วิชาความสามารถในการคิดวิเคราะห์ต้องไม่ต่ำกว่าร้อยละ 65 (65% / 50% / 60%)",
+      "available": true,
+      "note": "ใช้คลังข้อสอบระดับปริญญาตรีร่วมกับเกณฑ์ผ่านระดับปริญญาโท",
+      "subjectPassThresholds": {
+        "analytical": 65,
+        "english": 50,
+        "civics": 60
+      }
+    },
+    {
+      "id": "diploma",
+      "name": "ระดับ ปวท./ปวส./อนุปริญญา",
+      "shortName": "ปวส.",
+      "description": "เกณฑ์ผ่าน 60% / 50% / 60%",
+      "available": false,
+      "note": "อยู่ระหว่างจัดทำชุดข้อสอบเฉพาะระดับ สามารถใช้ชุด ป.ตรี ฝึกแทนได้",
+      "subjectPassThresholds": {
+        "analytical": 60,
+        "english": 50,
+        "civics": 60
+      }
+    },
+    {
+      "id": "vocational",
+      "name": "ระดับ ปวช.",
+      "shortName": "ปวช.",
+      "description": "เกณฑ์ผ่าน 60% / 50% / 60%",
+      "available": false,
+      "note": "อยู่ระหว่างจัดทำชุดข้อสอบเฉพาะระดับ สามารถใช้ชุด ป.ตรี ฝึกแทนได้",
+      "subjectPassThresholds": {
+        "analytical": 60,
+        "english": 50,
+        "civics": 60
+      }
+    }
+  ],
+  "exams": [
+    {
+      "id": "official-full",
+      "name": "สอบเสมือนจริงเต็มรูปแบบ (ภาค ก. 100 ข้อ)",
+      "shortName": "เต็มรูปแบบ 100 ข้อ",
+      "description": "จำลองสอบตามโครงสร้างจริงของสำนักงาน ก.พ. ครบทั้ง 3 วิชา 100 ข้อ คะแนนเต็ม 200 คะแนน เวลา 3 ชั่วโมง",
+      "category": "official",
+      "timeLimitMinutes": 180,
+      "requiresAllSubjectsPass": true,
+      "subjects": [
+        {
+          "subjectId": "analytical",
+          "totalItems": 50,
+          "pointsPerItem": 2,
+          "topicDistribution": [
+            { "topicId": "number-series", "items": 8 },
+            { "topicId": "general-math", "items": 8 },
+            { "topicId": "data-table", "items": 5 },
+            { "topicId": "symbol-logic", "items": 5 },
+            { "topicId": "verbal-logic", "items": 6 },
+            { "topicId": "analogy-vocab", "items": 8 },
+            { "topicId": "thai-reading", "items": 10 }
+          ]
+        },
+        {
+          "subjectId": "english",
+          "totalItems": 25,
+          "pointsPerItem": 2,
+          "topicDistribution": [
+            { "topicId": "conversation", "items": 5 },
+            { "topicId": "vocabulary", "items": 5 },
+            { "topicId": "grammar", "items": 5 },
+            { "topicId": "reading-en", "items": 10 }
+          ]
+        },
+        {
+          "subjectId": "civics",
+          "totalItems": 25,
+          "pointsPerItem": 2,
+          "topicDistribution": [
+            { "topicId": "admin-org", "items": 5 },
+            { "topicId": "good-governance", "items": 5 },
+            { "topicId": "admin-procedure", "items": 5 },
+            { "topicId": "tort-liability", "items": 4 },
+            { "topicId": "ethics-criminal", "items": 6 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mini-mock",
+      "name": "มินิเทสต์รวม 3 วิชา (20 ข้อ)",
+      "shortName": "มินิเทสต์ 20 ข้อ",
+      "description": "แบบทดสอบกระชับสัดส่วนเดียวกับข้อสอบจริง (คิดวิเคราะห์ 10 ข้อ ภาษาอังกฤษ 5 ข้อ ข้าราชการที่ดี 5 ข้อ) เวลา 36 นาที",
+      "category": "mini",
+      "timeLimitMinutes": 36,
+      "requiresAllSubjectsPass": true,
+      "subjects": [
+        { "subjectId": "analytical", "totalItems": 10, "pointsPerItem": 2 },
+        { "subjectId": "english", "totalItems": 5, "pointsPerItem": 2 },
+        { "subjectId": "civics", "totalItems": 5, "pointsPerItem": 2 }
+      ]
+    },
+    {
+      "id": "placement",
+      "name": "แบบทดสอบวัดระดับพื้นฐาน (Placement Test 18 ข้อ)",
+      "shortName": "สอบวัดระดับ 18 ข้อ",
+      "description": "ประเมินพื้นฐานครบทั้ง 3 วิชา เพื่อค้นหา 3 หัวข้ออ่อนที่ควรเร่งปรับปรุงและจัดแผนการอ่านรายวัน",
+      "category": "placement",
+      "timeLimitMinutes": 25,
+      "requiresAllSubjectsPass": false,
+      "subjects": [
+        { "subjectId": "analytical", "totalItems": 8, "pointsPerItem": 2 },
+        { "subjectId": "english", "totalItems": 5, "pointsPerItem": 2 },
+        { "subjectId": "civics", "totalItems": 5, "pointsPerItem": 2 }
+      ]
+    },
+    {
+      "id": "subject-analytical",
+      "name": "สอบจับเวลาเฉพาะวิชา: ความสามารถในการคิดวิเคราะห์",
+      "shortName": "เฉพาะคิดวิเคราะห์",
+      "description": "ฝึกบริหารเวลาเฉพาะวิชาความสามารถในการคิดวิเคราะห์ 50 ข้อ เวลา 90 นาที",
+      "category": "subject",
+      "timeLimitMinutes": 90,
+      "requiresAllSubjectsPass": true,
+      "subjects": [
+        { "subjectId": "analytical", "totalItems": 50, "pointsPerItem": 2 }
+      ]
+    },
+    {
+      "id": "subject-english",
+      "name": "สอบจับเวลาเฉพาะวิชา: ภาษาอังกฤษ",
+      "shortName": "เฉพาะภาษาอังกฤษ",
+      "description": "ฝึกบริหารเวลาเฉพาะวิชาภาษาอังกฤษ 25 ข้อ เวลา 45 นาที",
+      "category": "subject",
+      "timeLimitMinutes": 45,
+      "requiresAllSubjectsPass": true,
+      "subjects": [
+        { "subjectId": "english", "totalItems": 25, "pointsPerItem": 2 }
+      ]
+    },
+    {
+      "id": "subject-civics",
+      "name": "สอบจับเวลาเฉพาะวิชา: ความรู้และลักษณะการเป็นข้าราชการที่ดี",
+      "shortName": "เฉพาะข้าราชการที่ดี",
+      "description": "ฝึกบริหารเวลาเฉพาะวิชากฎหมายและจริยธรรม 25 ข้อ เวลา 45 นาที",
+      "category": "subject",
+      "timeLimitMinutes": 45,
+      "requiresAllSubjectsPass": true,
+      "subjects": [
+        { "subjectId": "civics", "totalItems": 25, "pointsPerItem": 2 }
+      ]
+    }
+  ]
+}

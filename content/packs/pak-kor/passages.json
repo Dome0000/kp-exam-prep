@@ -1,0 +1,98 @@
+[
+  {
+    "id": "pg-table-budget",
+    "packId": "pak-kor",
+    "subject": "analytical",
+    "topic": "data-table",
+    "kind": "table",
+    "title": "ตารางงบประมาณพัฒนาโครงสร้างพื้นฐานดิจิทัลรายภูมิภาค (พ.ศ. 2566–2568)",
+    "instruction": "จงใช้ข้อมูลจากตารางต่อไปนี้ในการตอบคำถาม",
+    "tableData": {
+      "caption": "งบประมาณที่จัดสรรให้แก่ 4 ภูมิภาค (หน่วย: ล้านบาท)",
+      "unit": "ล้านบาท",
+      "headers": ["ภูมิภาค", "พ.ศ. 2566", "พ.ศ. 2567", "พ.ศ. 2568"],
+      "rows": [
+        ["ภาคเหนือ", "120", "150", "180"],
+        ["ภาคตะวันออกเฉียงเหนือ", "200", "220", "260"],
+        ["ภาคกลาง", "180", "210", "210"],
+        ["ภาคใต้", "100", "120", "150"]
+      ]
+    }
+  },
+  {
+    "id": "pg-symbol-set1",
+    "packId": "pak-kor",
+    "subject": "analytical",
+    "topic": "symbol-logic",
+    "kind": "conditions",
+    "title": "เงื่อนไขสัญลักษณ์ ชุดที่ 1",
+    "instruction": "กำหนดให้ตัวอักษรทุกตัวมีค่ามากกว่าศูนย์ จงพิจารณาเงื่อนไขต่อไปนี้แล้วตรวจสอบข้อสรุปทั้งสอง",
+    "bodyMarkdown": "**เงื่อนไขที่ 1:** `2A > B = C ≤ 3D`\n\n**เงื่อนไขที่ 2:** `C > E ≥ F < 2G`\n\n**หลักการตอบ:**\n- ตอบ **(1)** หากข้อสรุปทั้งสองเป็นจริงตามเงื่อนไข\n- ตอบ **(2)** หากข้อสรุปทั้งสองไม่เป็นจริงตามเงื่อนไข\n- ตอบ **(3)** หากข้อสรุปทั้งสองไม่แน่ชัด\n- ตอบ **(4)** หากข้อสรุปทั้งสองมีคำตอบไม่เหมือนกัน"
+  },
+  {
+    "id": "pg-verbal-offices",
+    "packId": "pak-kor",
+    "subject": "analytical",
+    "topic": "verbal-logic",
+    "kind": "conditions",
+    "title": "เงื่อนไขภาษา: การจัดห้องทำงาน 5 หน่วยงาน",
+    "instruction": "จงพิจารณาเงื่อนไขต่อไปนี้ให้ครบถ้วน แล้วตอบคำถาม",
+    "bodyMarkdown": "อาคารสำนักงานแห่งหนึ่งมี 5 ชั้น เรียงจากชั้นที่ 1 (ล่างสุด) ถึงชั้นที่ 5 (บนสุด) โดยแต่ละชั้นเป็นที่ตั้งของหน่วยงานเพียง 1 หน่วยงาน ได้แก่ **ฝ่ายการเงิน ฝ่ายบุคคล ฝ่ายนโยบาย ฝ่ายกฎหมาย และฝ่ายเทคโนโลยีสารสนเทศ** โดยมีเงื่อนไขดังนี้\n\n1. ฝ่ายเทคโนโลยีสารสนเทศอยู่ชั้นสูงกว่าฝ่ายการเงิน แต่ต่ำกว่าฝ่ายนโยบาย\n2. ฝ่ายบุคคลอยู่ชั้นที่ 4\n3. ฝ่ายกฎหมายอยู่ชั้นติดกับฝ่ายการเงิน\n4. ฝ่ายนโยบายไม่ได้อยู่ชั้นที่ 3"
+  },
+  {
+    "id": "pg-thai-passage-1",
+    "packId": "pak-kor",
+    "subject": "analytical",
+    "topic": "thai-reading",
+    "kind": "passage",
+    "title": "บทความที่ 1: การเปลี่ยนผ่านสู่รัฐบาลดิจิทัลกับการลดความเหลื่อมล้ำ",
+    "instruction": "จงอ่านบทความต่อไปนี้แล้วตอบคำถาม",
+    "bodyMarkdown": "การพัฒนารัฐบาลดิจิทัลในยุคปัจจุบันมิได้หมายถึงเพียงการนำแบบฟอร์มกระดาษมาเปลี่ยนเป็นไฟล์อิเล็กทรอนิกส์เท่านั้น หากแต่เป็นการออกแบบกระบวนงานภาครัฐใหม่โดยยึดประชาชนเป็นศูนย์กลาง เพื่อให้การขอรับบริการมีความรวดเร็ว โปร่งใส และตรวจสอบได้ อย่างไรก็ตาม ความท้าทายสำคัญที่หน่วยงานรัฐไม่อาจมองข้ามได้คือความเหลื่อมล้ำทางดิจิทัล เนื่องจากประชาชนบางกลุ่ม โดยเฉพาะผู้สูงอายุและผู้อาศัยในพื้นที่ห่างไกล ยังขาดอุปกรณ์หรือทักษะการใช้งานเทคโนโลยี\n\nด้วยเหตุนี้ การขับเคลื่อนบริการภาครัฐแบบดิจิทัลจึงจำเป็นต้องดำเนินการควบคู่ไปกับการคงช่องทางการให้บริการแบบพบเจ้าหน้าที่ ณ จุดบริการเบ็ดเสร็จ และการสร้างเครือข่ายอาสาสมัครดิจิทัลในชุมชน เพื่อช่วยให้ประชาชนทุกกลุ่มสามารถเข้าถึงสิทธิและบริการของรัฐได้อย่างเท่าเทียม โดยไม่ทิ้งกลุ่มเปราะบางไว้ข้างหลัง"
+  },
+  {
+    "id": "pg-thai-passage-2",
+    "packId": "pak-kor",
+    "subject": "analytical",
+    "topic": "thai-reading",
+    "kind": "passage",
+    "title": "บทความที่ 2: การจัดการขยะอาหารในเขตเมือง",
+    "instruction": "จงอ่านบทความต่อไปนี้แล้วตอบคำถาม",
+    "bodyMarkdown": "ในเขตเมืองขนาดใหญ่ ขยะอาหารคิดเป็นสัดส่วนเกือบครึ่งหนึ่งของปริมาณขยะมูลฝอยทั้งหมดในแต่ละวัน เมื่อขยะเหล่านี้ถูกนำไปฝังกลบปะปนกับขยะประเภทอื่นโดยไม่ผ่านการคัดแยก จะเกิดการย่อยสลายแบบไร้ออกซิเจนซึ่งปล่อยก๊าซมีเทนอันเป็นก๊าซเรือนกระจกที่มีศักยภาพทำให้โลกร้อนสูงกว่าก๊าซคาร์บอนไดออกไซด์หลายเท่า นอกจากนี้ยังสร้างภาระงบประมาณแก่ท้องถิ่นในการขนส่งและบำบัดน้ำชะขยะ\n\nแนวทางแก้ไขที่หลายเทศบาลเริ่มนำมาปรับใช้คือการส่งเสริมการคัดแยกขยะตั้งแต่ต้นทางในครัวเรือนและตลาดสด เพื่อนำไปแปรรูปเป็นปุ๋ยอินทรีย์หรือผลิตก๊าซชีวภาพ ควบคู่กับมาตรการลดการสั่งอาหารเกินความจำเป็นในภาคธุรกิจอาหาร ความร่วมมืออย่างต่อเนื่องระหว่างภาครัฐ เอกชน และประชาชนจึงเป็นหัวใจสำคัญที่จะเปลี่ยนภาระสิ่งแวดล้อมให้กลายเป็นทรัพยากรหมุนเวียนได้อย่างยั่งยืน"
+  },
+  {
+    "id": "pg-en-dialogue-1",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "kind": "dialogue",
+    "title": "Conversation: At a Municipal Service Center",
+    "instruction": "Read the dialogue between a citizen (Nida) and a service officer, then choose the most appropriate response for each blank.",
+    "dialogue": [
+      { "speaker": "Officer", "text": "Good morning. Welcome to the One-Stop Service Center. ___ (1) ___?" },
+      { "speaker": "Nida", "text": "Good morning. I would like to renew my commercial registration certificate, which expires next week." },
+      { "speaker": "Officer", "text": "Certainly. ___ (2) ___ your national ID card and the original certificate?" },
+      { "speaker": "Nida", "text": "Yes, here they are. How long will the renewal process take?" },
+      { "speaker": "Officer", "text": "It usually takes about twenty minutes. ___ (3) ___ while I verify your documents." }
+    ]
+  },
+  {
+    "id": "pg-en-passage-1",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Official Memo: Hybrid Work Policy Pilot",
+    "instruction": "Read the following internal memorandum and answer the questions.",
+    "bodyMarkdown": "**MEMORANDUM**\nTo: All Division Staff | From: Director of Human Resources | Date: April 15\nSubject: Six-Month Pilot of Flexible Working Hours\n\nBeginning May 1, the department will launch a six-month pilot program allowing eligible full-time employees to work remotely up to two days per week. The primary objective of this initiative is to improve work-life balance, reduce daily commuting time, and maintain high public-service standards.\n\nEmployees who wish to participate must submit a proposed weekly schedule to their direct supervisor no later than April 25. Please note that staff assigned to front-desk public counters must coordinate shifts so that full in-person service coverage is maintained Monday through Friday from 08:30 to 16:30. At the end of October, the HR committee will evaluate productivity metrics and citizen satisfaction scores before deciding whether to make the policy permanent."
+  },
+  {
+    "id": "pg-en-passage-2",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Article: Urban Pocket Parks and Public Health",
+    "instruction": "Read the following article and answer the questions.",
+    "bodyMarkdown": "As urban populations expand rapidly, large plots of land for traditional public parks have become scarce and expensive. In response, city planners across Asia are increasingly converting vacant lots, narrow alleyways, and underused rooftops into 'pocket parks'—compact green spaces often smaller than a single basketball court.\n\nDespite their modest size, research indicates that pocket parks yield measurable public benefits. Shaded seating areas and native trees help lower surrounding street temperatures by up to two degrees Celsius during peak afternoon heat. Equally important, neighborhoods within a five-minute walk of a green space report higher levels of daily physical activity and lower perceived stress among residents. However, planners caution that pocket parks succeed only when local communities participate in their design and ongoing maintenance; otherwise, poorly lit or neglected sites quickly lose public trust."
+  }
+]
