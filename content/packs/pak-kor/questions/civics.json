@@ -29,7 +29,7 @@
       "admin-org"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -62,7 +62,7 @@
       "admin-org"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -95,7 +95,7 @@
       "admin-org"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -128,7 +128,7 @@
       "admin-org"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -147,13 +147,13 @@
       "เมื่อมอบอำนาจแล้ว ผู้มอบอำนาจหมดหน้าที่ในการกำกับติดตามผลงานโดยสิ้นเชิง"
     ],
     "answer": 2,
-    "explanation": "มาตรา 38 วรรคสอง กำหนดว่าการมอบอำนาจให้ทำเป็นหนังสือ และมาตรา 39 กำหนดว่าเมื่อมีการมอบอำนาจแล้ว ผู้รับมอบอำนาจมีหน้าที่ต้องรับมอบอำนาจนั้น ทั้งนี้ผู้มอบอำนาจยังมีหน้าที่กำกับติดตามผลการปฏิบัติราชการของผู้รับมอบอำนาจด้วย",
+    "explanation": "มาตรา 38 วรรคท้าย กำหนดว่าการมอบอำนาจให้ทำเป็นหนังสือ มาตรา 39 กำหนดว่าเมื่อมีการมอบอำนาจแล้ว ผู้รับมอบอำนาจมีหน้าที่ต้องรับมอบอำนาจนั้น และมาตรา 40 กำหนดว่าเมื่อได้มอบอำนาจแล้ว ผู้มอบอำนาจยังมีหน้าที่กำกับติดตามผลการปฏิบัติราชการของผู้รับมอบอำนาจด้วย",
     "references": [
       {
-        "label": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 มาตรา 38, มาตรา 39",
+        "label": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 มาตรา 38, มาตรา 39, มาตรา 40",
         "lawTitle": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534",
         "year": "พ.ศ. 2534",
-        "section": "มาตรา 38, มาตรา 39"
+        "section": "มาตรา 38, มาตรา 39, มาตรา 40"
       }
     ],
     "tags": [
@@ -161,7 +161,7 @@
       "admin-org"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -194,7 +194,7 @@
       "good-governance"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -227,7 +227,7 @@
       "good-governance"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -260,7 +260,7 @@
       "good-governance"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -293,7 +293,7 @@
       "good-governance"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -326,7 +326,7 @@
       "good-governance"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -359,7 +359,7 @@
       "admin-procedure"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -392,7 +392,7 @@
       "admin-procedure"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -425,7 +425,7 @@
       "admin-procedure"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -458,7 +458,7 @@
       "admin-procedure"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -491,7 +491,7 @@
       "admin-procedure"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -524,7 +524,7 @@
       "tort-liability"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -557,7 +557,7 @@
       "tort-liability"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -590,7 +590,7 @@
       "tort-liability"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -623,7 +623,7 @@
       "tort-liability"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -656,7 +656,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -675,13 +675,13 @@
       "สำนักเลขาธิการคณะรัฐมนตรี"
     ],
     "answer": 1,
-    "explanation": "มาตรา 12 แห่ง พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 กำหนดให้สำนักงาน ก.พ. ทำหน้าที่รับผิดชอบงานธุรการและปฏิบัติหน้าที่อื่นตามที่คณะกรรมการมาตรฐานทางจริยธรรม (ก.ม.จ.) มอบหมาย",
+    "explanation": "มาตรา 8 วรรคสาม แห่ง พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 กำหนดให้สำนักงาน ก.พ. มีหน้าที่ปฏิบัติงานธุรการ งานประชุม งานวิชาการ การศึกษาหาข้อมูล และกิจการต่าง ๆ ที่เกี่ยวข้องให้แก่คณะกรรมการมาตรฐานทางจริยธรรม (ก.ม.จ.) โดยมีเลขาธิการ ก.พ. เป็นกรรมการและเลขานุการตามมาตรา 8 วรรคหนึ่ง",
     "references": [
       {
-        "label": "พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 มาตรา 12",
+        "label": "พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 มาตรา 8 วรรคสาม",
         "lawTitle": "พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562",
         "year": "พ.ศ. 2562",
-        "section": "มาตรา 12"
+        "section": "มาตรา 8 วรรคสาม"
       }
     ],
     "tags": [
@@ -689,7 +689,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -722,7 +722,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -755,7 +755,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -788,7 +788,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -821,7 +821,7 @@
       "ethics-criminal"
     ],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -832,7 +832,7 @@
     "subtopic": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534",
     "difficulty": 2,
     "type": "single-choice",
-    "stem": "การแบ่งส่วนราชการภายในสำนักงานเลขานุการกรมหรือกองภายในกรมตาม พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 มาตรา 8 ฉ ให้ตราเป็นกฎหมายประเภทใด",
+    "stem": "การแบ่งส่วนราชการภายในสำนักงานรัฐมนตรี กรม หรือส่วนราชการที่เรียกชื่ออย่างอื่นและมีฐานะเป็นกรม ตาม พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. 2534 มาตรา 8 ฉ ให้ตราเป็นกฎหมายประเภทใด",
     "choices": [
       "พระราชบัญญัติ",
       "พระราชกำหนด",
@@ -851,7 +851,7 @@
     ],
     "tags": ["กฎหมาย", "admin-org"],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -862,7 +862,7 @@
     "subtopic": "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546",
     "difficulty": 1,
     "type": "single-choice",
-    "stem": "ตาม พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 มาตรา 7 การบริหารราชการเพื่อประโยชน์สุขของประชาชน ต้องยึดหลักสำคัญข้อใด",
+    "stem": "ตาม พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 มาตรา 8 การบริหารราชการเพื่อประโยชน์สุขของประชาชน ส่วนราชการต้องดำเนินการโดยยึดหลักสำคัญข้อใด",
     "choices": [
       "ถือว่าประชาชนเป็นศูนย์กลางที่จะได้รับการบริการจากรัฐ",
       "ถือว่างบประมาณที่เหลือจ่ายเป็นตัวชี้วัดความสำเร็จหลัก",
@@ -870,18 +870,18 @@
       "ถือว่าการเพิ่มเอกสารยืนยันตัวตนคือการคุ้มครองประชาชน"
     ],
     "answer": 0,
-    "explanation": "มาตรา 7 แห่ง พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 กำหนดว่าการบริหารราชการเพื่อประโยชน์สุขของประชาชนต้องถือว่าประชาชนเป็นศูนย์กลางที่จะได้รับการบริการจากรัฐ โดยมุ่งหมายให้เกิดความผาสุกและความเป็นอยู่ที่ดีของประชาชน",
+    "explanation": "มาตรา 8 แห่ง พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 กำหนดว่าในการบริหารราชการเพื่อประโยชน์สุขของประชาชน (ตามนิยามในมาตรา 7) ส่วนราชการจะต้องดำเนินการโดยถือว่าประชาชนเป็นศูนย์กลางที่จะได้รับการบริการจากรัฐ",
     "references": [
       {
-        "label": "พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 มาตรา 7",
+        "label": "พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546 มาตรา 8",
         "lawTitle": "พ.ร.ฎ.ว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. 2546",
         "year": "พ.ศ. 2546",
-        "section": "มาตรา 7"
+        "section": "มาตรา 8"
       }
     ],
     "tags": ["กฎหมาย", "good-governance"],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -900,7 +900,7 @@
       "1 ปี นับแต่วันที่ได้รับแจ้งคำสั่ง"
     ],
     "answer": 3,
-    "explanation": "มาตรา 40 วรรคสอง บัญญัติว่าหากคำสั่งทางปกครองไม่ได้แจ้งกรณีอาจอุทธรณ์ วิธีการยื่น และระยะเวลาอุทธรณ์ไว้ ให้ขยายระยะเวลาสำหรับการยื่นอุทธรณ์เป็น 1 ปีนับแต่วันที่ได้รับแจ้งคำสั่ง",
+    "explanation": "มาตรา 40 วรรคสอง บัญญัติว่าหากคำสั่งทางปกครองไม่ได้แจ้งกรณีอาจอุทธรณ์ วิธีการยื่น และระยะเวลาอุทธรณ์ไว้ และไม่มีการแจ้งใหม่ โดยระยะเวลาอุทธรณ์ตามกฎหมายเดิมสั้นกว่า 1 ปี ให้ขยายระยะเวลาสำหรับการยื่นอุทธรณ์เป็น 1 ปีนับแต่วันที่ได้รับคำสั่งทางปกครอง",
     "references": [
       {
         "label": "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539 มาตรา 40",
@@ -911,7 +911,7 @@
     ],
     "tags": ["กฎหมาย", "admin-procedure"],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -941,7 +941,7 @@
     ],
     "tags": ["กฎหมาย", "tort-liability"],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   },
   {
@@ -960,7 +960,7 @@
       "ประธานกรรมการ ป.ป.ช."
     ],
     "answer": 0,
-    "explanation": "มาตรา 8 แห่ง พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 กำหนดให้มีคณะกรรมการมาตรฐานทางจริยธรรม (ก.ม.จ.) โดยมีนายกรัฐมนตรีหรือรองนายกรัฐมนตรีซึ่งนายกรัฐมนตรีมอบหมายเป็นประธานกรรมการ และสำนักงาน ก.พ. ทำหน้าที่ฝ่ายเลขานุการตามมาตรา 12",
+    "explanation": "มาตรา 8 แห่ง พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 กำหนดให้มีคณะกรรมการมาตรฐานทางจริยธรรม (ก.ม.จ.) โดยมีนายกรัฐมนตรีหรือรองนายกรัฐมนตรีซึ่งนายกรัฐมนตรีมอบหมายเป็นประธานกรรมการ เลขาธิการ ก.พ. เป็นกรรมการและเลขานุการ และให้สำนักงาน ก.พ. ปฏิบัติงานธุรการตามมาตรา 8 วรรคสาม",
     "references": [
       {
         "label": "พ.ร.บ.มาตรฐานทางจริยธรรม พ.ศ. 2562 มาตรา 8",
@@ -971,7 +971,7 @@
     ],
     "tags": ["กฎหมาย", "ethics-criminal"],
     "source": "original",
-    "reviewStatus": "needs-review",
+    "reviewStatus": "verified",
     "version": 1
   }
 ]

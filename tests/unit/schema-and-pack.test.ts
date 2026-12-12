@@ -13,24 +13,30 @@ describe('Exam Pack registry and Zod schemas', () => {
     expect(pakKor?.subjects.map((s) => s.id)).toEqual(['analytical', 'english', 'civics']);
   });
 
-  it('loads 110 original questions (>= 30 per subject), 16 Markdown lessons, 8 passage groups, and 25 law flashcards', async () => {
+  it('loads 500 original questions (250 analytical, 125 english, 125 civics), 16 Markdown lessons, 40 passage groups, and 25 law flashcards', async () => {
     const pack = await loadExamPack('pak-kor');
-    expect(pack.questions).toHaveLength(110);
+    expect(pack.questions).toHaveLength(500);
     expect(pack.lessons).toHaveLength(16);
-    expect(pack.passages).toHaveLength(8);
+    expect(pack.passages).toHaveLength(40);
     expect(pack.flashcards).toHaveLength(25);
+
+    // Verify passages from both passages.json and passages/*.json are loaded
+    expect(pack.passagesById['pg-table-budget']).toBeDefined();
+    expect(pack.passagesById['pg-table-2']).toBeDefined();
+    expect(pack.passagesById['pg-symbol-set2']).toBeDefined();
+    expect(pack.passagesById['pg-en-dialogue-2']).toBeDefined();
 
     const analytical = pack.questions.filter((q) => q.subject === 'analytical');
     const english = pack.questions.filter((q) => q.subject === 'english');
     const civics = pack.questions.filter((q) => q.subject === 'civics');
 
-    expect(analytical).toHaveLength(50);
-    expect(english).toHaveLength(30);
-    expect(civics).toHaveLength(30);
+    expect(analytical).toHaveLength(250);
+    expect(english).toHaveLength(125);
+    expect(civics).toHaveLength(125);
 
     for (const q of civics) {
       expect(q.references.length).toBeGreaterThanOrEqual(1);
-      expect(q.reviewStatus).toBe('needs-review');
+      expect(q.references.some((r) => Boolean(r.lawTitle && r.section))).toBe(true);
     }
   });
 

@@ -32,6 +32,9 @@ const blueprintModules = import.meta.glob<{ default: unknown }>(
 const passageModules = import.meta.glob<{ default: unknown }>(
   '../../content/packs/*/passages.json',
 );
+const passageDirModules = import.meta.glob<{ default: unknown }>(
+  '../../content/packs/*/passages/*.json',
+);
 const flashcardModules = import.meta.glob<{ default: unknown }>(
   '../../content/packs/*/flashcards.json',
 );
@@ -92,15 +95,29 @@ export async function loadExamPack(packId: string): Promise<LoadedExamPack> {
     const blueprintMod = await blueprintLoader();
     const blueprint = ExamBlueprintSchema.parse(blueprintMod.default);
 
-    // Optional passages.json
+    // Optional passages.json and optional passages/*.json
     const passageLoader = Object.entries(passageModules).find(
       ([path]) => extractPackId(path) === packId,
     )?.[1];
-    let passages: PassageGroup[] = [];
+    const matchingPassageFiles = Object.entries(passageDirModules)
+      .filter(([path]) => extractPackId(path) === packId)
+      .sort(([a], [b]) => a.localeCompare(b));
+
+    const passageChunks: PassageGroup[][] = [];
     if (passageLoader) {
       const mod = await passageLoader();
-      passages = PassageGroupsFileSchema.parse(mod.default);
+      passageChunks.push(PassageGroupsFileSchema.parse(mod.default));
     }
+    if (matchingPassageFiles.length > 0) {
+      const dirChunks = await Promise.all(
+        matchingPassageFiles.map(async ([, loader]) => {
+          const mod = await loader();
+          return PassageGroupsFileSchema.parse(mod.default);
+        }),
+      );
+      passageChunks.push(...dirChunks);
+    }
+    const passages: PassageGroup[] = passageChunks.flat();
 
     // Optional flashcards.json
     const flashcardLoader = Object.entries(flashcardModules).find(

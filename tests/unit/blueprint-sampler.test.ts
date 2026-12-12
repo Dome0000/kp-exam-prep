@@ -20,21 +20,30 @@ describe('Blueprint-based deterministic sampler & practice filter', () => {
     expect(miniA).toHaveLength(20);
   });
 
-  it('keeps passage-group items contiguous and ordered in sampled exams', async () => {
+  it('keeps passage-group items contiguous and ordered across any sampled passage group', async () => {
     const pack = await loadExamPack('pak-kor');
     const officialExam = pack.blueprint.exams.find((e) => e.id === 'official-full')!;
     const ids = sampleExamByBlueprint(pack, officialExam, 777);
 
-    const tableItems = ids
-      .map((id, idx) => ({ q: pack.questionsById[id]!, idx }))
-      .filter((item) => item.q.passageGroupId === 'pg-table-budget');
+    const groupedByPassage = new Map<string, { idx: number; order: number }[]>();
+    ids.forEach((id, idx) => {
+      const q = pack.questionsById[id]!;
+      if (q.passageGroupId) {
+        const list = groupedByPassage.get(q.passageGroupId) ?? [];
+        list.push({ idx, order: q.passageOrder ?? 0 });
+        groupedByPassage.set(q.passageGroupId, list);
+      }
+    });
 
-    expect(tableItems).toHaveLength(5);
-    for (let i = 1; i < tableItems.length; i += 1) {
-      expect(tableItems[i]!.idx).toBe(tableItems[i - 1]!.idx + 1);
-      expect(tableItems[i]!.q.passageOrder).toBeGreaterThan(
-        tableItems[i - 1]!.q.passageOrder ?? 0,
-      );
+    // Official-full exam includes data-table, symbol-logic, verbal-logic, thai-reading, conversation, reading-en groups
+    expect(groupedByPassage.size).toBeGreaterThanOrEqual(5);
+
+    for (const [, items] of groupedByPassage.entries()) {
+      expect(items.length).toBeGreaterThanOrEqual(2);
+      for (let i = 1; i < items.length; i += 1) {
+        expect(items[i]!.idx).toBe(items[i - 1]!.idx + 1);
+        expect(items[i]!.order).toBeGreaterThan(items[i - 1]!.order);
+      }
     }
   });
 
@@ -48,10 +57,47 @@ describe('Blueprint-based deterministic sampler & practice filter', () => {
     expect(easyLimited).toHaveLength(5);
     expect(easyLimited.every((q) => q.difficulty === 1)).toBe(true);
 
+    const expectedVerifiedCivics = pack.questions.filter(
+      (q) => q.subject === 'civics' && q.reviewStatus === 'verified',
+    ).length;
     const verifiedCivics = selectQuestionsForPractice(pack, {
       subject: 'civics',
       verifiedOnly: true,
     });
-    expect(verifiedCivics).toHaveLength(0);
+    expect(verifiedCivics).toHaveLength(expectedVerifiedCivics);
+    expect(verifiedCivics.every((q) => q.reviewStatus === 'verified')).toBe(true);
+
+    // Also verify verifiedOnly excludes items marked needs-review
+    const syntheticPack = {
+      ...pack,
+      questions: pack.questions.map((q, i) =>
+        q.subject === 'civics' && i % 2 === 0 ? { ...q, reviewStatus: 'needs-review' as const } : q,
+      ),
+    };
+    const filteredSynthetic = selectQuestionsForPractice(syntheticPack, {
+      subject: 'civics',
+      verifiedOnly: true,
+    });
+    expect(filteredSynthetic.every((q) => q.reviewStatus === 'verified')).toBe(true);
+    expect(filteredSynthetic.length).toBeLessThan(
+      syntheticPack.questions.filter((q) => q.subject === 'civics').length,
+    );
+  });
+
+  it('supports at least 5 non-overlapping official-full mock exam sets across every topic quota', async () => {
+    const pack = await loadExamPack('pak-kor');
+    const officialExam = pack.blueprint.exams.find((e) => e.id === 'official-full')!;
+    expect(officialExam).toBeDefined();
+
+    for (const subj of officialExam.subjects) {
+      const subjectPool = pack.questions.filter((q) => q.subject === subj.subjectId);
+      expect(subjectPool.length).toBeGreaterThanOrEqual(subj.totalItems * 5);
+
+      expect(subj.topicDistribution?.length).toBeGreaterThan(0);
+      for (const td of subj.topicDistribution ?? []) {
+        const topicPool = subjectPool.filter((q) => q.topic === td.topicId);
+        expect(topicPool.length).toBeGreaterThanOrEqual(td.items * 5);
+      }
+    }
   });
 });

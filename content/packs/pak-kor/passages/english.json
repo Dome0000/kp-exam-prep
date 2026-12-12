@@ -1,0 +1,218 @@
+[
+  {
+    "id": "pg-en-dialogue-2",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "kind": "dialogue",
+    "title": "Conversation: Scheduling an Interdepartmental Briefing",
+    "instruction": "Read the dialogue between a Deputy Director and a Policy Analyst (Kanya), then choose the most appropriate expression for each blank.",
+    "dialogue": [
+      {
+        "speaker": "Deputy Director",
+        "text": "Good morning, Kanya. We need to convene an interdepartmental briefing on the third-quarter budget adjustments. ___ (1) ___"
+      },
+      {
+        "speaker": "Kanya",
+        "text": "Let me check the shared calendar. Thursday morning is fully booked due to the regional audit, so ___ (2) ___"
+      },
+      {
+        "speaker": "Deputy Director",
+        "text": "Friday at 10:00 a.m. works well for me. Please reserve Conference Room B and notify all division heads."
+      },
+      {
+        "speaker": "Kanya",
+        "text": "Right away, sir. Should I also attach the revised expenditure summary to the invitation?"
+      },
+      {
+        "speaker": "Deputy Director",
+        "text": "___ (3) ___ That way, everyone can review the figures in advance."
+      }
+    ]
+  },
+  {
+    "id": "pg-en-dialogue-3",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "kind": "dialogue",
+    "title": "Conversation: Reporting an E-Procurement Portal Issue",
+    "instruction": "Read the phone conversation between an IT Support Officer (Somchai) and a Supply Division Officer (Wichai), then choose the best expression for each blank.",
+    "dialogue": [
+      {
+        "speaker": "Somchai",
+        "text": "IT Service Desk, Somchai speaking. How can I assist you today?"
+      },
+      {
+        "speaker": "Wichai",
+        "text": "Hello, this is Wichai from the Supply Division. ___ (1) ___ whenever I try to upload our tender specifications."
+      },
+      {
+        "speaker": "Somchai",
+        "text": "I'm sorry for the inconvenience. ___ (2) ___ the exact error code displayed on your screen?"
+      },
+      {
+        "speaker": "Wichai",
+        "text": "It shows 'Error 504: Gateway Timeout' right after the progress bar reaches eighty percent."
+      },
+      {
+        "speaker": "Somchai",
+        "text": "Thank you. That points to a server synchronization issue. I have logged ticket number 4812, and ___ (3) ___"
+      },
+      {
+        "speaker": "Wichai",
+        "text": "I appreciate your prompt help. Please call my extension once the issue is resolved."
+      }
+    ]
+  },
+  {
+    "id": "pg-en-dialogue-4",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "kind": "dialogue",
+    "title": "Conversation: Inquiring About a Civil Service Training Fellowship",
+    "instruction": "Read the dialogue between a civil servant (Applicant) and a Human Resources Development Officer, then select the most suitable expression for each blank.",
+    "dialogue": [
+      {
+        "speaker": "Applicant",
+        "text": "Excuse me. I read the announcement regarding the overseas public-administration fellowship, and ___ (1) ___"
+      },
+      {
+        "speaker": "HR Officer",
+        "text": "Certainly. Have you completed at least two years of continuous government service?"
+      },
+      {
+        "speaker": "Applicant",
+        "text": "Yes, I joined the Ministry of Commerce three years ago. ___ (2) ___"
+      },
+      {
+        "speaker": "HR Officer",
+        "text": "You will need an official English proficiency score, a recommendation letter from your director, and a two-page study proposal."
+      },
+      {
+        "speaker": "Applicant",
+        "text": "That sounds manageable. ___ (3) ___"
+      },
+      {
+        "speaker": "HR Officer",
+        "text": "All completed packages must be uploaded to the HR portal no later than June 30."
+      }
+    ]
+  },
+  {
+    "id": "pg-en-dialogue-5",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "kind": "dialogue",
+    "title": "Conversation: Welcoming a Visiting Foreign Delegate",
+    "instruction": "Read the dialogue between a Protocol Officer and a visiting delegate (Dr. Tanaka) at an international forum, then choose the most appropriate response for each blank.",
+    "dialogue": [
+      {
+        "speaker": "Protocol Officer",
+        "text": "Good morning, Dr. Tanaka. Welcome to Bangkok for the ASEAN Public Sector Innovation Forum. ___ (1) ___"
+      },
+      {
+        "speaker": "Dr. Tanaka",
+        "text": "Very pleasant, thank you. The airport shuttle arranged by your ministry was right on time."
+      },
+      {
+        "speaker": "Protocol Officer",
+        "text": "I'm glad to hear that. ___ (2) ___ where you can collect your name badge and conference folder."
+      },
+      {
+        "speaker": "Dr. Tanaka",
+        "text": "Thank you. Could you tell me where the afternoon panel on digital governance will be held?"
+      },
+      {
+        "speaker": "Protocol Officer",
+        "text": "It will take place in the Emerald Auditorium on the second floor at 1:30 p.m. ___ (3) ___"
+      },
+      {
+        "speaker": "Dr. Tanaka",
+        "text": "That is very kind of you. Thank you so much."
+      }
+    ]
+  },
+  {
+    "id": "pg-en-passage-3",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Official Memo: Cybersecurity Audit and Password Policy Update",
+    "instruction": "Read the following internal memorandum and answer the questions.",
+    "bodyMarkdown": "**MEMORANDUM**\nTo: All Ministry Personnel | From: Director of Information Security | Date: August 4\nSubject: Mandatory Password Reset and Multi-Factor Authentication Rollout\n\nFollowing an annual cybersecurity review conducted in July, the Information Security Division has upgraded the ministry's internal network to guard against phishing attempts and unauthorized access. Beginning August 18, all civil servants and contracted staff must activate multi-factor authentication (MFA) on their official email and document-management accounts.\n\nTo complete this transition smoothly, employees are required to update their passwords to at least twelve characters combining uppercase letters, numbers, and symbols no later than August 15. Accounts that remain unverified after August 18 will be temporarily suspended until the user visits the IT help desk in person with a staff identification card. Weekly drop-in support sessions will be held every Tuesday and Thursday afternoon in Training Room 302 to assist staff who need step-by-step setup guidance."
+  },
+  {
+    "id": "pg-en-passage-4",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Formal Email: Regional Policy Workshop Registration Confirmation",
+    "instruction": "Read the following formal email and answer the questions.",
+    "bodyMarkdown": "**From:** Secretariat, National Institute of Public Policy\n**To:** Registered Participants\n**Subject:** Confirmation and Logistics – Northern Regional Policy Workshop (October 14–15)\n\nDear Participant,\n\nWe are pleased to confirm your seat at the Northern Regional Policy Workshop, which will convene at the Chiang Mai International Convention Center from October 14 to 15. On-site registration opens at 08:00 a.m. in the Main Foyer, and the keynote address on sustainable municipal finance begins promptly at 09:00 a.m.\n\nPlease bring a digital or printed copy of your confirmation code to expedite check-in. Three background case studies have been uploaded to the participant portal; reviewing them prior to arrival will enable richer group discussions during the afternoon breakout sessions. Complimentary lunches and refreshments will be provided on both days. If you have specific dietary requirements or accessibility needs, please notify the secretariat by email no later than October 7 so appropriate arrangements can be finalized."
+  },
+  {
+    "id": "pg-en-passage-5",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Public Announcement: Temporary Closure for Land Registry System Upgrade",
+    "instruction": "Read the following public announcement and answer the questions.",
+    "bodyMarkdown": "**PUBLIC NOTICE**\nProvincial Land Registry Office – Central Branch\n\nPlease be advised that the Central Branch of the Provincial Land Registry Office will suspend in-person counter operations from Friday, November 7, through Monday, November 10, in order to migrate property title records to a unified national digital archive. Regular walk-in services will resume on Tuesday, November 11, at 08:30 a.m.\n\nDuring this four-day maintenance window, citizens may still check parcel boundaries, download standard application forms, and book future appointments through the department's online portal. However, transactions requiring original title deeds, including ownership transfers and mortgage registrations, cannot be processed until the migration is complete. Applicants who hold court-ordered deadlines falling within the closure period may contact the emergency liaison desk at 02-555-0194 between 09:00 a.m. and 03:00 p.m. on weekdays to arrange priority handling at the neighboring Northern Branch."
+  },
+  {
+    "id": "pg-en-passage-6",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Article: Community Solar Microgrids Strengthen Rural Resilience",
+    "instruction": "Read the following article and answer the questions.",
+    "bodyMarkdown": "For decades, remote agricultural villages located far from major power lines endured frequent blackouts during monsoon storms, disrupting cold storage facilities and local schools. In recent years, however, energy cooperatives across Southeast Asia have begun installing community solar microgrids—localized networks of photovoltaic panels paired with shared battery banks.\n\nUnlike conventional centralized grids, microgrids can operate independently whenever severe weather damages regional transmission towers. In a pilot project covering twelve highland villages, households saw their monthly electricity bills fall by nearly thirty percent while local health clinics maintained uninterrupted refrigeration for vaccines. Surplus power generated during sunny afternoons is either stored for evening use or sold back to the provincial utility to fund routine battery maintenance. Energy economists observe that the model thrives best when village technicians receive formal maintenance training, ensuring that minor technical faults are repaired locally rather than waiting weeks for outside contractors."
+  },
+  {
+    "id": "pg-en-passage-7",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Article: Telemedicine Bridges Healthcare Gaps for Aging Communities",
+    "instruction": "Read the following article and answer the questions.",
+    "bodyMarkdown": "As life expectancy rises rapidly across Thailand and neighboring nations, rural district hospitals face growing demand from older patients living with chronic conditions such as hypertension and diabetes. For many seniors, traveling two hours to a provincial hospital simply for a ten-minute follow-up consultation imposes physical strain and substantial transport expenses.\n\nTo ease this burden, public health agencies have expanded telemedicine clinics connected to subdistrict health promotion centers. Using secure video platforms, doctors at central hospitals review blood pressure readings, adjust prescriptions, and counsel patients without requiring long-distance travel. Medications are then dispensed locally or delivered by postal courier. Nevertheless, early evaluations highlight a notable obstacle: many elderly residents lack smartphones or feel uncomfortable navigating video software alone. Consequently, health officials now rely on trained village health volunteers to set up devices and translate medical advice into plain local language, turning digital care into a collaborative community service."
+  },
+  {
+    "id": "pg-en-passage-8",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Official Notice: Transition to Paperless E-Invoicing for Government Suppliers",
+    "instruction": "Read the following official notice and answer the questions.",
+    "bodyMarkdown": "**OFFICIAL CIRCULAR**\nFrom: Bureau of Treasury and Supply Management | To: Registered Government Vendors and Finance Units\nSubject: Mandatory Adoption of Electronic Invoicing Starting January 1\n\nAs part of the government's paperless administration initiative, all registered suppliers providing goods or consulting services to ministry offices must submit invoices electronically through the National E-Billing Portal beginning January 1. Paper invoices submitted by mail or courier will no longer be accepted after December 31.\n\nEach digital invoice must carry a verified electronic signature and match the official purchase order number to pass automated screening. By eliminating manual data entry and physical routing between offices, the bureau expects average vendor payment processing times to drop from twenty-one business days to seven. Suppliers who have not yet registered their digital certificates are encouraged to attend one of the free online orientation webinars scheduled every Wednesday throughout November and December."
+  },
+  {
+    "id": "pg-en-passage-9",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Article: Upskilling Civil Servants for Artificial Intelligence Tools",
+    "instruction": "Read the following article and answer the questions.",
+    "bodyMarkdown": "Government agencies worldwide are increasingly piloting generative artificial intelligence tools to summarize lengthy public consultation reports, translate citizen inquiries, and detect anomalies in procurement datasets. Advocates argue that automating repetitive clerical tasks frees civil servants to spend more time on complex policy analysis and direct citizen outreach.\n\nYet public-administration scholars emphasize that technology alone cannot guarantee better governance. Automated systems occasionally fabricate citations or reflect historical biases embedded in training records, creating serious legal risks if outputs are published without scrutiny. Furthermore, pasting confidential citizen records into unauthorized commercial platforms can violate national data-protection laws. To capture efficiency gains responsibly, forward-looking ministries are pairing approved internal AI platforms with mandatory staff training. These workshops teach officers how to write precise prompts, verify factual accuracy against primary sources, and retain full human accountability for every administrative decision."
+  },
+  {
+    "id": "pg-en-passage-10",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "kind": "passage",
+    "title": "Article: Eco-Tourism Certification Supports Coastal Economies",
+    "instruction": "Read the following article and answer the questions.",
+    "bodyMarkdown": "For many coastal towns, mass tourism delivers rapid short-term revenue but often leaves behind coral bleaching, plastic waste, and strained municipal water supplies. In response, several provincial tourism boards have introduced voluntary eco-tourism certification programs for hotels, dive operators, and community homestays.\n\nTo earn certification, participating businesses must meet strict environmental benchmarks, including phasing out single-use plastics, installing wastewater treatment units, and capping daily boat visits to fragile marine sanctuaries. Although upgrading equipment requires upfront investment, certified operators frequently recover those costs within two years. Surveys show that environmentally conscious travelers are willing to stay longer and pay modest premiums for verified green accommodations, particularly during off-peak months. By shifting focus from sheer visitor volume to sustainable quality, coastal municipalities protect marine biodiversity while stabilizing year-round income for local fishers, guides, and family-run businesses."
+  }
+]

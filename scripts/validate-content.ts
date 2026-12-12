@@ -105,38 +105,64 @@ function validatePackDir(packDir: string): { errors: ValidationError[]; summary:
     }
   }
 
-  // Validate optional passages.json
+  // Validate optional passages.json and optional passages/*.json
   const passageIds = new Set<string>();
-  let passages: PassageGroup[] = [];
+  const passages: PassageGroup[] = [];
+  const passageSources: { label: string; fullPath: string }[] = [];
+
   const passagesPath = path.join(packDir, 'passages.json');
   if (fs.existsSync(passagesPath)) {
-    const parsed = PassageGroupsFileSchema.safeParse(readJson(passagesPath));
+    passageSources.push({ label: 'passages.json', fullPath: passagesPath });
+  }
+
+  const passagesDir = path.join(packDir, 'passages');
+  if (fs.existsSync(passagesDir)) {
+    const pFiles = fs
+      .readdirSync(passagesDir)
+      .filter((f) => f.endsWith('.json'))
+      .sort();
+    for (const file of pFiles) {
+      passageSources.push({ label: `passages/${file}`, fullPath: path.join(passagesDir, file) });
+    }
+  }
+
+  for (const src of passageSources) {
+    const parsed = PassageGroupsFileSchema.safeParse(readJson(src.fullPath));
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
         errors.push({
           packId: manifest.id,
-          file: 'passages.json',
+          file: src.label,
           message: `${issue.path.join('.')}: ${issue.message}`,
         });
       }
-    } else {
-      passages = parsed.data;
-      for (const p of passages) {
-        if (passageIds.has(p.id)) {
-          errors.push({
-            packId: manifest.id,
-            file: 'passages.json',
-            message: `Duplicate passage group ID "${p.id}"`,
-          });
-        }
-        passageIds.add(p.id);
-        if (!subjectTopics.get(p.subject)?.has(p.topic)) {
-          errors.push({
-            packId: manifest.id,
-            file: 'passages.json',
-            message: `Passage "${p.id}" references invalid subject/topic "${p.subject}/${p.topic}"`,
-          });
-        }
+      continue;
+    }
+
+    for (const p of parsed.data) {
+      if (passageIds.has(p.id)) {
+        errors.push({
+          packId: manifest.id,
+          file: src.label,
+          message: `Duplicate passage group ID "${p.id}"`,
+        });
+      }
+      passageIds.add(p.id);
+      passages.push(p);
+
+      if (p.packId !== manifest.id) {
+        errors.push({
+          packId: manifest.id,
+          file: src.label,
+          message: `Passage "${p.id}" packId "${p.packId}" does not match "${manifest.id}"`,
+        });
+      }
+      if (!subjectTopics.get(p.subject)?.has(p.topic)) {
+        errors.push({
+          packId: manifest.id,
+          file: src.label,
+          message: `Passage "${p.id}" references invalid subject/topic "${p.subject}/${p.topic}"`,
+        });
       }
     }
   }
