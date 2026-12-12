@@ -46,7 +46,7 @@ test.describe('พร้อมสอบ ก.พ. E2E user journey', () => {
     await page.getByRole('link', { name: 'ทบทวน' }).first().click();
     await expect(page.getByRole('heading', { name: /ศูนย์ทบทวนความจำและแฟลชการ์ดกฎหมาย/ })).toBeVisible();
     await page.getByRole('tab', { name: /แฟลชการ์ดกฎหมาย/ }).click();
-    await page.getByRole('button', { name: 'ดูคำตอบ' }).click();
+    await page.getByRole('button', { name: 'ดูคำตอบ', exact: true }).click();
     await expect(page.getByText('คำตอบและสาระสำคัญ')).toBeVisible();
   });
 });
