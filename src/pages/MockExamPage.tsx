@@ -54,6 +54,7 @@ export function MockExamPage() {
 
   const sessionRef = useRef<MockExamSessionRecord | null>(null);
   sessionRef.current = session;
+  const submittedRef = useRef<boolean>(false);
   const itemEnteredAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
@@ -86,7 +87,7 @@ export function MockExamPage() {
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
-      if (sessionRef.current && sessionRef.current.status === 'in-progress') {
+      if (!submittedRef.current && sessionRef.current && sessionRef.current.status === 'in-progress') {
         void saveMockExamSession(sessionRef.current);
       }
     };
@@ -111,7 +112,8 @@ export function MockExamPage() {
 
   const submitExam = useCallback(async () => {
     const rawCurrent = sessionRef.current;
-    if (!rawCurrent || !pack || submitting) return;
+    if (!rawCurrent || !pack || submitting || submittedRef.current) return;
+    submittedRef.current = true;
     setSubmitting(true);
 
     const current = flushCurrentItemTime(rawCurrent);
@@ -139,6 +141,7 @@ export function MockExamPage() {
       result,
     };
 
+    sessionRef.current = completedSession;
     await saveMockExamSession(completedSession);
 
     for (const qId of current.questionIds) {

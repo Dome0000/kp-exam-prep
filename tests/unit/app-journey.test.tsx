@@ -45,7 +45,25 @@ describe('Full App user journey integration', () => {
     await user.click(radios[0]!);
     expect(await screen.findByText('คำอธิบายเหตุผล:')).toBeInTheDocument();
 
-    // 4. Review Hub -> Law Flashcards
+    // 4. Mock Exam -> Submit -> Result Report (regression test for unmount persistence race)
+    const mockLinks = screen.getAllByRole('link', { name: /จำลองสอบ/ });
+    await user.click(mockLinks[0]!);
+    expect(await screen.findByText(/จำลองสอบเสมือนจริง/)).toBeInTheDocument();
+
+    const startButtons = screen.getAllByRole('button', { name: 'เริ่มทำข้อสอบ' });
+    // Second card is Mini Mock (20 items)
+    await user.click(startButtons[1]!);
+    expect(await screen.findByText('ข้อที่ 1 / 20')).toBeInTheDocument();
+
+    const examRadios = screen.getAllByRole('radio');
+    await user.click(examRadios[0]!);
+    await user.click(screen.getByRole('button', { name: 'ส่งคำตอบ' }));
+    await user.click(await screen.findByRole('button', { name: 'ยืนยันส่งคำตอบ' }));
+
+    expect(await screen.findByText('ผลคะแนนแยกตามรายวิชา')).toBeInTheDocument();
+    expect(screen.getByText(/เวลาเฉลี่ยต่อข้อ:/)).toBeInTheDocument();
+
+    // 5. Review Hub -> Law Flashcards
     const reviewLinks = screen.getAllByRole('link', { name: /ทบทวน/ });
     await user.click(reviewLinks[0]!);
     expect(await screen.findByText('ศูนย์ทบทวนความจำและแฟลชการ์ดกฎหมาย')).toBeInTheDocument();
