@@ -12,6 +12,8 @@ import { MockExamPage } from '@/pages/MockExamPage';
 import { MockResultPage } from '@/pages/MockResultPage';
 import { ReviewHubPage } from '@/pages/ReviewHubPage';
 import { SettingsPage } from '@/pages/SettingsPage';
+import { ProfilesPage } from '@/pages/ProfilesPage';
+import { CustomProfileBuilderPage } from '@/pages/CustomProfileBuilderPage';
 import { useAppStore } from '@/store/useAppStore';
 
 function RootRedirect() {
@@ -36,6 +38,8 @@ export function App() {
           <Route path="mock/run/:sessionId" element={<MockExamPage />} />
           <Route path="mock/result/:sessionId" element={<MockResultPage />} />
           <Route path="review" element={<ReviewHubPage />} />
+          <Route path="profiles" element={<ProfilesPage />} />
+          <Route path="profiles/builder" element={<CustomProfileBuilderPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>

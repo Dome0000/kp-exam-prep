@@ -4,6 +4,7 @@ import {
   AlertCircle,
   ArrowRight,
   BookOpen,
+  Building2,
   CalendarClock,
   CheckCircle2,
   ClipboardCheck,
@@ -21,11 +22,14 @@ import {
   getDueSrsCards,
   getInProgressMockExam,
   getPackLessonProgress,
+  getPackTagStats,
   getPackTopicStats,
   getStudyStreak,
   listCompletedMockExams,
 } from '@/db/repository';
 import { buildTodayTasks } from '@/engine/studyPlan';
+import { computeProfileTopicCoverage } from '@/engine/topicCoverage';
+import { TopicCoveragePanel } from '@/components/content/TopicCoveragePanel';
 import { useAppStore } from '@/store/useAppStore';
 import { formatPercent } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -44,8 +48,10 @@ function getDaysUntil(dateStr: string | null): number | null {
 }
 
 export function DashboardPage() {
-  const { pack, allPacks, selectedLevel, isLoading, error } = useActiveExamPack();
+  const { pack, allPacks, selectedLevel, activeProfile, allProfiles, isLoading, error } =
+    useActiveExamPack();
   const setActivePackId = useAppStore((s) => s.setActivePackId);
+  const setActiveProfile = useAppStore((s) => s.setActiveProfile);
   const setSelectedLevel = useAppStore((s) => s.setSelectedLevel);
   const targetExamDate = useAppStore((s) => s.targetExamDate);
   const dailyGoalItems = useAppStore((s) => s.dailyGoalItems);
@@ -56,6 +62,7 @@ export function DashboardPage() {
   const activeMistakes = useLiveQuery(() => getActiveMistakes(packId), [packId], []);
   const dueSrs = useLiveQuery(() => getDueSrsCards(packId), [packId], []);
   const topicStats = useLiveQuery(() => getPackTopicStats(packId), [packId], []);
+  const tagStats = useLiveQuery(() => getPackTagStats(packId), [packId], []);
   const completedMocks = useLiveQuery(() => listCompletedMockExams(packId), [packId], []);
   const inProgressMock = useLiveQuery(() => getInProgressMockExam(packId), [packId]);
   const streak = useLiveQuery(() => getStudyStreak(), [], {
@@ -106,6 +113,9 @@ export function DashboardPage() {
   });
 
   const latestMock = completedMocks[0];
+  const profileCoverage = activeProfile
+    ? computeProfileTopicCoverage(activeProfile, pack.questions, tagStats)
+    : null;
 
   return (
     <div className="space-y-6">
@@ -194,6 +204,33 @@ export function DashboardPage() {
               </select>
             </label>
           )}
+
+          {activeProfile && allProfiles.length > 0 && (
+            <label className="flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span>โปรไฟล์หน่วยงาน:</span>
+              <select
+                value={activeProfile.id}
+                onChange={(e) => setActiveProfile(pack.manifest.id, e.target.value)}
+                className="rounded-md border border-white/25 bg-primary/80 px-2.5 py-1 text-xs text-primary-foreground"
+              >
+                {allProfiles.map((prof) => (
+                  <option key={prof.id} value={prof.id}>
+                    {prof.shortNameTh}
+                    {prof.isCustom ? ' (สร้างเอง)' : ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          <Link
+            to="/profiles"
+            className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 text-primary-foreground hover:bg-white/20"
+          >
+            <Building2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span>จัดการโปรไฟล์หน่วยงาน</span>
+          </Link>
 
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-primary-foreground/80">ระดับการสอบ:</span>
@@ -323,6 +360,13 @@ export function DashboardPage() {
           </CardContent>
         </Card>
       </section>
+
+      {/* Weighted Topic Coverage Panel for Active Agency Profile */}
+      {activeProfile && profileCoverage && (
+        <section aria-label="ความพร้อมรายหัวข้อตามโปรไฟล์หน่วยงาน">
+          <TopicCoveragePanel coverage={profileCoverage} profileNameTh={activeProfile.nameTh} />
+        </section>
+      )}
 
       {/* Today's Tasks + Top 3 Weak Topics */}
       <section className="grid gap-6 lg:grid-cols-12">

@@ -1,0 +1,101 @@
+{
+  "id": "local-dla",
+  "packId": "phase-b-computer-core",
+  "nameTh": "ท้องถิ่น (กสถ. / อปท. ทั่วประเทศ) — ภาค ก. + ภาค ข. นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "ท้องถิ่น (กสถ.)",
+  "agencyType": "local-dla",
+  "examYearBe": "2568",
+  "sourceUrls": [
+    "https://snr.go.th/wp-content/uploads/2025/03/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%88%E0%B8%B8%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%84%E0%B8%A5%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%A7%E0%B8%99%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%96%E0%B8%B4%E0%B9%88%E0%B8%99-%E0%B8%9E.%E0%B8%A8.-2568.pdf",
+    "https://www.dla.go.th/download/OfficialDocFile/20251125/60085B6A-903E-1CDF-5DC8-5EBA51FC9B88_%C7117_%BB%C3%D0%A1%D2%C8%A1%D3%CB%B9%B4_%C7%D1%B9_%E0%C7%C5%D2_%CA%B6%D2%B9%B7%D5%E8%CA%CD%BA_%E1%C5%D0%C3%D0%E0%BA%D5.pdf?notDownload=Y",
+    "https://thachang.go.th/files/com_networknews/2025-10_e694a671d84df67.pdf"
+  ],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    {
+      "id": "sec-dla-hw",
+      "labelTh": "ฮาร์ดแวร์ อุปกรณ์นำเข้า-แสดงผล และระบบเลขฐาน",
+      "tagPattern": "hardware.*",
+      "items": 6,
+      "scorePerItem": 2,
+      "weightNote": "อ้างอิงขอบเขตท้องถิ่น พ.ศ. 2568 (ประมาณการสัดส่วน)"
+    },
+    {
+      "id": "sec-dla-os",
+      "labelTh": "ระบบปฏิบัติการและชุดคำสั่งสำเร็จรูป",
+      "tagPattern": "os.*",
+      "items": 5,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-net",
+      "labelTh": "ระบบเครือข่ายคอมพิวเตอร์และการสื่อสารข้อมูล",
+      "tagPattern": "network.*",
+      "items": 6,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-sec",
+      "labelTh": "ความมั่นคงปลอดภัยคอมพิวเตอร์เบื้องต้นและไซเบอร์",
+      "tagPattern": "security.*",
+      "items": 6,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-db",
+      "labelTh": "ระบบฐานข้อมูลและการจัดการฐานข้อมูล",
+      "tagPattern": "database.*",
+      "items": 6,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-sad",
+      "labelTh": "การวิเคราะห์ ออกแบบ และพัฒนาระบบงานประยุกต์",
+      "tagPattern": "sad.*",
+      "items": 5,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-prog",
+      "labelTh": "การเขียนโปรแกรมและบูรณาการภาษาคอมพิวเตอร์",
+      "tagPattern": "programming.*",
+      "items": 5,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-ai",
+      "labelTh": "การนำเทคโนโลยีปัญญาประดิษฐ์ (AI) และคลาวด์มาประยุกต์ใช้",
+      "tagPattern": "cloud-emerging.*",
+      "items": 3,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-laws",
+      "labelTh": "พ.ร.บ.คอมพิวเตอร์, พ.ร.บ.ธุรกรรมฯ และ PDPA",
+      "tagPattern": "law.computer-crime.*|law.e-transactions.*|law.pdpa.*",
+      "items": 4,
+      "scorePerItem": 2
+    },
+    {
+      "id": "sec-dla-specific",
+      "labelTh": "ประกาศกระทรวงดีอี พ.ศ. 2564 (Log 90 วัน) และงานนักคอมฯ อปท.",
+      "tagPattern": "agency-specific.local-dla",
+      "items": 4,
+      "scorePerItem": 2,
+      "weightNote": "อ้างอิงประกาศแก้ไขเพิ่มเติม กสถ. 18 ก.พ. 2568"
+    }
+  ],
+  "addons": ["local-dla-laws"],
+  "timeLimitMin": 150,
+  "passCriteria": {
+    "overallPercent": 60,
+    "phaseAPercent": 60,
+    "phaseAEnglishPercent": 50,
+    "descriptionTh": "สอบปรนัยในวันเดียวกันทั้ง ภาค ก. (เช้า 120 นาที) และ ภาค ข. (บ่าย 150 นาที คะแนนเต็ม 100) ต้องผ่านเกณฑ์ไม่ต่ำกว่าร้อยละ 60 แยกกันทั้งสองภาค"
+  },
+  "includesPhaseA": true,
+  "phaseAPackId": "pak-kor",
+  "phaseATimeLimitMin": 120,
+  "hasWrittenOrPracticalComponent": false,
+  "notes": "อ้างอิงประกาศ กสถ. พ.ศ. 2568 (ว 117 กำหนดเวลาสอบ ภาค ก. 2 ชม. และ ภาค ข. 2 ชม. 30 นาที คะแนนเต็ม 100 คะแนน ปรนัย เกณฑ์ผ่าน ≥ 60% ทั้งสองภาค) ร่วมกับประกาศแก้ไข 18 ก.พ. 2568 (ประกาศดีอี 2564) และขอบเขตเทศบาล พ.ศ. 2568 ทั้งนี้สัดส่วนจำนวนข้อรายหัวข้อ (50 ข้อ × 2 คะแนน) เป็นการประมาณการเพื่อจำลองสอบ"
+}

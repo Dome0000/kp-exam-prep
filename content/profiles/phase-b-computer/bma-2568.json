@@ -1,0 +1,76 @@
+{
+  "id": "bma-2568",
+  "packId": "phase-b-computer-core",
+  "nameTh": "กรุงเทพมหานคร (ครั้งที่ 1/2568) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "กทม. 2568",
+  "agencyType": "bma",
+  "examYearBe": "2568",
+  "sourceUrls": [
+    "https://webportal.bangkok.go.th/public/user_files_editor/305/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%20-%20%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%82%E0%B8%B1%E0%B8%99%201-68.pdf"
+  ],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    {
+      "id": "sec-bma-basic",
+      "labelTh": "ความรู้เกี่ยวกับคอมพิวเตอร์เบื้องต้น (ฮาร์ดแวร์และระบบปฏิบัติการ)",
+      "tagPattern": "hardware.*|os.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-bma-ai",
+      "labelTh": "การนำเทคโนโลยีปัญญาประดิษฐ์ (AI) และเทคโนโลยีดิจิทัลมาประยุกต์ใช้",
+      "tagPattern": "cloud-emerging.*",
+      "items": 7,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อเด่นตามประกาศ กทม. 1/2568 ข้อ 2"
+    },
+    {
+      "id": "sec-bma-pm",
+      "labelTh": "การบริหารจัดการโครงการด้านสารสนเทศ (Project Management)",
+      "tagPattern": "it-management.*",
+      "items": 6,
+      "scorePerItem": 4,
+      "weightNote": "อ้างอิงประกาศ กทม. 1/2568 ข้อ 3"
+    },
+    {
+      "id": "sec-bma-sad",
+      "labelTh": "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ",
+      "tagPattern": "sad.*|programming.*",
+      "items": 8,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-bma-db",
+      "labelTh": "ระบบบริหารจัดการฐานข้อมูล (Database Management)",
+      "tagPattern": "database.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-bma-net",
+      "labelTh": "ระบบการสื่อสารข้อมูล (Data Communication) และความปลอดภัยเครือข่าย",
+      "tagPattern": "network.*|security.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-bma-laws",
+      "labelTh": "กฎหมาย 3 ฉบับหลัก (พ.ร.บ.ปฏิบัติราชการอิเล็กทรอนิกส์ 2565, PDPA, พ.ร.บ.ไซเบอร์)",
+      "tagPattern": "law.digital-government.e-admin-2565|law.pdpa.*|law.cybersecurity.*",
+      "items": 8,
+      "scorePerItem": 4,
+      "weightNote": "ตรงตามประกาศ กทม. 1/2568 ข้อ 7 (3 พ.ร.บ.)"
+    }
+  ],
+  "addons": [],
+  "timeLimitMin": 180,
+  "passCriteria": {
+    "overallPercent": 60,
+    "descriptionTh": "สอบข้อเขียน ภาค ข. คะแนนเต็ม 200 คะแนน เกณฑ์ผ่านไม่ต่ำกว่าร้อยละ 60 (120 คะแนน)"
+  },
+  "includesPhaseA": false,
+  "phaseAPackId": "pak-kor",
+  "hasWrittenOrPracticalComponent": false,
+  "notes": "อ้างอิงประกาศรับสมัครสำนักงานคณะกรรมการข้าราชการกรุงเทพมหานคร ครั้งที่ 1/2568 ลงวันที่ 26 มีนาคม พ.ศ. 2568 ครบทั้ง 7 หัวข้อ (เด่นเรื่อง AI, Project Management และกฎหมาย 3 ฉบับ) เวลาสอบ 180 นาทีและสัดส่วนจำนวนข้อรายหัวข้อเป็นการประมาณการเพื่อจำลองสอบ"
+}

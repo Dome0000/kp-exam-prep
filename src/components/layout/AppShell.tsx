@@ -15,6 +15,7 @@ import {
 import { useAppStore, type FontSizePreference } from '@/store/useAppStore';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { ProfileSummaryBadge } from '@/components/profile/ProfileSummaryBadge';
 
 const desktopNavItems = [
   { to: '/dashboard', label: 'หน้าหลัก', icon: Home },
@@ -120,7 +121,9 @@ export function AppShell() {
               })}
             </nav>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
+              <ProfileSummaryBadge className="hidden sm:inline-flex" />
+
               <Button
                 type="button"
                 variant="ghost"

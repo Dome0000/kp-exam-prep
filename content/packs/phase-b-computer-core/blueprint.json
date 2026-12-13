@@ -1,0 +1,49 @@
+{
+  "packId": "phase-b-computer-core",
+  "defaultLevelId": "practitioner",
+  "levels": [
+    {
+      "id": "practitioner",
+      "name": "ระดับปฏิบัติการ (ปริญญาตรี)",
+      "shortName": "ปฏิบัติการ",
+      "description": "เกณฑ์ผ่านมาตรฐาน ภาค ข. ร้อยละ 60 ของคะแนนรวม (อ้างอิงประกาศส่วนกลาง ก.พ., กทม. และ กสถ.)",
+      "available": true,
+      "overallPassPercent": 60,
+      "subjectPassThresholds": {
+        "cs-core": 60,
+        "software-data": 60,
+        "digital-laws": 60
+      }
+    }
+  ],
+  "exams": [
+    {
+      "id": "core-full-mock",
+      "name": "จำลองสอบ ภาค ข. คลังกลาง (50 ข้อ • 200 คะแนน)",
+      "shortName": "ชุดมาตรฐาน 50 ข้อ",
+      "description": "จำลองสอบตามโครงสร้างแกนกลาง (Core Bank) ครอบคลุมโครงสร้าง/เครือข่าย ซอฟต์แวร์/ฐานข้อมูล และกฎหมายดิจิทัล",
+      "category": "official",
+      "timeLimitMinutes": 180,
+      "requiresAllSubjectsPass": false,
+      "subjects": [
+        { "subjectId": "cs-core", "totalItems": 18, "pointsPerItem": 4 },
+        { "subjectId": "software-data", "totalItems": 20, "pointsPerItem": 4 },
+        { "subjectId": "digital-laws", "totalItems": 12, "pointsPerItem": 4 }
+      ]
+    },
+    {
+      "id": "core-mini-mock",
+      "name": "มินิเทสต์ ภาค ข. คอมพิวเตอร์ (20 ข้อ • 40 คะแนน)",
+      "shortName": "มินิเทสต์ 20 ข้อ",
+      "description": "ชุดฝึกจับเวลาสั้น 45 นาที เพื่อประเมินความพร้อมก่อนทำชุดเต็ม",
+      "category": "mini",
+      "timeLimitMinutes": 45,
+      "requiresAllSubjectsPass": false,
+      "subjects": [
+        { "subjectId": "cs-core", "totalItems": 7, "pointsPerItem": 2 },
+        { "subjectId": "software-data", "totalItems": 8, "pointsPerItem": 2 },
+        { "subjectId": "digital-laws", "totalItems": 5, "pointsPerItem": 2 }
+      ]
+    }
+  ]
+}

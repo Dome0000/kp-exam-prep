@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { ExamScoreReport } from '@/engine/scoring';
+import type { AgencyProfile } from '@/packs/schema';
 
 export interface LessonProgressRecord {
   id: string; // `${packId}::${lessonId}`
@@ -16,10 +17,13 @@ export interface QuestionAttemptRecord {
   questionId: string;
   subjectId: string;
   topicId: string;
+  taxonomyTag?: string;
   selectedAnswer: number;
   isCorrect: boolean;
   timeSpentMs: number;
-  mode: 'practice' | 'mock' | 'placement' | 'srs' | 'generator';
+  mode: 'practice' | 'mock' | 'placement' | 'srs' | 'generator' | 'written-self-check';
+  selfScore?: number;
+  maxSelfScore?: number;
   attemptedAt: number;
 }
 
@@ -57,11 +61,29 @@ export interface SrsCardRecord {
   lastReviewedAt: number;
 }
 
+export interface MockPhaseSegment {
+  phase: 'phase-a' | 'phase-b';
+  labelTh: string;
+  packId: string;
+  examId?: string;
+  profileId?: string;
+  questionIds: string[];
+  durationSeconds: number;
+  remainingSeconds: number;
+  completed: boolean;
+}
+
 export interface MockExamSessionRecord {
   id: string;
   packId: string;
   examId: string;
   levelId: string;
+  profileId?: string;
+  profileSnapshot?: AgencyProfile;
+  isCombined?: boolean;
+  phaseSegments?: MockPhaseSegment[];
+  activePhaseIndex?: number;
+  sectionAssignments?: Record<string, string>; // questionId -> profile section ID
   seed: number;
   status: 'in-progress' | 'completed';
   timerMode: 'strict' | 'pauseable';
@@ -86,6 +108,14 @@ export interface StudyDayRecord {
   updatedAt: number;
 }
 
+export interface CustomProfileRecord {
+  id: string;
+  packId: string;
+  profile: AgencyProfile;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export class KpExamPrepDB extends Dexie {
   lessonProgress!: EntityTable<LessonProgressRecord, 'id'>;
   questionAttempts!: EntityTable<QuestionAttemptRecord, 'id'>;
@@ -94,6 +124,7 @@ export class KpExamPrepDB extends Dexie {
   srsCards!: EntityTable<SrsCardRecord, 'id'>;
   mockExams!: EntityTable<MockExamSessionRecord, 'id'>;
   studyDays!: EntityTable<StudyDayRecord, 'dateKey'>;
+  customProfiles!: EntityTable<CustomProfileRecord, 'id'>;
 
   constructor(name = 'kp-exam-prep-db-v2') {
     super(name);
@@ -105,6 +136,17 @@ export class KpExamPrepDB extends Dexie {
       srsCards: 'id, packId, kind, itemId, dueAt',
       mockExams: 'id, packId, examId, status, startedAt, completedAt',
       studyDays: 'dateKey, updatedAt',
+    });
+
+    this.version(3).stores({
+      lessonProgress: 'id, packId, lessonId, completed',
+      questionAttempts: '++id, packId, questionId, subjectId, topicId, taxonomyTag, attemptedAt',
+      bookmarks: 'id, packId, questionId, subjectId, createdAt',
+      mistakeBank: 'id, packId, questionId, subjectId, topicId, resolved, lastWrongAt',
+      srsCards: 'id, packId, kind, itemId, dueAt',
+      mockExams: 'id, packId, examId, profileId, status, startedAt, completedAt',
+      studyDays: 'dateKey, updatedAt',
+      customProfiles: 'id, packId, updatedAt',
     });
   }
 }

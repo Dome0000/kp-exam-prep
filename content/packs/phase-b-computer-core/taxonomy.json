@@ -1,0 +1,486 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "phase-b-computer-core",
+  "positionTh": "นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "positionEn": "Computer Technical Officer, Practitioner Level",
+  "topics": [
+    {
+      "id": "security",
+      "nameTh": "ความมั่นคงปลอดภัยสารสนเทศและความมั่นคงปลอดภัยไซเบอร์",
+      "nameEn": "Information Security & Cybersecurity",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับการบริหารจัดการเรื่องการบริหารความปลอดภัย (Security Management)",
+        "ความรู้เกี่ยวกับระบบความมั่นคงปลอดภัยด้านสารสนเทศ",
+        "ความรู้เกี่ยวกับการรักษาความมั่นคงปลอดภัยไซเบอร์",
+        "ความรู้เกี่ยวกับระบบรักษาความมั่นคงปลอดภัยไซเบอร์",
+        "ความรู้เกี่ยวกับระบบรักษาความปลอดภัยคอมพิวเตอร์เบื้องต้น"
+      ],
+      "subtopics": [
+        {
+          "id": "security.cia-fundamentals",
+          "nameTh": "หลักการพื้นฐานด้านความมั่นคงปลอดภัยสารสนเทศ (CIA Triad, Authentication, Access Control)",
+          "nameEn": "Information Security Fundamentals",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "security.threats-defense",
+          "nameTh": "ภัยคุกคามทางไซเบอร์ การป้องกัน การเข้ารหัส และความปลอดภัยเครือข่าย",
+          "nameEn": "Cyber Threats, Network Defense & Cryptography",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "security.management-governance",
+          "nameTh": "การบริหารจัดการความมั่นคงปลอดภัยสารสนเทศ (ISO/IEC 27001, Incident Response)",
+          "nameEn": "Security Management, Standards & Incident Response",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "security.logging-backup",
+          "nameTh": "การจัดเก็บข้อมูลจราจรทางคอมพิวเตอร์ (Log Retention) และการสำรอง/กู้คืนข้อมูล (Backup & DR)",
+          "nameEn": "Traffic Log Retention, Backup & Recovery",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "nameTh": "ระบบฐานข้อมูลและการจัดการข้อมูล",
+      "nameEn": "Database Systems & Data Management",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับโครงสร้างข้อมูล และการจัดการฐานข้อมูล",
+        "ความรู้เกี่ยวกับระบบบริหารจัดการฐานข้อมูล",
+        "ความรู้เกี่ยวกับฐานข้อมูลและระบบจัดการฐานข้อมูล",
+        "การออกแบบและพัฒนาฐานข้อมูล ทั้งแบบ SQL และ NoSQL"
+      ],
+      "subtopics": [
+        {
+          "id": "database.modeling-normalization",
+          "nameTh": "การออกแบบฐานข้อมูลเชิงสัมพันธ์ (ER Diagram, Keys, Normalization 1NF–BCNF)",
+          "nameEn": "Relational Modeling & Normalization",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "database.sql",
+          "nameTh": "ภาษา SQL (DDL, DML, DCL, JOIN, GROUP BY, Subquery, Indexing)",
+          "nameEn": "SQL Querying & Schema Definition",
+          "evidenceBasis": "verbatim-anchored",
+          "supportsGenerator": "sql"
+        },
+        {
+          "id": "database.dbms-transactions",
+          "nameTh": "ระบบจัดการฐานข้อมูล (DBMS), ACID, Concurrency และ Backup/Recovery",
+          "nameEn": "DBMS Architecture, Transactions & Administration",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "database.nosql-data-structures",
+          "nameTh": "ฐานข้อมูลแบบ NoSQL และโครงสร้างข้อมูลพื้นฐาน (Data Structures)",
+          "nameEn": "NoSQL Databases & Data Structures",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "sad",
+      "nameTh": "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ",
+      "nameEn": "Systems Analysis & Design (SAD)",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับการวิเคราะห์ และออกแบบระบบ",
+        "ความรู้เกี่ยวกับระบบงานสารสนเทศ",
+        "ความรู้เกี่ยวกับการวิเคราะห์ ออกแบบ และพัฒนาระบบเทคโนโลยีสารสนเทศ",
+        "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ"
+      ],
+      "subtopics": [
+        {
+          "id": "sad.sdlc-agile",
+          "nameTh": "วงจรการพัฒนาระบบสารสนเทศ (SDLC: Waterfall, Iterative, Agile/Scrum, DevOps)",
+          "nameEn": "SDLC & Software Development Methodologies",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "sad.dfd-erd-uml",
+          "nameTh": "เครื่องมือวิเคราะห์และออกแบบระบบ (Context Diagram, DFD, ERD, UML)",
+          "nameEn": "DFD, ERD & UML Modeling",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "sad.requirements-testing",
+          "nameTh": "การรวบรวมความต้องการ การทดสอบระบบ (Unit/Integration/UAT) และการปรับใช้ระบบ",
+          "nameEn": "Requirements Engineering, Software Testing & Implementation",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        }
+      ]
+    },
+    {
+      "id": "programming",
+      "nameTh": "การเขียนโปรแกรมและการพัฒนาแอปพลิเคชัน",
+      "nameEn": "Computer Programming & Application Development",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับการพัฒนาและเขียนโปรแกรม และการทำงานชุดคำสั่งระบบคอมพิวเตอร์",
+        "ความรู้เกี่ยวกับการเขียนโปรแกรมภาษาคอมพิวเตอร์",
+        "ความรู้เกี่ยวกับการพัฒนา Web Application เช่น PHP, HTML, JavaScript",
+        "ความรู้เกี่ยวกับการพัฒนา Mobile Application บน Android และ iOS"
+      ],
+      "subtopics": [
+        {
+          "id": "programming.logic-algorithms",
+          "nameTh": "ตรรกะการเขียนโปรแกรม อัลกอริทึม ผังงาน (Flowchart) และโครงสร้างควบคุม",
+          "nameEn": "Programming Logic, Algorithms & Flowcharts",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "programming.oop-languages",
+          "nameTh": "การเขียนโปรแกรมเชิงวัตถุ (OOP) และภาษาคอมพิวเตอร์ (PHP, JavaScript, Python, Java)",
+          "nameEn": "OOP & Core Programming Languages",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "programming.web-api",
+          "nameTh": "การพัฒนาเว็บแอปพลิเคชัน (HTML, CSS, JavaScript, Web Frameworks, REST API)",
+          "nameEn": "Web Application & API Development",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "programming.mobile",
+          "nameTh": "การพัฒนาแอปพลิเคชันบนอุปกรณ์เคลื่อนที่ (Android, iOS, Cross-Platform)",
+          "nameEn": "Mobile Application Development",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "nameTh": "ฮาร์ดแวร์ คอมพิวเตอร์แม่ข่าย และโครงสร้างพื้นฐานระบบคอมพิวเตอร์",
+      "nameEn": "Hardware, Computer Architecture & Server Infrastructure",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับการติดตั้งเครื่องคอมพิวเตอร์ส่วนบุคคล",
+        "ความรู้เกี่ยวกับโครงสร้างพื้นฐานของระบบคอมพิวเตอร์",
+        "ความรู้เกี่ยวกับเครื่องคอมพิวเตอร์แม่ข่าย",
+        "ความรู้เกี่ยวกับอุปกรณ์นำข้อมูลเข้าและอุปกรณ์แสดงผลข้อมูล",
+        "ความรู้เกี่ยวกับคอมพิวเตอร์เบื้องต้น"
+      ],
+      "subtopics": [
+        {
+          "id": "hardware.architecture-io",
+          "nameTh": "สถาปัตยกรรมคอมพิวเตอร์ หน่วยประมวลผล หน่วยความจำ และอุปกรณ์นำเข้า-แสดงผลข้อมูล",
+          "nameEn": "Computer Architecture, Memory & I/O Devices",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "hardware.pc-installation-maintenance",
+          "nameTh": "การติดตั้ง ดูแล บำรุงรักษา และแก้ไขปัญหาเครื่องคอมพิวเตอร์ส่วนบุคคลและอุปกรณ์ต่อพ่วง",
+          "nameEn": "PC Installation, Maintenance & Troubleshooting",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "hardware.servers-datacenter",
+          "nameTh": "เครื่องคอมพิวเตอร์แม่ข่าย (Server) RAID, SAN/NAS และศูนย์ข้อมูล (Data Center)",
+          "nameEn": "Servers, Storage & Data Center Infrastructure",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "hardware.number-systems",
+          "nameTh": "ระบบเลขฐาน (ฐาน 2, 8, 10, 16) และหน่วยวัดข้อมูล (KB/MB/GB กับ KiB/MiB/GiB)",
+          "nameEn": "Number Systems & Data Units",
+          "evidenceBasis": "standard-depth-from-syllabus",
+          "supportsGenerator": "number-systems"
+        }
+      ]
+    },
+    {
+      "id": "cloud-emerging",
+      "nameTh": "คลาวด์คอมพิวติ้ง ปัญญาประดิษฐ์ และเทคโนโลยีดิจิทัลสมัยใหม่",
+      "nameEn": "Cloud Computing, AI & Emerging Digital Technologies",
+      "tier": "core",
+      "verbatimThaiAliases": [
+        "ระบบคลาวด์",
+        "ความรู้เกี่ยวกับระบบคลาวด์คอมพิวเตอร์ และการประยุกต์ใช้ปัญญาประดิษฐ์",
+        "การนำเทคโนโลยีปัญญาประดิษฐ์ (AI) มาประยุกต์ใช้",
+        "ความรู้เกี่ยวกับการจัดการข้อมูลขนาดใหญ่ (big data)",
+        "ความรู้เกี่ยวกับเทคโนโลยี block chain, cloud computing"
+      ],
+      "subtopics": [
+        {
+          "id": "cloud-emerging.cloud-virtualization",
+          "nameTh": "คลาวด์คอมพิวติ้ง (IaaS/PaaS/SaaS, GDCC), Virtualization และ Containers",
+          "nameEn": "Cloud Models, Government Cloud & Virtualization",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "cloud-emerging.ai",
+          "nameTh": "ปัญญาประดิษฐ์ (AI), Machine Learning, Generative AI และการประยุกต์ใช้ในภาครัฐ",
+          "nameEn": "Artificial Intelligence & Public-Sector AI Applications",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "cloud-emerging.big-data-analytics",
+          "nameTh": "การจัดการข้อมูลขนาดใหญ่ (Big Data), Data Analytics และธรรมาภิบาลข้อมูลภาครัฐ",
+          "nameEn": "Big Data, Analytics & Data Governance",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "cloud-emerging.blockchain-iot",
+          "nameTh": "เทคโนโลยีบล็อกเชน (Blockchain) และเทคโนโลยีดิจิทัลสมัยใหม่ (IoT, API Integration)",
+          "nameEn": "Blockchain & Modern Digital Tech",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "law.pdpa",
+      "nameTh": "พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒",
+      "nameEn": "Personal Data Protection Act B.E. 2562 (PDPA)",
+      "tier": "core",
+      "verbatimThaiAliases": ["พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒"],
+      "subtopics": [
+        {
+          "id": "law.pdpa.roles-lawful-basis",
+          "nameTh": "นิยามข้อมูลส่วนบุคคล/อ่อนไหว บทบาทผู้ควบคุม-ผู้ประมวลผล-DPO และฐานกฎหมาย",
+          "nameEn": "Roles (Controller/Processor/DPO) & Lawful Bases",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.pdpa.rights-breach-penalties",
+          "nameTh": "สิทธิเจ้าของข้อมูลส่วนบุคคล การแจ้งเหตุละเมิด (72 ชม.) และบทกำหนดโทษ",
+          "nameEn": "Data Subject Rights, Breach Notification & Penalties",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "nameTh": "ระบบเครือข่ายคอมพิวเตอร์และการสื่อสารข้อมูล",
+      "nameEn": "Computer Networks & Data Communications",
+      "tier": "common",
+      "verbatimThaiAliases": [
+        "ความรู้เรื่องระบบเครือข่ายคอมพิวเตอร์และการสื่อสาร",
+        "ความรู้เกี่ยวกับระบบเครือข่ายคอมพิวเตอร์",
+        "ระบบการสื่อสารข้อมูล (Data Communication)"
+      ],
+      "subtopics": [
+        {
+          "id": "network.osi-tcpip",
+          "nameTh": "แบบจำลอง OSI 7 Layers และ TCP/IP, โปรโตคอลและพอร์ตมาตรฐาน",
+          "nameEn": "OSI & TCP/IP Models, Protocols & Ports",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "network.ip-subnetting",
+          "nameTh": "การกำหนดหมายเลข IPv4/IPv6, CIDR และการคำนวณ Subnetting (VLSM)",
+          "nameEn": "IPv4/IPv6 Addressing & Subnetting",
+          "evidenceBasis": "standard-depth-from-syllabus",
+          "supportsGenerator": "subnetting"
+        },
+        {
+          "id": "network.devices-topologies",
+          "nameTh": "อุปกรณ์เครือข่าย (Switch, Router, AP, Firewall), LAN/WAN/VLAN/VPN และสื่อนำสัญญาณ",
+          "nameEn": "Network Devices, Switching/Routing, VLANs & Topologies",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        }
+      ]
+    },
+    {
+      "id": "law.computer-crime",
+      "nameTh": "พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. ๒๕๕๐ และที่แก้ไขเพิ่มเติม",
+      "nameEn": "Computer-Related Crime Act B.E. 2550 (and Amendment No. 2 B.E. 2560) & Traffic Log Notice B.E. 2564",
+      "tier": "common",
+      "verbatimThaiAliases": [
+        "พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. ๒๕๕๐ และที่แก้ไขเพิ่มเติม",
+        "ประกาศกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม เรื่อง หลักเกณฑ์การเก็บรักษาข้อมูลจราจรทางคอมพิวเตอร์ของผู้ให้บริการ พ.ศ. ๒๕๖๔"
+      ],
+      "subtopics": [
+        {
+          "id": "law.computer-crime.offenses-penalties",
+          "nameTh": "ฐานความผิดและบทกำหนดโทษ (มาตรา 5–16)",
+          "nameEn": "Offenses & Penalties (Sections 5–16)",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.computer-crime.log-retention-2564",
+          "nameTh": "อำนาจพนักงานเจ้าหน้าที่และประกาศกระทรวงดีอี พ.ศ. ๒๕๖๔ (เก็บรักษาข้อมูลจราจร 90 วัน)",
+          "nameEn": "Competent Official Powers & DE Traffic Log Retention Notice B.E. 2564",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "law.cybersecurity",
+      "nameTh": "พระราชบัญญัติการรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. ๒๕๖๒",
+      "nameEn": "Cybersecurity Act B.E. 2562",
+      "tier": "common",
+      "verbatimThaiAliases": ["พระราชบัญญัติการรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. ๒๕๖๒"],
+      "subtopics": [
+        {
+          "id": "law.cybersecurity.bodies-cii",
+          "nameTh": "โครงสร้างคณะกรรมการ (กมช./กปช./สกมช.) และหน่วยงานโครงสร้างพื้นฐานสำคัญ (CII 7 ด้าน)",
+          "nameEn": "Governance Bodies (NCSC) & Critical Information Infrastructure (CII)",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.cybersecurity.threat-levels",
+          "nameTh": "ระดับภัยคุกคามทางไซเบอร์ (ไม่ร้ายแรง / ร้ายแรง / วิกฤต) และอำนาจรับมือ",
+          "nameEn": "Cyber Threat Severity Levels & Response Powers",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "os",
+      "nameTh": "ระบบปฏิบัติการและชุดคำสั่งสำเร็จรูป",
+      "nameEn": "Operating Systems & Packaged Software",
+      "tier": "common",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับชุดคำสั่งระบบปฏิบัติการ ชุดคำสั่งสำเร็จรูป",
+        "ระบบปฏิบัติการต่าง ๆ",
+        "ระบบซอฟต์แวร์ (Software)"
+      ],
+      "subtopics": [
+        {
+          "id": "os.concepts-scheduling-memory",
+          "nameTh": "หน้าที่และโครงสร้างระบบปฏิบัติการ (Process, Memory, File System, Deadlock)",
+          "nameEn": "OS Core Concepts (Processes, Memory, File Systems)",
+          "evidenceBasis": "standard-depth-from-syllabus"
+        },
+        {
+          "id": "os.linux-windows-admin",
+          "nameTh": "การบริหารจัดการ Windows Server / Linux และชุดคำสั่งสำเร็จรูป",
+          "nameEn": "Linux & Windows Administration and Packaged Software",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "law.e-transactions",
+      "nameTh": "พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔ และที่แก้ไขเพิ่มเติม",
+      "nameEn": "Electronic Transactions Act B.E. 2544 (and Amendments)",
+      "tier": "common",
+      "verbatimThaiAliases": [
+        "พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔ และที่แก้ไขเพิ่มเติม",
+        "พระราชกฤษฎีกากำหนดหลักเกณฑ์และวิธีการในการทำธุรกรรมทางอิเล็กทรอนิกส์ภาครัฐ พ.ศ. ๒๕๔๙"
+      ],
+      "subtopics": [
+        {
+          "id": "law.e-transactions.signatures-validity",
+          "nameTh": "ผลทางกฎหมายของข้อมูลอิเล็กทรอนิกส์ ลายมือชื่ออิเล็กทรอนิกส์ และเวลาส่ง-รับข้อมูล",
+          "nameEn": "Legal Validity, Electronic Signatures & Dispatch/Receipt Rules",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.e-transactions.public-sector-decree",
+          "nameTh": "ธุรกรรมทางอิเล็กทรอนิกส์ภาครัฐ (พ.ร.ฎ. พ.ศ. ๒๕๔๙) และบทบาท สพธอ. (ETDA)",
+          "nameEn": "Public-Sector e-Transactions Decree B.E. 2549 & ETDA",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "law.digital-government",
+      "nameTh": "กฎหมายรัฐบาลดิจิทัลและการปฏิบัติราชการทางอิเล็กทรอนิกส์",
+      "nameEn": "Digital Government & Electronic Administrative Practices Laws",
+      "tier": "common",
+      "verbatimThaiAliases": [
+        "พระราชบัญญัติการปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๖๕",
+        "พระราชบัญญัติการบริหารงานและการให้บริการภาครัฐผ่านระบบดิจิทัล พ.ศ. ๒๕๖๒"
+      ],
+      "subtopics": [
+        {
+          "id": "law.digital-government.e-admin-2565",
+          "nameTh": "พระราชบัญญัติการปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๖๕",
+          "nameEn": "Electronic Administrative Practices Act B.E. 2565",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.digital-government.dga-act-2562",
+          "nameTh": "พระราชบัญญัติการบริหารงานและการให้บริการภาครัฐผ่านระบบดิจิทัล พ.ศ. ๒๕๖๒",
+          "nameEn": "Digitalization of Public Administration and Services Delivery Act B.E. 2562",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "it-management",
+      "nameTh": "การบริหารโครงการและการบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศ",
+      "nameEn": "IT Project Management, Risk Management & Governance",
+      "tier": "specialized",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับระบบบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศ (Risk Management)",
+        "การบริหารจัดการโครงการด้านสารสนเทศ (Project Management)"
+      ],
+      "subtopics": [
+        {
+          "id": "it-management.project-management",
+          "nameTh": "การบริหารจัดการโครงการด้านสารสนเทศ (PMBOK, WBS, Critical Path, TOR)",
+          "nameEn": "IT Project Management & Procurement Basics",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "it-management.risk-governance",
+          "nameTh": "การบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศ (IT Risk, BCP/DRP, COBIT/ITIL)",
+          "nameEn": "IT Risk Management & Service Governance",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "law.public-admin-info",
+      "nameTh": "กฎหมายการบริหารราชการแผ่นดิน ข้อมูลข่าวสาร และการรักษาความลับของทางราชการ",
+      "nameEn": "Public Administration, Official Information & State Secrecy Regulations",
+      "tier": "specialized",
+      "verbatimThaiAliases": [
+        "พระราชบัญญัติข้อมูลข่าวสารของราชการ พ.ศ. ๒๕๔๐ และที่แก้ไขเพิ่มเติม",
+        "พระราชบัญญัติระเบียบบริหารราชการแผ่นดิน พ.ศ. ๒๕๓๔ และที่แก้ไขเพิ่มเติม",
+        "พระราชกฤษฎีกาว่าด้วยหลักเกณฑ์และวิธีการบริหารกิจการบ้านเมืองที่ดี พ.ศ. ๒๕๔๖ และที่แก้ไขเพิ่มเติม",
+        "ระเบียบว่าด้วยการรักษาความลับของทางราชการ พ.ศ. ๒๕๔๔ และที่แก้ไขเพิ่มเติม"
+      ],
+      "subtopics": [
+        {
+          "id": "law.public-admin-info.official-info-2540",
+          "nameTh": "พระราชบัญญัติข้อมูลข่าวสารของราชการ พ.ศ. ๒๕๔๐",
+          "nameEn": "Official Information Act B.E. 2540",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.public-admin-info.secrecy-2544",
+          "nameTh": "ระเบียบว่าด้วยการรักษาความลับของทางราชการ พ.ศ. ๒๕๔๔ และที่แก้ไขเพิ่มเติม",
+          "nameEn": "Regulation on Maintenance of Official Secrets B.E. 2544",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "law.public-admin-info.state-admin-good-gov",
+          "nameTh": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน พ.ศ. ๒๕๓๔ และ พ.ร.ฎ.บ้านเมืองที่ดี พ.ศ. ๒๕๔๖",
+          "nameEn": "State Administration Act B.E. 2534 & Good Governance Decree B.E. 2546",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    },
+    {
+      "id": "agency-specific",
+      "nameTh": "ความรู้เฉพาะหน่วยงาน ภารกิจ และกฎหมายเฉพาะทาง",
+      "nameEn": "Agency-Specific Mission, Domain Laws & Special Requirements",
+      "tier": "agency-specific",
+      "verbatimThaiAliases": [
+        "ความรู้เกี่ยวกับภารกิจของหน่วยงาน",
+        "วิสัยทัศน์ โครงสร้าง ภารกิจ นโยบาย และยุทธศาสตร์"
+      ],
+      "subtopics": [
+        {
+          "id": "agency-specific.mission-structure",
+          "nameTh": "วิสัยทัศน์ พันธกิจ โครงสร้าง อำนาจหน้าที่ และยุทธศาสตร์ของหน่วยงาน",
+          "nameEn": "Agency Vision, Mission, Structure & Strategy",
+          "evidenceBasis": "verbatim-anchored"
+        },
+        {
+          "id": "agency-specific.domain-laws",
+          "nameTh": "กฎหมายเฉพาะภารกิจหน่วยงาน (เช่น ประมวลรัษฎากร, พ.ร.ก.อาชญากรรมทางเทคโนโลยี ๒๕๖๖)",
+          "nameEn": "Agency Domain Statutes",
+          "evidenceBasis": "verbatim-anchored"
+        }
+      ]
+    }
+  ]
+}

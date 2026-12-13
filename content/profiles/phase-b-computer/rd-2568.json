@@ -1,0 +1,88 @@
+{
+  "id": "rd-2568",
+  "packId": "phase-b-computer-core",
+  "nameTh": "กรมสรรพากร (พ.ศ. 2568) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "กรมสรรพากร 2568",
+  "agencyType": "central-ocsc",
+  "examYearBe": "2568",
+  "sourceUrls": [
+    "https://www.rd.go.th/fileadmin/download/jortor/53360/announce_RD_19022568.pdf"
+  ],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    {
+      "id": "sec-rd-sec",
+      "labelTh": "การบริหารความปลอดภัยสารสนเทศ (Security Management)",
+      "tagPattern": "security.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-db",
+      "labelTh": "โครงสร้างข้อมูลและการจัดการฐานข้อมูล",
+      "tagPattern": "database.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-sad",
+      "labelTh": "การวิเคราะห์และออกแบบระบบ",
+      "tagPattern": "sad.*",
+      "items": 6,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-prog",
+      "labelTh": "การพัฒนาและเขียนโปรแกรม และการทำงานชุดคำสั่งระบบคอมพิวเตอร์",
+      "tagPattern": "programming.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-infra",
+      "labelTh": "ฮาร์ดแวร์ โครงสร้างพื้นฐานระบบคอมพิวเตอร์ ระบบปฏิบัติการ และเครือข่าย",
+      "tagPattern": "hardware.*|os.*|network.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-risk",
+      "labelTh": "การบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศ (Risk Management) และโครงการ",
+      "tagPattern": "it-management.*",
+      "items": 4,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-tech",
+      "labelTh": "เครื่องมือและเทคโนโลยีการจัดการสมัยใหม่ (Cloud, AI, Big Data)",
+      "tagPattern": "cloud-emerging.*",
+      "items": 4,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-laws",
+      "labelTh": "กฎหมายไอทีและข้อมูลข่าวสาร (พ.ร.บ.คอมฯ, ธุรกรรมฯ, ไซเบอร์, PDPA, ข้อมูลข่าวสาร)",
+      "tagPattern": "law.computer-crime.*|law.e-transactions.*|law.cybersecurity.*|law.pdpa.*|law.public-admin-info.official-info-2540",
+      "items": 4,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-rd-agency",
+      "labelTh": "ความรู้เบื้องต้นประมวลรัษฎากรและภารกิจกรมสรรพากร",
+      "tagPattern": "agency-specific.rd-tax",
+      "items": 4,
+      "scorePerItem": 4,
+      "weightNote": "อ้างอิงประกาศกรมสรรพากร ข้อ (10)"
+    }
+  ],
+  "addons": ["rd-tax-basics"],
+  "timeLimitMin": 180,
+  "passCriteria": {
+    "overallPercent": 60,
+    "descriptionTh": "สอบข้อเขียน 3 ชั่วโมง คะแนนเต็ม 200 คะแนน เกณฑ์ผ่านไม่ต่ำกว่าร้อยละ 60 (120 คะแนน)"
+  },
+  "includesPhaseA": false,
+  "phaseAPackId": "pak-kor",
+  "hasWrittenOrPracticalComponent": false,
+  "notes": "อ้างอิงประกาศรับสมัครกรมสรรพากร ลงวันที่ 19 กุมภาพันธ์ พ.ศ. 2568 (คะแนนเต็ม 200 คะแนน เวลาสอบ 3 ชั่วโมง ครบทั้ง 13 หัวข้อ) โดยสัดส่วนจำนวนข้อต่อหัวข้อ (รวม 50 ข้อ × 4 คะแนน) เป็นการประมาณการเพื่อจำลองสอบเนื่องจากประกาศไม่ได้เผยแพร่จำนวนข้อรายหัวข้อ"
+}

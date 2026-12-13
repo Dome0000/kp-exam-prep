@@ -1,0 +1,21 @@
+{
+  "id": "local-dla-laws",
+  "targetPackId": "phase-b-computer-core",
+  "nameTh": "ชุดเสริมท้องถิ่น (กสถ. / อปท.) — ประกาศข้อมูลจราจร 2564 และงานคอมพิวเตอร์ อปท.",
+  "shortNameTh": "เสริมท้องถิ่น (กสถ.)",
+  "descriptionTh": "ข้อสอบและบทเรียนเจาะลึกประกาศกระทรวงดีอี เรื่องหลักเกณฑ์การเก็บรักษาข้อมูลจราจร พ.ศ. 2564 (ตามประกาศแก้ไข กสถ. 18 ก.พ. 2568) และภารกิจนักวิชาการคอมพิวเตอร์ในองค์กรปกครองส่วนท้องถิ่น",
+  "version": "1.0.0",
+  "extraTaxonomyTags": [
+    {
+      "id": "agency-specific.local-dla",
+      "parentTopicId": "agency-specific",
+      "nameTh": "ความรู้เฉพาะองค์กรปกครองส่วนท้องถิ่น (กสถ./อปท.) และประกาศข้อมูลจราจร พ.ศ. ๒๕๖๔",
+      "nameEn": "Local Government (DLA) Duties & Traffic Log Notice B.E. 2564"
+    }
+  ],
+  "sourceUrls": [
+    "https://snr.go.th/wp-content/uploads/2025/03/%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%88%E0%B8%B8%E0%B8%9A%E0%B8%B8%E0%B8%84%E0%B8%84%E0%B8%A5%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%A7%E0%B8%99%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%96%E0%B8%B4%E0%B9%88%E0%B8%99-%E0%B8%9E.%E0%B8%A8.-2568.pdf",
+    "https://thachang.go.th/files/com_networknews/2025-10_e694a671d84df67.pdf"
+  ],
+  "verifiedAt": "2026-12-13"
+}

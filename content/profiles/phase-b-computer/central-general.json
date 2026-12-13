@@ -1,0 +1,107 @@
+{
+  "id": "central-general",
+  "packId": "phase-b-computer-core",
+  "nameTh": "ทั่วไป (ราชการส่วนกลาง ก.พ.) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "ส่วนกลาง (ทั่วไป)",
+  "agencyType": "central-ocsc",
+  "examYearBe": "2566–2569",
+  "sourceUrls": [
+    "https://www.rd.go.th/fileadmin/download/jortor/53360/announce_RD_19022568.pdf",
+    "https://www.dss.go.th/images/hr/2568/2568-06-04-1.pdf",
+    "https://www.opsmoac.go.th/news-files-451491791130"
+  ],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    {
+      "id": "sec-hardware",
+      "labelTh": "ฮาร์ดแวร์ คอมพิวเตอร์แม่ข่าย และระบบเลขฐาน",
+      "tagPattern": "hardware.*",
+      "items": 5,
+      "scorePerItem": 4,
+      "weightNote": "ประมาณการจากความถี่ส่วนกลาง (78% ของประกาศ)"
+    },
+    {
+      "id": "sec-os",
+      "labelTh": "ระบบปฏิบัติการและชุดคำสั่งสำเร็จรูป",
+      "tagPattern": "os.*",
+      "items": 4,
+      "scorePerItem": 4,
+      "weightNote": "ประมาณการจากความถี่ส่วนกลาง"
+    },
+    {
+      "id": "sec-network",
+      "labelTh": "ระบบเครือข่ายคอมพิวเตอร์และการสื่อสารข้อมูล",
+      "tagPattern": "network.*",
+      "items": 6,
+      "scorePerItem": 4,
+      "weightNote": "ประมาณการจากความถี่ส่วนกลาง"
+    },
+    {
+      "id": "sec-security",
+      "labelTh": "ความมั่นคงปลอดภัยสารสนเทศและไซเบอร์",
+      "tagPattern": "security.*",
+      "items": 6,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อแกนหลัก (100% ของประกาศส่วนกลาง)"
+    },
+    {
+      "id": "sec-database",
+      "labelTh": "ระบบฐานข้อมูลและภาษา SQL / NoSQL",
+      "tagPattern": "database.*",
+      "items": 6,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อแกนหลัก (89% ของประกาศ)"
+    },
+    {
+      "id": "sec-sad",
+      "labelTh": "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ (SAD)",
+      "tagPattern": "sad.*",
+      "items": 5,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อแกนหลัก (89% ของประกาศ)"
+    },
+    {
+      "id": "sec-programming",
+      "labelTh": "การเขียนโปรแกรมและพัฒนาแอปพลิเคชัน",
+      "tagPattern": "programming.*",
+      "items": 5,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อแกนหลัก (89% ของประกาศ)"
+    },
+    {
+      "id": "sec-cloud-ai",
+      "labelTh": "คลาวด์ ปัญญาประดิษฐ์ (AI) และเทคโนโลยีสมัยใหม่",
+      "tagPattern": "cloud-emerging.*",
+      "items": 5,
+      "scorePerItem": 4,
+      "weightNote": "หัวข้อแกนหลักยุคใหม่ (78% ของประกาศ)"
+    },
+    {
+      "id": "sec-laws-core",
+      "labelTh": "กฎหมายดิจิทัลหลัก (PDPA, พ.ร.บ.คอมพิวเตอร์, พ.ร.บ.ไซเบอร์)",
+      "tagPattern": "law.pdpa.*|law.computer-crime.*|law.cybersecurity.*",
+      "items": 5,
+      "scorePerItem": 4,
+      "weightNote": "3 กฎหมายหลักที่ออกสอบบ่อยที่สุดในส่วนกลาง"
+    },
+    {
+      "id": "sec-laws-gov",
+      "labelTh": "พ.ร.บ.ธุรกรรมฯ และกฎหมายรัฐบาลดิจิทัล",
+      "tagPattern": "law.e-transactions.*|law.digital-government.*",
+      "items": 3,
+      "scorePerItem": 4,
+      "weightNote": "ประมาณการจากความถี่ส่วนกลาง"
+    }
+  ],
+  "addons": [],
+  "timeLimitMin": 180,
+  "passCriteria": {
+    "overallPercent": 60,
+    "descriptionTh": "ต้องได้คะแนนรวม ภาค ข. ไม่ต่ำกว่าร้อยละ 60 (120 จาก 200 คะแนน) ตามมาตรฐานประกาศรับสมัครส่วนกลาง ก.พ."
+  },
+  "includesPhaseA": false,
+  "phaseAPackId": "pak-kor",
+  "hasWrittenOrPracticalComponent": true,
+  "writtenComponentNoteTh": "บางหน่วยงานส่วนกลาง (เช่น กระทรวงการต่างประเทศ และกระทรวงพาณิชย์) มีข้อสอบอัตนัย 100–120 คะแนนควบคู่ข้อสอบปรนัย สามารถฝึกเพิ่มเติมได้ในโหมดอัตนัย/ปฏิบัติการ",
+  "notes": "โปรไฟล์มาตรฐานสังเคราะห์จากประกาศรับสมัครหน่วยงานส่วนกลาง ก.พ. พ.ศ. 2566–2569 (คะแนนเต็ม 200 เกณฑ์ผ่าน ≥ 60% เวลามาตรฐาน 3 ชม.) โดยสัดส่วนจำนวนข้อต่อหัวข้อเป็นการประมาณการเพื่อการฝึกซ้อมตามความถี่ใน syllabus-matrix.md เนื่องจากประกาศราชการส่วนใหญ่ไม่ได้ระบุจำนวนข้อรายหัวข้อ"
+}

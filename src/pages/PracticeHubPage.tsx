@@ -3,7 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
+  Building2,
   CheckCircle2,
+  ClipboardList,
   Filter,
   PenTool,
   ShieldCheck,
@@ -21,7 +23,7 @@ import { Switch } from '@/components/ui/switch';
 
 export function PracticeHubPage() {
   const navigate = useNavigate();
-  const { pack, isLoading, error } = useActiveExamPack();
+  const { pack, activeProfile, isLoading, error } = useActiveExamPack();
   const verifiedOnly = useAppStore((s) => s.verifiedOnlyPractice);
   const setVerifiedOnly = useAppStore((s) => s.setVerifiedOnlyPractice);
   const packId = pack?.manifest.id ?? 'pak-kor';
@@ -183,41 +185,141 @@ export function PracticeHubPage() {
         </CardContent>
       </Card>
 
+      {/* Active Agency Profile Notice */}
+      {activeProfile && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-xs">
+          <div className="flex items-center gap-2 text-foreground">
+            <Building2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              โปรไฟล์ที่ใช้งานอยู่: <strong>{activeProfile.nameTh}</strong> (คลังข้อสอบรวม{' '}
+              {pack.questions.length} ข้อปรนัย + {pack.writtenQuestions.length} ข้ออัตนัย/ปฏิบัติการ)
+            </span>
+          </div>
+          <Button asChild size="sm" variant="outline">
+            <Link to="/profiles">เปลี่ยนโปรไฟล์</Link>
+          </Button>
+        </div>
+      )}
+
       {/* Unlimited Procedural Generator */}
       <Card className="border-accent/50 bg-accent/10">
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <CardTitle className="flex items-center gap-2 text-base">
               <Sparkles className="h-5 w-5 text-warning" aria-hidden="true" />
-              <span>โจทย์สุ่มอัตโนมัติไม่จำกัด (อนุกรม และ ร้อยละ)</span>
+              <span>
+                {pack.manifest.type === 'phase-b'
+                  ? 'โจทย์สุ่มอัตโนมัติไม่จำกัด (Subnetting, SQL และเลขฐาน/หน่วยข้อมูล)'
+                  : 'โจทย์สุ่มอัตโนมัติไม่จำกัด (อนุกรม และ ร้อยละ)'}
+              </span>
             </CardTitle>
             <Badge variant="warning">สร้างโจทย์ใหม่ได้ไม่จำกัด + ตรวจคำตอบอัตโนมัติ</Badge>
           </div>
           <CardDescription>
-            ฝึกสปีดการคิดเลข ก.พ. ด้วยโจทย์สุ่มแบบมีรหัส Seed ตรวจสอบความถูกต้องของคำตอบทุกข้อพร้อมวิธีทำละเอียด
+            {pack.manifest.type === 'phase-b'
+              ? 'ฝึกคำนวณ Subnetting (CIDR/Network/Broadcast/VLSM), ทำนายผลและเลือกคำสั่ง SQL จากตารางจริง และแปลงเลขฐาน/หน่วยข้อมูลแบบมีรหัส Seed พร้อมเฉลยวิธีคิดทุกข้อ'
+              : 'ฝึกสปีดการคิดเลข ก.พ. ด้วยโจทย์สุ่มแบบมีรหัส Seed ตรวจสอบความถูกต้องของคำตอบทุกข้อพร้อมวิธีทำละเอียด'}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2.5">
-          <Button asChild size="sm">
-            <Link to="/practice/run?generator=number-series&count=10">
-              <span>สุ่มโจทย์อนุกรม 10 ข้อ</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
-          <Button asChild size="sm" variant="secondary">
-            <Link to="/practice/run?generator=percentage&count=10">
-              <span>สุ่มโจทย์ร้อยละ 10 ข้อ</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
-          <Button asChild size="sm" variant="outline">
-            <Link to="/practice/run?generator=mixed&count=15">
-              <span>สุ่มผสม อนุกรม + ร้อยละ (15 ข้อ)</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+          {pack.manifest.type === 'phase-b' ? (
+            <>
+              <Button asChild size="sm">
+                <Link to="/practice/run?generator=subnetting&count=10">
+                  <span>สุ่มโจทย์ Subnetting (10 ข้อ)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="secondary">
+                <Link to="/practice/run?generator=sql&count=10">
+                  <span>สุ่มโจทย์ภาษา SQL (10 ข้อ)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="secondary">
+                <Link to="/practice/run?generator=number-systems&count=10">
+                  <span>สุ่มโจทย์เลขฐาน/หน่วยข้อมูล (10 ข้อ)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/practice/run?generator=cs-mixed&count=15">
+                  <span>สุ่มผสมทั้ง 3 หมวด CS (15 ข้อ)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button asChild size="sm">
+                <Link to="/practice/run?generator=number-series&count=10">
+                  <span>สุ่มโจทย์อนุกรม 10 ข้อ</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="secondary">
+                <Link to="/practice/run?generator=percentage&count=10">
+                  <span>สุ่มโจทย์ร้อยละ 10 ข้อ</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+              <Button asChild size="sm" variant="outline">
+                <Link to="/practice/run?generator=mixed&count=15">
+                  <span>สุ่มผสม อนุกรม + ร้อยละ (15 ข้อ)</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </Button>
+            </>
+          )}
         </CardContent>
       </Card>
+
+      {/* Written / Practical Self-Check Rubric Mode */}
+      {pack.writtenQuestions.length > 0 && (
+        <Card className="border-primary/30 bg-primary/5">
+          <CardHeader className="pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <CardTitle className="flex items-center gap-2 text-base">
+                <ClipboardList className="h-5 w-5 text-primary" aria-hidden="true" />
+                <span>ฝึกเขียนตอบอัตนัยและปฏิบัติการ (ประเมินตนเองด้วยเกณฑ์ Rubric)</span>
+              </CardTitle>
+              <Badge variant="outline">
+                {pack.writtenQuestions.length} โจทย์ • ไม่ตรวจอัตโนมัติ (ประเมินตนเอง)
+              </Badge>
+            </div>
+            <CardDescription>
+              รองรับสนามสอบที่มีข้อสอบอัตนัยหรือปฏิบัติการ (เช่น กต., กระทรวงพาณิชย์, มหาวิทยาลัย)
+              ฝึกเขียนร่างคำตอบแล้วเทียบกับแนวคำตอบมาตรฐานและให้คะแนนตนเองตามเช็กลิสต์ Rubric
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2.5">
+            <Button asChild size="sm">
+              <Link to="/practice/run?mode=written">
+                <span>ฝึกอัตนัย + ปฏิบัติการทั้งหมด ({pack.writtenQuestions.length} ข้อ)</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/practice/run?mode=written&format=essay">
+                <span>
+                  เฉพาะข้อสอบอัตนัย (
+                  {pack.writtenQuestions.filter((w) => w.formatKind === 'essay').length} ข้อ)
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="outline">
+              <Link to="/practice/run?mode=written&format=practical">
+                <span>
+                  เฉพาะข้อสอบปฏิบัติการ (
+                  {pack.writtenQuestions.filter((w) => w.formatKind === 'practical').length} ข้อ)
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Browse by Subject & Topic */}
       <div className="space-y-6">

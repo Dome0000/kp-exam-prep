@@ -1,6 +1,14 @@
-import { useEffect, useState } from 'react';
-import { getPackManifest, listAvailablePacks, loadExamPack } from '@/packs/registry';
-import type { BlueprintLevel, LoadedExamPack, PackManifest } from '@/packs/schema';
+import { useEffect, useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { listCustomProfiles } from '@/db/repository';
+import { resolvePackWithProfile } from '@/packs/profileResolver';
+import { getPackManifest, listAvailablePacks, listBuiltInProfiles } from '@/packs/registry';
+import type {
+  AgencyProfile,
+  BlueprintLevel,
+  LoadedExamPack,
+  PackManifest,
+} from '@/packs/schema';
 import { useAppStore } from '@/store/useAppStore';
 
 export interface UseActiveExamPackResult {
@@ -8,6 +16,10 @@ export interface UseActiveExamPackResult {
   manifest: PackManifest | undefined;
   allPacks: PackManifest[];
   selectedLevel: BlueprintLevel | undefined;
+  activeProfile: AgencyProfile | null;
+  builtInProfiles: AgencyProfile[];
+  customProfiles: AgencyProfile[];
+  allProfiles: AgencyProfile[];
   isLoading: boolean;
   error: string | null;
 }
@@ -15,21 +27,52 @@ export interface UseActiveExamPackResult {
 export function useActiveExamPack(): UseActiveExamPackResult {
   const activePackId = useAppStore((s) => s.activePackId);
   const selectedLevelByPack = useAppStore((s) => s.selectedLevelByPack);
+  const activeProfileByPack = useAppStore((s) => s.activeProfileByPack);
+
   const allPacks = listAvailablePacks();
   const manifest = getPackManifest(activePackId) ?? allPacks[0];
+  const resolvedPackId = manifest?.id ?? activePackId;
+
+  const builtInProfiles = useMemo(
+    () => (manifest?.usesProfiles ? listBuiltInProfiles(resolvedPackId) : []),
+    [manifest?.usesProfiles, resolvedPackId],
+  );
+
+  const customProfiles = useLiveQuery(
+    () => (manifest?.usesProfiles ? listCustomProfiles(resolvedPackId) : Promise.resolve([])),
+    [manifest?.usesProfiles, resolvedPackId],
+    [],
+  );
+
+  const allProfiles = useMemo(
+    () => [...builtInProfiles, ...customProfiles],
+    [builtInProfiles, customProfiles],
+  );
+
+  const activeProfile = useMemo(() => {
+    if (!manifest?.usesProfiles) return null;
+    const requestedId = activeProfileByPack[resolvedPackId] ?? manifest.defaultProfileId;
+    return (
+      allProfiles.find((p) => p.id === requestedId) ??
+      allProfiles[0] ??
+      null
+    );
+  }, [manifest?.usesProfiles, manifest?.defaultProfileId, activeProfileByPack, resolvedPackId, allProfiles]);
+
+  const activeProfileKey = activeProfile
+    ? `${activeProfile.id}:${activeProfile.addons.join(',')}:${activeProfile.verifiedAt}:${activeProfile.sections.length}`
+    : 'none';
 
   const [pack, setPack] = useState<LoadedExamPack | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const resolvedPackId = manifest?.id ?? activePackId;
 
   useEffect(() => {
     let cancelled = false;
     setIsLoading(true);
     setError(null);
 
-    loadExamPack(resolvedPackId)
+    resolvePackWithProfile(resolvedPackId, activeProfile)
       .then((loaded) => {
         if (!cancelled) {
           setPack(loaded);
@@ -46,7 +89,8 @@ export function useActiveExamPack(): UseActiveExamPackResult {
     return () => {
       cancelled = true;
     };
-  }, [resolvedPackId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolvedPackId, activeProfileKey]);
 
   const selectedLevelId =
     selectedLevelByPack[resolvedPackId] ?? pack?.blueprint.defaultLevelId ?? 'bachelor';
@@ -58,6 +102,10 @@ export function useActiveExamPack(): UseActiveExamPackResult {
     manifest,
     allPacks,
     selectedLevel,
+    activeProfile,
+    builtInProfiles,
+    customProfiles,
+    allProfiles,
     isLoading,
     error,
   };

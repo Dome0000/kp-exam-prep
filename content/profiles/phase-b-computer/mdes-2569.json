@@ -1,0 +1,74 @@
+{
+  "id": "mdes-2569",
+  "packId": "phase-b-computer-core",
+  "nameTh": "สำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (พ.ศ. 2569) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "กระทรวงดีอี 2569",
+  "agencyType": "central-ocsc",
+  "examYearBe": "2569",
+  "sourceUrls": [
+    "https://personnel.moi.go.th/recruitment/4065%2011%2003%2069.pdf"
+  ],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    {
+      "id": "sec-mdes-public-admin",
+      "labelTh": "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน, พ.ร.ฎ.บ้านเมืองที่ดี และระเบียบรักษาความลับฯ",
+      "tagPattern": "law.public-admin-info.*",
+      "items": 6,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-mdes-eadmin",
+      "labelTh": "พ.ร.บ.การปฏิบัติราชการทางอิเล็กทรอนิกส์ 2565 และรัฐบาลดิจิทัล",
+      "tagPattern": "law.digital-government.*",
+      "items": 5,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-mdes-digital-laws",
+      "labelTh": "พ.ร.บ.คอมพิวเตอร์, ธุรกรรมฯ, ไซเบอร์ และ PDPA",
+      "tagPattern": "law.computer-crime.*|law.e-transactions.*|law.cybersecurity.*|law.pdpa.*",
+      "items": 10,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-mdes-tech-crime",
+      "labelTh": "พ.ร.ก.ปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 และภารกิจกระทรวงดีอี",
+      "tagPattern": "agency-specific.mdes-tech-crime",
+      "items": 6,
+      "scorePerItem": 4,
+      "weightNote": "อ้างอิงประกาศ สป.ดศ. พ.ศ. 2569 ข้อ (8)"
+    },
+    {
+      "id": "sec-mdes-security",
+      "labelTh": "การรักษาความมั่นคงปลอดภัยไซเบอร์",
+      "tagPattern": "security.*",
+      "items": 7,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-mdes-server-cloud",
+      "labelTh": "เครื่องคอมพิวเตอร์แม่ข่าย ระบบคลาวด์ และเทคโนโลยีดิจิทัลสมัยใหม่",
+      "tagPattern": "hardware.*|cloud-emerging.*",
+      "items": 10,
+      "scorePerItem": 4
+    },
+    {
+      "id": "sec-mdes-network-data",
+      "labelTh": "เครือข่าย ฐานข้อมูล และระบบเทคโนโลยีดิจิทัลทั่วไป",
+      "tagPattern": "network.*|database.*|sad.*",
+      "items": 6,
+      "scorePerItem": 4
+    }
+  ],
+  "addons": ["public-admin-digital-laws"],
+  "timeLimitMin": 180,
+  "passCriteria": {
+    "overallPercent": 60,
+    "descriptionTh": "สอบข้อเขียน คะแนนเต็ม 200 คะแนน เกณฑ์ผ่านไม่ต่ำกว่าร้อยละ 60 (120 คะแนน)"
+  },
+  "includesPhaseA": false,
+  "phaseAPackId": "pak-kor",
+  "hasWrittenOrPracticalComponent": false,
+  "notes": "อ้างอิงประกาศรับสมัครสำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม ลงวันที่ 24 กุมภาพันธ์ พ.ศ. 2569 (เน้นกลุ่มกฎหมายดิจิทัล กฎหมายบริหารราชการ พ.ร.ก.อาชญากรรมทางเทคโนโลยี 2566 ความมั่นคงไซเบอร์ เครื่องแม่ข่าย และคลาวด์) เวลาสอบ 180 นาทีและสัดส่วนจำนวนข้อรายหัวข้อเป็นการประมาณการเพื่อจำลองสอบ"
+}

@@ -15,6 +15,7 @@ import type { DifficultyLevel } from '@/packs/schema';
 import { useAppStore } from '@/store/useAppStore';
 import { PassageGroupCard } from '@/components/content/PassageGroupCard';
 import { QuestionCard } from '@/components/content/QuestionCard';
+import { WrittenRubricCard } from '@/components/content/WrittenRubricCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -30,12 +31,18 @@ export function PracticeSessionPage() {
   const packId = pack?.manifest.id ?? 'pak-kor';
   const subjectId = searchParams.get('subject') ?? undefined;
   const topicId = searchParams.get('topic') ?? undefined;
+  const tagPattern = searchParams.get('tagPattern') ?? undefined;
+  const formatFilter = searchParams.get('format') as 'essay' | 'practical' | null;
   const mode = searchParams.get('mode') ?? undefined;
   const generatorParam = searchParams.get('generator') as GeneratorKind | null;
   const diffParam = searchParams.get('difficulty');
   const difficulty = diffParam ? (Number(diffParam) as DifficultyLevel) : undefined;
   const limitParam = searchParams.get('limit') ?? searchParams.get('count');
   const limit = limitParam ? Math.max(1, Number(limitParam)) : undefined;
+
+  const [writtenResults, setWrittenResults] = useState<
+    Record<string, { selfScore: number; maxSelfScore: number }>
+  >({});
 
   const [genSeed, setGenSeed] = useState<number>(() => {
     const s = Number(searchParams.get('seed'));
@@ -50,6 +57,16 @@ export function PracticeSessionPage() {
   const [finished, setFinished] = useState(false);
   const [capturedModeIds, setCapturedModeIds] = useState<string[] | null>(null);
   const itemShownAtRef = useRef<number>(Date.now());
+
+  const sessionKey = `${packId}|${subjectId ?? ''}|${topicId ?? ''}|${tagPattern ?? ''}|${mode ?? ''}|${generatorParam ?? ''}|${diffParam ?? ''}|${limitParam ?? ''}|${formatFilter ?? ''}`;
+  useEffect(() => {
+    setCurrentIndex(0);
+    setAnswers({});
+    setFinished(false);
+    setCapturedModeIds(null);
+    setWrittenResults({});
+    itemShownAtRef.current = Date.now();
+  }, [sessionKey]);
 
   if (mode === 'mistakes' && capturedModeIds === null && mistakes.length > 0) {
     setCapturedModeIds(mistakes.map((m) => m.questionId));
@@ -78,6 +95,7 @@ export function PracticeSessionPage() {
     return selectQuestionsForPractice(pack, {
       subject: subjectId,
       topic: topicId,
+      tagPattern,
       difficulty,
       verifiedOnly,
       limit,
@@ -94,8 +112,19 @@ export function PracticeSessionPage() {
     bookmarks,
     subjectId,
     topicId,
+    tagPattern,
     verifiedOnly,
   ]);
+
+  const writtenItems = useMemo(() => {
+    if (mode !== 'written' || !pack) return [];
+    return pack.writtenQuestions.filter((w) => {
+      if (formatFilter && w.formatKind !== formatFilter) return false;
+      if (subjectId && w.subject !== subjectId) return false;
+      if (topicId && w.topic !== topicId) return false;
+      return true;
+    });
+  }, [mode, pack, formatFilter, subjectId, topicId]);
 
   const bookmarkedSet = useMemo(() => new Set(bookmarks.map((b) => b.questionId)), [bookmarks]);
 
@@ -118,6 +147,7 @@ export function PracticeSessionPage() {
         questionId: currentQuestion.id,
         subjectId: currentQuestion.subject,
         topicId: currentQuestion.topic,
+        taxonomyTag: currentQuestion.taxonomyTag,
         selectedAnswer: choiceIdx,
         isCorrect: choiceIdx === currentQuestion.answer,
         timeSpentMs: elapsed,
@@ -164,6 +194,106 @@ export function PracticeSessionPage() {
 
   if (isLoading) return <LoadingState message="กำลังเตรียมชุดข้อสอบ..." />;
   if (error || !pack) return <ErrorState message={error ?? 'ไม่พบข้อมูลชุดข้อสอบ'} />;
+
+  // Written / Practical Self-Check Rubric Mode
+  if (mode === 'written') {
+    if (writtenItems.length === 0) {
+      return (
+        <EmptyState
+          title="ไม่พบข้อสอบอัตนัยหรือปฏิบัติการในชุดนี้"
+          description="เลือกชุดข้อสอบ ภาค ข. คอมพิวเตอร์ หรือปรับตัวกรองใหม่"
+          action={
+            <Button asChild>
+              <Link to="/practice">กลับหน้าฝึกทำโจทย์</Link>
+            </Button>
+          }
+        />
+      );
+    }
+
+    const wIdx = Math.min(currentIndex, writtenItems.length - 1);
+    const currentWritten = writtenItems[wIdx]!;
+    const completedWrittenCount = Object.keys(writtenResults).length;
+
+    const handleSaveWritten = async (selfScore: number, maxSelfScore: number) => {
+      const elapsed = Math.max(0, Date.now() - itemShownAtRef.current);
+      setWrittenResults((prev) => ({
+        ...prev,
+        [currentWritten.id]: { selfScore, maxSelfScore },
+      }));
+      await recordQuestionAttempt({
+        packId: pack.manifest.id,
+        questionId: currentWritten.id,
+        subjectId: currentWritten.subject,
+        topicId: currentWritten.topic,
+        taxonomyTag: currentWritten.taxonomyTag,
+        selectedAnswer: -1,
+        isCorrect: maxSelfScore > 0 ? selfScore / maxSelfScore >= 0.6 : false,
+        selfScore,
+        maxSelfScore,
+        timeSpentMs: elapsed,
+        mode: 'written-self-check',
+      });
+    };
+
+    return (
+      <div className="mx-auto max-w-3xl space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/practice">
+              <ArrowLeft className="h-4 w-4" />
+              <span>กลับหน้าฝึกทำโจทย์</span>
+            </Link>
+          </Button>
+          <Badge variant="secondary">
+            ประเมินตนเองแล้ว {completedWrittenCount} / {writtenItems.length} ข้อ
+          </Badge>
+        </div>
+
+        <Progress
+          value={((wIdx + 1) / writtenItems.length) * 100}
+          aria-label="ความคืบหน้าการฝึกอัตนัยและปฏิบัติการ"
+        />
+
+        <WrittenRubricCard
+          key={currentWritten.id}
+          question={currentWritten}
+          questionNumber={wIdx + 1}
+          totalQuestions={writtenItems.length}
+          savedResult={writtenResults[currentWritten.id]}
+          onSaveSelfCheck={(s, m) => void handleSaveWritten(s, m)}
+        />
+
+        <div className="flex items-center justify-between gap-3">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={wIdx === 0}
+            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>ข้อก่อนหน้า</span>
+          </Button>
+          {wIdx < writtenItems.length - 1 ? (
+            <Button
+              type="button"
+              onClick={() => setCurrentIndex((i) => Math.min(writtenItems.length - 1, i + 1))}
+            >
+              <span>ข้อถัดไป</span>
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          ) : (
+            <Button asChild variant="success">
+              <Link to="/practice">
+                <CheckCircle2 className="h-4 w-4" />
+                <span>เสร็จสิ้นการฝึกอัตนัย</span>
+              </Link>
+            </Button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (questions.length === 0 || !currentQuestion) {
     return (

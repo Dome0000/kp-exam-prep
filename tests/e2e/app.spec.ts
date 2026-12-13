@@ -49,4 +49,43 @@ test.describe('พร้อมสอบ ก.พ. E2E user journey', () => {
     await page.getByRole('button', { name: 'ดูคำตอบ', exact: true }).click();
     await expect(page.getByText('คำตอบและสาระสำคัญ')).toBeVisible();
   });
+
+  test('phase B computer: profile picker -> weighted coverage -> CS generator -> written rubric -> custom builder', async ({
+    page,
+  }) => {
+    await page.goto('./#/profiles');
+    await expect(
+      page.getByRole('heading', { name: /เลือกภาคสอบ ตำแหน่ง และโปรไฟล์หน่วยงาน/ }),
+    ).toBeVisible();
+
+    // Activate local-dla (กสถ.) profile
+    const dlaCard = page
+      .locator('div', { hasText: 'ท้องถิ่น (กสถ. / อปท. ทั่วประเทศ)' })
+      .filter({ has: page.getByRole('button', { name: /เลือกใช้โปรไฟล์นี้/ }) })
+      .last();
+    await dlaCard.getByRole('button', { name: /เลือกใช้โปรไฟล์นี้/ }).click();
+
+    // Dashboard adapts with TopicCoveragePanel
+    await expect(page.getByText('ความพร้อมรายหัวข้อตามน้ำหนักโปรไฟล์')).toBeVisible();
+
+    // Practice Hub shows CS procedural generators + Written Rubric
+    await page.getByRole('link', { name: 'ฝึกทำโจทย์' }).first().click();
+    await expect(page.getByText(/Subnetting, SQL และเลขฐาน/)).toBeVisible();
+    await page.getByRole('link', { name: /สุ่มโจทย์ Subnetting/ }).click();
+    await expect(page.getByText('ข้อที่ 1 / 10')).toBeVisible();
+    await page.keyboard.press('1');
+    await expect(page.getByText('คำอธิบายเหตุผล:')).toBeVisible();
+
+    // Written/Practical self-check rubric mode
+    await page.goto('./#/practice/run?mode=written');
+    await expect(page.getByText(/โหมดฝึกเขียนตอบและประเมินตนเองด้วยเกณฑ์ Rubric/)).toBeVisible();
+    await page.getByRole('button', { name: /เปิดดูแนวคำตอบมาตรฐาน/ }).click();
+    await expect(page.getByText('เกณฑ์การประเมินตนเอง (Self-Check Rubric)')).toBeVisible();
+
+    // Custom Profile Builder offline parser
+    await page.goto('./#/profiles/builder');
+    await page.getByRole('button', { name: /โหลดตัวอย่างข้อความประกาศ/ }).click();
+    await page.getByRole('button', { name: /วิเคราะห์และจับคู่หัวข้ออัตโนมัติ/ }).click();
+    await expect(page.getByText(/ขั้นตอนที่ 2: ตรวจสอบและปรับแท็กหัวข้อ/)).toBeVisible();
+  });
 });

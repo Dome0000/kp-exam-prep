@@ -100,7 +100,10 @@ export function buildTodayTasks(ctx: TodayTasksContext): DailyTaskItem[] {
     tasks.push({
       id: 'task-flashcards',
       title: 'ทบทวนแฟลชการ์ดมาตรากฎหมาย (5–10 ใบ)',
-      subtitle: 'ย้ำมาตราสำคัญทั้ง 6 ฉบับของวิชาความรู้และลักษณะการเป็นข้าราชการที่ดี',
+      subtitle:
+        ctx.pack.manifest.type === 'phase-b'
+          ? 'ย้ำมาตราสำคัญด้าน PDPA, พ.ร.บ.คอมพิวเตอร์ฯ, ไซเบอร์, ธุรกรรมฯ และรัฐบาลดิจิทัล'
+          : 'ย้ำมาตราสำคัญทั้ง 6 ฉบับของวิชาความรู้และลักษณะการเป็นข้าราชการที่ดี',
       to: '/review?tab=flashcards',
       completed: false,
       priority: 'normal',

@@ -7,6 +7,7 @@ export type FontSizePreference = 'normal' | 'large' | 'xlarge';
 interface AppState {
   activePackId: string;
   selectedLevelByPack: Record<string, string>;
+  activeProfileByPack: Record<string, string>;
   onboardingCompleted: boolean;
   targetExamDate: string | null; // YYYY-MM-DD
   dailyGoalItems: number;
@@ -15,6 +16,8 @@ interface AppState {
   verifiedOnlyPractice: boolean;
   setActivePackId: (packId: string) => void;
   setSelectedLevel: (packId: string, levelId: string) => void;
+  setActiveProfile: (packId: string, profileId: string) => void;
+  selectPackAndProfile: (packId: string, profileId?: string) => void;
   completeOnboarding: (params: { targetExamDate: string | null; dailyGoalItems: number }) => void;
   setTargetExamDate: (date: string | null) => void;
   setDailyGoalItems: (count: number) => void;
@@ -31,6 +34,9 @@ export const useAppStore = create<AppState>()(
       selectedLevelByPack: {
         'pak-kor': 'bachelor',
       },
+      activeProfileByPack: {
+        'phase-b-computer-core': 'central-general',
+      },
       onboardingCompleted: false,
       targetExamDate: null,
       dailyGoalItems: 15,
@@ -44,6 +50,23 @@ export const useAppStore = create<AppState>()(
             ...state.selectedLevelByPack,
             [packId]: levelId,
           },
+        })),
+      setActiveProfile: (packId, profileId) =>
+        set((state) => ({
+          activeProfileByPack: {
+            ...state.activeProfileByPack,
+            [packId]: profileId,
+          },
+        })),
+      selectPackAndProfile: (packId, profileId) =>
+        set((state) => ({
+          activePackId: packId,
+          activeProfileByPack: profileId
+            ? {
+                ...state.activeProfileByPack,
+                [packId]: profileId,
+              }
+            : state.activeProfileByPack,
         })),
       completeOnboarding: ({ targetExamDate, dailyGoalItems }) =>
         set({ onboardingCompleted: true, targetExamDate, dailyGoalItems }),

@@ -1,0 +1,2225 @@
+[
+  {
+    "id": "pbc-db-015",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในตาราง `civil_servants(emp_id, citizen_id, email, full_name, dept_id)` หาก `emp_id`, `citizen_id` และ `email` ต่างมีคุณสมบัติระบุตัวตนแต่ละแถวได้ไม่ซ้ำกันและไม่เป็นค่าว่าง ทั้งสามคอลัมน์นี้จัดเป็นคีย์ประเภทใดก่อนถูกเลือกเป็น Primary Key",
+    "choices": [
+      "Foreign Key (คีย์นอก)",
+      "Partial Key (คีย์บางส่วน)",
+      "Composite Key (คีย์ผสม)",
+      "Candidate Key (คีย์คู่แข่ง)"
+    ],
+    "answer": 3,
+    "explanation": "Candidate Key คือคอลัมน์หรือกลุ่มคอลัมน์ที่มีคุณสมบัติระบุแต่ละแถวได้อย่างไม่ซ้ำกัน (Minimal Superkey) ซึ่งมีสิทธิ์ได้รับเลือกเป็น Primary Key ส่วนคีย์คู่แข่งอื่นที่ไม่ได้ถูกเลือกเป็น Primary Key จะเรียกว่า Alternate Key ขณะที่ Foreign Key ใช้เชื่อมโยงข้ามตาราง และ Partial Key ใช้กับ Weak Entity",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Candidate Key",
+      "Relational Model"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-016",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "หน่วยงานราชการออกแบบระบบเบิกจ่ายพัสดุ โดยกำหนดให้เอนทิตี 'รายการพัสดุย่อยในใบเบิก' ไม่สามารถดำรงอยู่ได้หากไม่มี 'ใบเบิกพัสดุ' และต้องอาศัยเลขที่ใบเบิกร่วมกับลำดับรายการเพื่อระบุตัวตน ใน ER Diagram เอนทิตี 'รายการพัสดุย่อยในใบเบิก' เรียกว่าอะไร",
+    "choices": [
+      "Weak Entity (เอนทิตีอ่อนแอ)",
+      "Supertype Entity (เอนทิตีแม่)",
+      "Associative Entity (เอนทิตีเชื่อมความสัมพันธ์อิสระ)",
+      "Strong Entity (เอนทิตีแข็งแกร่ง)"
+    ],
+    "answer": 0,
+    "explanation": "Weak Entity คือเอนทิตีที่ไม่มีคีย์หลักเป็นของตนเองอย่างสมบูรณ์ (มีเพียง Partial Key เช่น ลำดับรายการ) และต้องพึ่งพาการดำรงอยู่ของ Identifying/Owner Entity (ในที่นี้คือ 'ใบเบิกพัสดุ') โดยจะใช้ Primary Key ของเอนทิตีแม่ร่วมกับ Partial Key ของตนเองเป็นคีย์หลัก",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "ER Diagram",
+      "Weak Entity"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-017",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "นักวิชาการคอมพิวเตอร์ตรวจสอบตาราง `course_registrations(officer_id, course_id, officer_name, reg_date)` ซึ่งมีคีย์หลักผสม `(officer_id, course_id)` และพบว่า `officer_name` ขึ้นอยู่กับ `officer_id` เพียงคอลัมน์เดียว ตารางนี้ยังไม่ผ่านบรรทัดฐานระดับใด และควรแก้ไขอย่างไร",
+    "choices": [
+      "ยังไม่ผ่าน 1NF เนื่องจากมีข้อมูลหลายค่าปะปนอยู่ในคอลัมน์เดียวกันทั้งหมด",
+      "ยังไม่ผ่าน 2NF เพราะมี Partial Dependency จึงต้องแยก `officers(officer_id, officer_name)` ออกเป็นอีกตาราง",
+      "ยังไม่ผ่าน 3NF เพราะ `reg_date` มีความขึ้นต่อกันแบบถ่ายทอดผ่าน `officer_name`",
+      "ผ่านระดับ BCNF แล้ว แต่ยังต้องเพิ่มคอลัมน์ลำดับรายการเป็นคีย์หลักแทน"
+    ],
+    "answer": 1,
+    "explanation": "การที่คอลัมน์ที่ไม่ใช่คีย์ (`officer_name`) ขึ้นอยู่กับเพียงส่วนหนึ่งของคีย์หลักผสม (`officer_id`) เรียกว่า Partial Dependency ซึ่งขัดต่อกฎ 2NF (Second Normal Form) วิธีแก้ไขคือแยก `officer_id` และ `officer_name` ไปไว้ในตาราง `officers` แล้วคงเฉพาะคีย์ผสมและ `reg_date` ไว้ในตารางลงทะเบียน",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Normalization",
+      "2NF",
+      "Partial Dependency"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-018",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ในความสัมพันธ์แบบหนึ่งต่อหลาย (1:N) ระหว่างเอนทิตี 'กอง/สำนัก (Department)' (1) กับ 'ข้าราชการ (Officer)' (N) โดยข้าราชการทุกคนต้องสังกัดกองใดกองหนึ่งเสมอ (Total Participation) เมื่อแปลงเป็นตารางเชิงสัมพันธ์ ควรออกแบบอย่างไร",
+    "choices": [
+      "นำ `officer_id` ไปเป็น Foreign Key ในตาราง `Department`",
+      "เก็บรายชื่อ `officer_id` ทั้งหมดเป็นอาร์เรย์ในแถวของ `Department`",
+      "สร้างตารางเชื่อมกลางเก็บเฉพาะ `dept_id` กับ `officer_id` โดยบังคับเป็น 1:1",
+      "นำ `dept_id` ไปเป็น Foreign Key แบบ `NOT NULL` ในตาราง `Officer`"
+    ],
+    "answer": 3,
+    "explanation": "เมื่อแปลงความสัมพันธ์ 1:N เป็นตาราง ให้ย้าย Primary Key ของฝั่ง '1' (`Department`) ไปเป็น Foreign Key ในตารางฝั่ง 'N' (`Officer`) และเนื่องจากข้าราชการฝั่ง N มีความร่วมแบบบังคับ (Total Participation) จึงกำหนดคอลัมน์ `dept_id` เป็น `NOT NULL` เพื่อรับประกันว่าไม่มีข้าราชการที่ไร้สังกัด",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "ER Diagram",
+      "Cardinality",
+      "Foreign Key"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-019",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ตาราง `project_advisors(student_id, subject_code, advisor_id)` มีกฎว่า 1) คู่ `(student_id, subject_code)` กำหนด `advisor_id` ได้หนึ่งคน และ 2) อาจารย์ที่ปรึกษา 1 คน (`advisor_id`) สอนเพียง 1 วิชา (`subject_code`) เท่านั้น แต่ 1 วิชามีอาจารย์หลายคนได้ ตารางนี้อยู่ใน 3NF แต่ยังไม่เป็น BCNF เพราะเหตุใด",
+    "choices": [
+      "เพราะ `student_id` มีค่าซ้ำกันได้มากกว่าหนึ่งแถวในตาราง",
+      "เพราะตารางมีจำนวนคอลัมน์น้อยกว่า 4 คอลัมน์จึงไม่สามารถเป็น BCNF",
+      "เพราะมี Functional Dependency `advisor_id → subject_code` ซึ่งตัวกำหนด (`advisor_id`) ไม่ใช่ Superkey ของตาราง",
+      "เพราะ `subject_code` เป็นข้อความไม่ใช่ตัวเลขจำนวนเต็ม"
+    ],
+    "answer": 2,
+    "explanation": "BCNF (Boyce-Codd Normal Form) กำหนดว่าทุก Functional Dependency `X → Y` (ที่ไม่ใช่ Trivial) ตัวกำหนด `X` ต้องเป็น Superkey เสมอ ในกรณีนี้ `(student_id, subject_code)` และ `(student_id, advisor_id)` เป็น Candidate Key แม้ตารางจะผ่าน 3NF (เพราะ `subject_code` เป็นส่วนหนึ่งของคีย์) แต่การที่ `advisor_id → subject_code` มีตัวกำหนดที่ไม่ใช่ Superkey ทำให้เกิดความซ้ำซ้อนระหว่างอาจารย์กับวิชา จึงยังไม่ผ่าน BCNF",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Normalization",
+      "BCNF"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-020",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "modeling-normalization",
+    "taxonomyTag": "database.modeling-normalization",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "หน่วยงานแห่งหนึ่งเก็บข้อมูลการยืมครุภัณฑ์ไว้ในตารางเดียวคือ `asset_loans(loan_id, asset_code, asset_name, borrower_id, borrower_dept)` หากระบบลบรายการยืมครั้งสุดท้ายของครุภัณฑ์รหัส 'PC-099' ออกจากตาราง จะทำให้ข้อมูลชื่อครุภัณฑ์ 'PC-099' หายไปจากระบบด้วย ปัญหานี้คือความผิดปกติใด และเหตุใดบางระบบรายงานจึงยังเลือกทำ Denormalization",
+    "choices": [
+      "Insertion Anomaly; และทำ Denormalization เพื่อเพิ่มความปลอดภัยของการเข้ารหัส",
+      "Referential Anomaly; และทำ Denormalization เพื่อประหยัดพื้นที่ดิสก์ให้เหลือน้อยที่สุด",
+      "Update Anomaly; และทำ Denormalization เพื่อบังคับให้ระบบผ่านกฎ 4NF",
+      "Deletion Anomaly; และบางระบบรายงานทำ Denormalization เพื่อลดจำนวนการ `JOIN` ทำให้สืบค้นข้อมูลสรุปได้เร็วขึ้น"
+    ],
+    "answer": 3,
+    "explanation": "การลบข้อมูลหนึ่งทำให้ข้อมูลอีกเอนทิตีที่ปะปนอยู่ในตารางเดียวกันสูญหายไปด้วยเรียกว่า Deletion Anomaly (ต่างจาก Insertion Anomaly ที่เพิ่มข้อมูลบางอย่างไม่ได้หากยังไม่มีข้อมูลคู่กัน และ Update Anomaly ที่ต้องแก้ข้อมูลซ้ำหลายแถว) ส่วน Denormalization คือการจงใจลดระดับบรรทัดฐานในตารางรายงาน/OLAP เพื่อลดต้นทุนการ `JOIN` และเร่งความเร็วในการอ่านข้อมูล",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Data Anomalies",
+      "Denormalization"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-021",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ผู้ดูแลฐานข้อมูลต้องการล้างข้อมูลทุกแถวในตารางพักข้อมูลชั่วคราว (`staging_logs`) ให้เร็วที่สุดโดยยังคงโครงสร้างตาราง คอลัมน์ และสิทธิ์การใช้งานเดิมไว้ แต่ไม่ต้องการบันทึก Log รายแถวและไม่จำเป็นต้องย้อนกลับ (Rollback) ควรเลือกใช้คำสั่งใด",
+    "choices": [
+      "TRUNCATE TABLE staging_logs;",
+      "DROP TABLE staging_logs;",
+      "ALTER TABLE staging_logs REMOVE ALL;",
+      "DELETE FROM staging_logs WHERE 1=0;"
+    ],
+    "answer": 0,
+    "explanation": "`TRUNCATE TABLE` เป็นคำสั่งกลุ่ม DDL ที่คืนหน้าจัดเก็บข้อมูลทั้งตารางอย่างรวดเร็วโดยยังคงโครงสร้างและสิทธิ์ของตารางไว้ และรีเซ็ตค่า Auto-Increment (ต่างจาก `DROP TABLE` ที่ลบทั้งโครงสร้างตารางทิ้ง และต่างจาก `DELETE` ที่เป็น DML ลบทีละแถวพร้อมบันทึก Log ทำให้ช้ากว่าเมื่อมีข้อมูลจำนวนมาก)",
+    "references": [],
+    "tags": [
+      "SQL",
+      "TRUNCATE",
+      "DDL"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-022",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในระบบฐานข้อมูลทะเบียนราษฎรของหน่วยงานภาครัฐ ผู้ดูแลฐานข้อมูลต้องการถอดถอนสิทธิ์การแก้ไขข้อมูล (`UPDATE`) ของบัญชีผู้ใช้งานฝึกอบรมบนตาราง `citizens` โดยยังคงสิทธิ์การอ่าน (`SELECT`) ไว้ ควรใช้คำสั่ง SQL กลุ่มใด",
+    "choices": [
+      "คำสั่ง `ROLLBACK UPDATE ON citizens;` ในกลุ่ม TCL",
+      "คำสั่ง `DELETE PRIVILEGE UPDATE;` ในกลุ่ม DML",
+      "คำสั่ง `REVOKE UPDATE ON citizens FROM trainee_user;` ในกลุ่ม DCL",
+      "คำสั่ง `DROP UPDATE ON citizens;` ในกลุ่ม DDL"
+    ],
+    "answer": 2,
+    "explanation": "การจัดการสิทธิ์เข้าถึงฐานข้อมูลใช้คำสั่งกลุ่ม DCL (Data Control Language) ได้แก่ `GRANT` เพื่อมอบสิทธิ์ และ `REVOKE` เพื่อเพิกถอนสิทธิ์ ส่วน `ROLLBACK` เป็นคำสั่งกลุ่ม TCL สำหรับยกเลิกทรานแซกชัน และ `DROP`/`DELETE` ไม่ใช่คำสั่งจัดการสิทธิ์",
+    "references": [],
+    "tags": [
+      "SQL",
+      "DCL",
+      "REVOKE",
+      "GRANT"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-023",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "นักวิชาการคอมพิวเตอร์ต้องการรวมผลลัพธ์รายชื่อคำขอจากตาราง `requests_2567` และ `requests_2568` โดยทราบแน่ชัดว่าข้อมูลทั้งสองตารางไม่มีแถวซ้ำกันและต้องการประสิทธิภาพในการคิวรีสูงสุด ควรเลือกใช้ตัวดำเนินการใด",
+    "choices": [
+      "`UNION` เพราะเร็วกว่าและไม่ต้องตรวจสอบแถวซ้ำ",
+      "`INTERSECT` เพื่อนำแถวจากทั้งสองตารางมาต่อกันทั้งหมด",
+      "`UNION ALL` เพราะรวมผลลัพธ์ต่อกันทันทีโดยไม่ต้องเสียเวลาเรียงลำดับหรือตัดแถวซ้ำ (Deduplicate)",
+      "`CROSS JOIN` เพื่อรวมจำนวนแถวของทั้งสองตารางเข้าด้วยกัน"
+    ],
+    "answer": 2,
+    "explanation": "`UNION` จะทำการเรียงลำดับหรือแฮชเพื่อลบแถวที่ซ้ำกันออกให้เหลือไม่ซ้ำ ซึ่งมีต้นทุนด้านเวลาและหน่วยความจำสูงขึ้น ในขณะที่ `UNION ALL` จะนำผลลัพธ์ของสองคิวรีมาต่อกันโดยตรงโดยไม่คัดกรองซ้ำ จึงทำงานเร็วกว่ามากเมื่อมั่นใจว่าไม่มีข้อมูลซ้ำหรือต้องการเก็บข้อมูลครบทุกแถว",
+    "references": [],
+    "tags": [
+      "SQL",
+      "UNION",
+      "UNION ALL",
+      "Performance"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-024",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ในตาราง `allowances(emp_id, base_pay, special_bonus)` หากบางแถวมีค่า `special_bonus` เป็น `NULL` การคำนวณ `base_pay + special_bonus` ในภาษา SQL มาตรฐานจะให้ผลลัพธ์เป็นค่าใด และควรใช้ฟังก์ชันใดเพื่อให้ค่า `NULL` ถูกแทนด้วย `0` ก่อนบวก",
+    "choices": [
+      "ได้ผลลัพธ์เท่ากับ `base_pay`; และใช้ `DISTINCT(special_bonus, 0)`",
+      "ได้ผลลัพธ์เป็น `0` เสมอ; และควรใช้ `HAVING special_bonus = NULL`",
+      "เกิด Syntax Error ทุกครั้ง; และควรใช้ `GROUP BY special_bonus`",
+      "ได้ผลลัพธ์เป็น `NULL` ตามหลักตรรกะสามค่า (3-Valued Logic); และควรใช้ `COALESCE(special_bonus, 0)`"
+    ],
+    "answer": 3,
+    "explanation": "ใน SQL ค่า `NULL` หมายถึงไม่ทราบค่า การนำตัวเลขใด ๆ ไปบวกหรือเปรียบเทียบด้วย `=` กับ `NULL` จะได้ผลเป็น `NULL` (หรือ `UNKNOWN` ในเงื่อนไขเปรียบเทียบ) การใช้ `COALESCE(special_bonus, 0)` จะคืนค่าแรกที่ไม่ใช่ `NULL` จึงช่วยแปลง `NULL` ให้เป็น `0` ได้ตามมาตรฐาน ANSI SQL",
+    "references": [],
+    "tags": [
+      "SQL",
+      "NULL",
+      "COALESCE"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-025",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "หน่วยงานต้องการให้ระบบรายงานภายนอกเข้าถึงเฉพาะข้อมูลสาธารณะของตาราง `personnel` (ซ่อนคอลัมน์เลขบัตรประชาชนและเงินเดือน) พร้อมทั้งมีชุดคำสั่งประมวลผลปิดบัญชีสิ้นเดือนที่ต้องทำงานหลายขั้นตอนแบบรวมศูนย์ ข้อใดจับคู่กลไกฐานข้อมูลได้เหมาะสมที่สุด",
+    "choices": [
+      "ใช้ `Stored Procedure` เพื่อเก็บแถวข้อมูลถาวรแทนตาราง และใช้ `TRUNCATE` เพื่อซ่อนคอลัมน์เงินเดือน",
+      "ใช้ `CROSS JOIN` เพื่อซ่อนคอลัมน์ลับ และใช้ `VIEW` เพื่อบังคับรันคำสั่ง `COMMIT` อัตโนมัติ",
+      "ใช้ `VIEW` เพื่อจำกัดคอลัมน์/แถวที่เปิดเผยให้ระบบรายงาน และใช้ `Stored Procedure` สำหรับงานประมวลผลหลายขั้นตอนบนฝั่งเซิร์ฟเวอร์",
+      "ใช้ `Trigger` แทนตารางทั้งหมด และใช้ `INDEX` เพื่อกำหนดสิทธิ์เข้าถึงรายคอลัมน์"
+    ],
+    "answer": 2,
+    "explanation": "`VIEW` (ตารางเสมือน) ทำหน้าที่เสมือนหน้าต่างกรองเฉพาะคอลัมน์และแถวที่อนุญาตให้ผู้ใช้ภายนอกมองเห็นโดยไม่ต้องเปิดสิทธิ์เข้าถึงตารางจริงทั้งหมด ส่วน `Stored Procedure` เป็นชุดคำสั่ง SQL ที่จัดเก็บและคอมไพล์แผนการทำงานไว้บน DBMS ช่วยลดการส่งคำสั่งไปมาผ่านเครือข่ายและควบคุมตรรกะธุรกิจหลายขั้นตอนได้ปลอดภัย",
+    "references": [],
+    "tags": [
+      "SQL",
+      "VIEW",
+      "Stored Procedure"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-026",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "sql",
+    "taxonomyTag": "database.sql",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ตาราง `documents(doc_id, dept_code, fiscal_year, created_at)` มีข้อมูล 5 ล้านแถว และสร้าง Composite B-Tree Index บน `(dept_code, fiscal_year)` รวมถึง Single Index บน `created_at` ไว้แล้ว คิวรีใดต่อไปนี้มีแนวโน้ม 'ไม่สามารถใช้ประโยชน์จาก Index Seek' ได้อย่างมีประสิทธิภาพที่สุด",
+    "choices": [
+      "`SELECT doc_id FROM documents WHERE dept_code = 'IT01' AND fiscal_year = 2568;`",
+      "`SELECT doc_id FROM documents WHERE created_at >= '2025-01-01' AND created_at < '2026-01-01';`",
+      "`SELECT doc_id FROM documents WHERE YEAR(created_at) = 2025;`",
+      "`SELECT doc_id FROM documents WHERE dept_code = 'IT01';`"
+    ],
+    "answer": 2,
+    "explanation": "คิวรี `WHERE YEAR(created_at) = 2025` นำฟังก์ชัน `YEAR()` ไปครอบคอลัมน์ที่สร้างดัชนีไว้ (Non-SARGable) ทำให้ DBMS ไม่สามารถค้นหาในโครงสร้าง B-Tree ของ `created_at` ได้โดยตรงและมักต้องทำ Full Scan แทนที่จะใช้ช่วงวันที่แบบ `>=` และ `<` ส่วน Composite Index `(dept_code, fiscal_year)` สามารถรองรับเงื่อนไขที่มี `dept_code` เป็นคอลัมน์นำหน้า (Leftmost Prefix) ได้ทั้งแบบคอลัมน์เดียวและสองคอลัมน์",
+    "references": [],
+    "tags": [
+      "SQL",
+      "B-Tree Index",
+      "Query Optimization"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-027",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "dbms-transactions",
+    "taxonomyTag": "database.dbms-transactions",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในระบบการเงินการคลังภาครัฐ เมื่อคำสั่งโอนงบประมาณได้รับคำสั่ง `COMMIT` สำเร็จแล้ว ต่อมาเกิดเหตุไฟฟ้าดับกะทันหันในศูนย์ข้อมูล เมื่อเปิดเครื่องแม่ข่ายขึ้นมาใหม่ข้อมูลรายการโอนที่ยืนยันแล้วต้องยังคงอยู่ครบถ้วน คุณสมบัตินี้ตรงกับข้อใดในหลัก ACID",
+    "choices": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 3,
+    "explanation": "Durability (ความคงทนถาวร) รับประกันว่าเมื่อทรานแซกชันถูก `COMMIT` แล้ว ผลลัพธ์จะถูกบันทึกอย่างถาวร (ผ่านกลไก Log ลงดิสก์) และไม่สูญหายแม้ระบบล่มหรือไฟฟ้าดับ ส่วน Atomicity คือสำเร็จทั้งหมดหรือยกเลิกทั้งหมด, Consistency คือรักษาความถูกต้องตามกฎเกณฑ์ และ Isolation คือไม่รบกวนกันขณะรันพร้อมกัน",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "ACID",
+      "Durability"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-028",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "dbms-transactions",
+    "taxonomyTag": "database.dbms-transactions",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "เหตุใดระบบจัดการฐานข้อมูลเชิงสัมพันธ์ (RDBMS) สมัยใหม่จึงใช้กลไก Write-Ahead Logging (WAL) ในการทำงาน",
+    "choices": [
+      "เพื่อให้สามารถยกเลิกสิทธิ์ผู้ใช้งานได้ทันทีโดยไม่ต้องรีสตาร์ตเครื่องแม่ข่ายฐานข้อมูล",
+      "เพื่อบันทึกการเปลี่ยนแปลงลง Log ก่อนเขียนหน้าข้อมูลจริง ช่วยให้กู้คืน (Redo/Undo) หลังระบบล่มได้สมบูรณ์",
+      "เพื่อบีบอัดไฟล์เอกสารและรูปภาพขนาดใหญ่ที่จัดเก็บในฐานข้อมูลให้ใช้พื้นที่น้อยลง",
+      "เพื่อแปลงผลลัพธ์ของคำสั่ง SQL เป็นรายงานไฟล์ PDF และ HTML โดยอัตโนมัติ"
+    ],
+    "answer": 1,
+    "explanation": "Write-Ahead Logging (WAL) กำหนดว่าบันทึก Log ของการเปลี่ยนแปลงต้องถูกเขียนลงดิสก์ถาวรก่อนที่หน้าข้อมูล (Data Pages) ในหน่วยความจำจะถูกเขียนทับลงดิสก์ ช่วยให้เมื่อระบบขัดข้อง DBMS สามารถทำ Redo รายการที่ `COMMIT` แล้วและ Undo รายการที่ยังไม่ `COMMIT` ได้อย่างสมบูรณ์",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "DBMS",
+      "WAL",
+      "Recovery"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-029",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "dbms-transactions",
+    "taxonomyTag": "database.dbms-transactions",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ภายในทรานแซกชัน T1 เจ้าหน้าที่อ่านจำนวนแถวคำขอที่รออนุมัติตามเงื่อนไข `status = 'PENDING'` ได้ 20 แถว ต่อมามีทรานแซกชัน T2 แทรก (`INSERT`) คำขอใหม่ที่มีสถานะ `'PENDING'` และ `COMMIT` สำเร็จ ทำให้เมื่อ T1 รันคิวรีเงื่อนไขเดิมซ้ำอีกครั้งกลับได้ผลเป็น 21 แถว ปรากฏการณ์นี้เรียกว่าอะไร",
+    "choices": [
+      "Deadlock",
+      "Lost Update",
+      "Dirty Read",
+      "Phantom Read"
+    ],
+    "answer": 3,
+    "explanation": "Phantom Read เกิดขึ้นเมื่อทรานแซกชันหนึ่งรันคิวรีด้วยเงื่อนไขเดิมซ้ำสองครั้งภายในทรานแซกชันเดียวกัน แล้วพบแถวข้อมูลชุดใหม่โผล่เข้ามา (หรือหายไป) จากการ `INSERT`/`DELETE` ของทรานแซกชันอื่นที่ `COMMIT` แล้ว ต่างจาก Non-Repeatable Read ที่เกิดจากการแก้ไข (`UPDATE`) ค่าในแถวเดิมที่อ่านไปแล้ว และ Dirty Read ที่อ่านข้อมูลที่ยังไม่ `COMMIT`",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Concurrency",
+      "Phantom Read"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-030",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "dbms-transactions",
+    "taxonomyTag": "database.dbms-transactions",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ตามมาตรฐาน ANSI SQL ระดับการแยกส่วนของทรานแซกชัน (Isolation Level) ใดเป็นระดับต่ำที่สุดที่สามารถป้องกันปัญหา Dirty Read ได้ แต่ยังอาจเกิด Non-Repeatable Read และ Phantom Read ได้",
+    "choices": [
+      "Read Uncommitted",
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable"
+    ],
+    "answer": 1,
+    "explanation": "ลำดับ Isolation Level จากเข้มงวดน้อยไปมากคือ: 1) `Read Uncommitted` (ยอมให้เกิด Dirty Read ได้) 2) `Read Committed` (ป้องกัน Dirty Read แต่ยังเกิด Non-Repeatable/Phantom Read ได้ — เป็นค่าเริ่มต้นของหลาย DBMS) 3) `Repeatable Read` (ป้องกัน Dirty Read และ Non-Repeatable Read) และ 4) `Serializable` (ป้องกันครบทั้งสามภาวะแต่ลดการทำงานพร้อมกันมากที่สุด)",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "Isolation Level",
+      "Read Committed"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-031",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "dbms-transactions",
+    "taxonomyTag": "database.dbms-transactions",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "เวลา 10:00 น. มีพนักงานเผลอลบข้อมูลสำคัญในตารางหลักและ `COMMIT` ไปแล้ว หากผู้ดูแลระบบมี Full Backup ของเวลา 00:00 น. และเก็บ Transaction Log ต่อเนื่องทุกนาที ควรใช้วิธีการใดในการกู้คืนข้อมูลกลับมา ณ เวลา 09:59 น. และระบบฐานข้อมูลจัดการภาวะ Deadlock ระหว่างสองทรานแซกชันที่รอ Lock ของกันและกันอย่างไร",
+    "choices": [
+      "รีสตาร์ตเครื่องแม่ข่ายเพื่อลบตารางทั้งหมด; และเปลี่ยน Isolation Level เป็น Read Uncommitted",
+      "ทำ Point-in-Time Recovery (PITR) จาก Full Backup แล้ว Replay Log ถึง 09:59 น.; และ DBMS ตรวจจับวงจรใน Wait-for Graph แล้วเลือก Rollback ทรานแซกชันหนึ่งเป็น Victim เพื่อคลาย Deadlock",
+      "ใช้คำสั่ง `ROLLBACK` ของเซสชันอื่นเพื่อย้อนคำสั่งที่ `COMMIT` ไปแล้ว 1 ชั่วโมง; และปิดระบบ Lock ทั้งหมด",
+      "ทำเฉพาะ Differential Restore จากเมื่อวานโดยไม่ต้องใช้ Transaction Log; และปล่อยให้ทั้งสองทรานแซกชันรอคอยกันต่อไปตลอดกาล"
+    ],
+    "answer": 1,
+    "explanation": "เมื่อเกิดข้อผิดพลาดเชิงตรรกะ (เช่น `DELETE` แล้ว `COMMIT`) การกู้คืนแบบ Point-in-Time Recovery (PITR) จะนำ Full Backup ล่าสุดมา Restore แล้ว Replay Transaction Log ย้อนเวลาไปหยุดก่อนเกิดเหตุการณ์ผิดพลาด (09:59 น.) ส่วนภาวะ Deadlock ในระบบล็อกแบบ 2PL (Two-Phase Locking) DBMS จะตรวจจับด้วย Wait-for Graph (หรือ Lock Timeout) แล้วเลือกยกเลิก (Rollback) ทรานแซกชันหนึ่งเพื่อให้ระบบเดินต่อได้",
+    "references": [],
+    "tags": [
+      "ฐานข้อมูล",
+      "PITR",
+      "Deadlock",
+      "Recovery"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-032",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "nosql-data-structures",
+    "taxonomyTag": "database.nosql-data-structures",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "โครงสร้างข้อมูลแบบตารางแฮช (Hash Table) เหมาะกับการค้นหาข้อมูลด้วยคีย์เฉพาะ (เช่น รหัสทะเบียนคำขอ) เพราะมีความซับซ้อนเชิงเวลาเฉลี่ย (Average Time Complexity) ในการค้นหาเป็นเท่าใด",
+    "choices": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": 0,
+    "explanation": "Hash Table ใช้ Hash Function แปลงคีย์เป็นตำแหน่งดัชนีในอาร์เรย์โดยตรง จึงเข้าถึงข้อมูลได้ในเวลาคงที่เฉลี่ย O(1) (ต่างจาก Binary Search บนอาร์เรย์เรียงลำดับที่เป็น O(log n) และ Linear Search ที่เป็น O(n)) อย่างไรก็ตาม หากเกิดการชนกันของแฮช (Hash Collision) จำนวนมากอาจต้องแก้ไขด้วย Chaining หรือ Open Addressing",
+    "references": [],
+    "tags": [
+      "โครงสร้างข้อมูล",
+      "Hash Table",
+      "Big-O"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-033",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "nosql-data-structures",
+    "taxonomyTag": "database.nosql-data-structures",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "หน่วยงานกำกับดูแลต้องการวิเคราะห์เครือข่ายความเชื่อมโยงระหว่างนิติบุคคล กรรมการ และบัญชีผู้รับเงินที่ซับซ้อนหลายทอดเพื่อตรวจหาการทุจริตจัดซื้อจัดจ้าง ฐานข้อมูลแบบ NoSQL ประเภทใดเหมาะสมกับโจทย์นี้มากที่สุด",
+    "choices": [
+      "Key-Value Store (เช่น Redis)",
+      "Flat CSV File",
+      "Column-Family Store (เช่น HBase)",
+      "Graph Database (เช่น Neo4j)"
+    ],
+    "answer": 3,
+    "explanation": "Graph Database จัดเก็บข้อมูลเป็นโหนด (Nodes) และเส้นเชื่อมความสัมพันธ์ (Edges/Relationships) พร้อมคุณสมบัติ จึงค้นหาความสัมพันธ์หลายระดับ (Multi-hop Traversal) เช่น เครือข่ายผู้ถือหุ้นหรือเส้นทางการเงินได้รวดเร็วมาก ต่างจาก Key-Value Store ที่เน้นแคช/เซสชันตามคีย์เดี่ยว",
+    "references": [],
+    "tags": [
+      "NoSQL",
+      "Graph Database",
+      "Neo4j"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-034",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "nosql-data-structures",
+    "taxonomyTag": "database.nosql-data-structures",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ระบบตรวจวัดคุณภาพอากาศและน้ำท่วมแห่งชาติรับข้อมูลจากเซนเซอร์หลายหมื่นจุดทั่วประเทศแบบอนุกรมเวลา (Time-Series) ด้วยอัตราการเขียนข้อมูลมหาศาลตลอด 24 ชั่วโมง ฐานข้อมูล NoSQL แบบ Column-Family (เช่น Apache Cassandra) มีจุดเด่นที่สอดคล้องกับงานนี้อย่างไร",
+    "choices": [
+      "รองรับการเขียนข้อมูลแบบกระจาย (Write-optimized) ขยายขนาดแนวนอน (Horizontal Scaling) ได้ดี และจัดเก็บคอลัมน์ยืดหยุ่นตาม Row Key",
+      "บังคับทำ Foreign Key Join ข้ามทุกตารางแบบรวมศูนย์ในเครื่องเดียว",
+      "เก็บข้อมูลทั้งหมดไว้ในหน่วยความจำ RAM ของเครื่องลูกข่ายเท่านั้น",
+      "ต้องมี Schema ตายตัวเท่ากันทุกแถวเหมือนตารางในฐานข้อมูลเชิงสัมพันธ์ทุกประการ"
+    ],
+    "answer": 0,
+    "explanation": "Column-Family Store (Wide-Column) เช่น Cassandra ถูกออกแบบให้กระจายข้อมูลข้ามหลายโหนด (Horizontal Scaling) รองรับปริมาณการเขียนสูงมาก (High Write Throughput) และแต่ละแถวมีชุดคอลัมน์ที่ไม่จำเป็นต้องเหมือนกันทั้งหมด จึงเหมาะกับข้อมูล Log และ Time-Series ขนาดใหญ่",
+    "references": [],
+    "tags": [
+      "NoSQL",
+      "Column-Family",
+      "Cassandra",
+      "IoT"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-035",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "nosql-data-structures",
+    "taxonomyTag": "database.nosql-data-structures",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ระบบรับแจ้งเหตุฉุกเฉินของศูนย์บริการประชาชนต้องการจัดคิวงานซ่อมระบบให้เจ้าหน้าที่ โดยงานที่มีระดับความเร่งด่วนสูงสุดต้องถูกดึงออกมาจัดการก่อนเสมอ (แม้จะแจ้งเข้ามาทีหลังงานทั่วไป) โครงสร้างข้อมูลใดเหมาะสมที่สุดในการจัดคิวลักษณะนี้",
+    "choices": [
+      "Stack (LIFO)",
+      "Priority Queue ที่สร้างด้วยโครงสร้าง Heap",
+      "Adjacency Matrix",
+      "Singly Linked List ที่เพิ่มและดึงออกเฉพาะหัวแถว"
+    ],
+    "answer": 1,
+    "explanation": "Priority Queue (นิยมสร้างด้วย Binary Heap) ช่วยให้ดึงรายการที่มีลำดับความสำคัญสูงสุด (Min/Max Priority) ออกมาประมวลผลได้ใน O(log n) และแทรกรายการใหม่ใน O(log n) ซึ่งเหมาะกับคิวงานตามระดับความเร่งด่วน ต่างจาก Queue ธรรมดา (FIFO) ที่เรียงตามเวลาก่อนหลังอย่างเดียว หรือ Stack (LIFO) ที่นำรายการล่าสุดออกก่อนเสมอ",
+    "references": [],
+    "tags": [
+      "โครงสร้างข้อมูล",
+      "Priority Queue",
+      "Heap"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-db-036",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "database",
+    "subtopic": "nosql-data-structures",
+    "taxonomyTag": "database.nosql-data-structures",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ตามทฤษฎี CAP Theorem สำหรับระบบฐานข้อมูลแบบกระจาย (Distributed Database) หากเกิดเหตุเครือข่ายระหว่างศูนย์ข้อมูลหลักกับศูนย์ข้อมูลสาขาขาดการติดต่อกันชั่วคราว (Network Partition) ระบบจำเป็นต้องเลือกตัดสินใจอย่างไร",
+    "choices": [
+      "เลือกรักษาระหว่าง Consistency (ปฏิเสธคำขอที่อาจได้ข้อมูลไม่ตรงกัน — CP) หรือ Availability (ยังตอบสนองคำขอได้แม้ข้อมูลอาจล้าสมัยชั่วคราว — AP)",
+      "สามารถรักษาทั้ง Consistency และ Availability พร้อมกันได้ 100% ตลอดเวลาโดยไม่สน Network Partition",
+      "ต้องปิดระบบ Partition Tolerance ทิ้งเพื่อให้เครือข่ายกลับมาเชื่อมกันอัตโนมัติ",
+      "ต้องแปลงข้อมูลทั้งหมดจาก JSON เป็น XML เพื่อให้ระบบทำงานต่อได้"
+    ],
+    "answer": 0,
+    "explanation": "CAP Theorem (Consistency, Availability, Partition Tolerance) ระบุว่าในระบบกระจายที่มีโอกาสเกิด Network Partition (P) อยู่เสมอ เมื่อเครือข่ายขาดตอนระหว่างโหนด ระบบจะต้องเลือกระหว่าง CP (เน้นความถูกต้องสอดคล้องของข้อมูลทุกโหนด เช่น ระบบโอนเงิน) หรือ AP (เน้นให้ระบบยังตอบสนองผู้ใช้ได้ต่อเนื่องแล้วค่อยซิงก์ข้อมูลภายหลังแบบ Eventual Consistency)",
+    "references": [],
+    "tags": [
+      "NoSQL",
+      "CAP Theorem",
+      "Distributed Database"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-013",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ผู้ใช้งานในหน่วยงานราชการยังไม่เห็นภาพชัดเจนว่าหน้าจอระบบสารบรรณอิเล็กทรอนิกส์ควรจัดวางเมนูและขั้นตอนอนุมัติอย่างไร ทีมวิเคราะห์ระบบจึงสร้างแบบจำลองหน้าจอโต้ตอบได้เบื้องต้นให้ผู้ใช้ทดลองและให้ข้อเสนอแนะก่อนลงมือพัฒนาระบบจริง แนวทางนี้ตรงกับรูปแบบ SDLC ใด",
+    "choices": [
+      "Big Bang Model",
+      "Waterfall Model แบบห้ามย้อนกลับ",
+      "Direct Cutover Model",
+      "Prototyping Model (การสร้างต้นแบบ)"
+    ],
+    "answer": 3,
+    "explanation": "Prototyping Model สร้างต้นแบบ (Prototype) ที่จับต้องได้เพื่อให้ผู้ใช้ทดลองใช้งานและปรับแก้ความต้องการตั้งแต่ระยะแรก ช่วยลดความเข้าใจคลาดเคลื่อนของ UI/UX และขั้นตอนงาน (แบ่งเป็น Throwaway Prototype สำหรับสำรวจความต้องการ และ Evolutionary Prototype ที่พัฒนาต่อยอดเป็นระบบจริง)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "SDLC",
+      "Prototyping"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-014",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในกรอบการทำงานแบบ Scrum รายการชิ้นงานที่ทีมพัฒนาเลือกมาจาก Product Backlog เพื่อวางแผนพัฒนาให้เสร็จสมบูรณ์ภายในหนึ่งรอบการทำงาน (Sprint) เรียกว่าอะไร",
+    "choices": [
+      "Risk Register",
+      "Sprint Backlog",
+      "Gantt Baseline",
+      "System Blueprint"
+    ],
+    "answer": 1,
+    "explanation": "Scrum Artifacts หลักมี 3 อย่าง ได้แก่ Product Backlog (รายการความต้องการทั้งหมดของผลิตภัณฑ์), Sprint Backlog (รายการงานย่อยและแผนงานที่ทีมคัดเลือกมาทำใน Sprint ปัจจุบัน) และ Increment (ผลลัพธ์ชิ้นงานที่ใช้งานได้จริงและผ่าน Definition of Done แล้ว)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Agile",
+      "Scrum",
+      "Sprint Backlog"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-015",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "โครงการพัฒนาระบบเชื่อมโยงข้อมูลสำคัญระดับประเทศที่มีความเสี่ยงทางเทคนิคและข้อกฎหมายสูง ทีมพัฒนาจึงแบ่งการทำงานเป็นรอบวนก้นหอย โดยทุกครั้งที่ขึ้นรอบใหม่จะประเมินความเสี่ยง (Risk Analysis) ก่อนออกแบบ สร้างต้นแบบ และทบทวนผลลัพธ์กับผู้เกี่ยวข้อง รูปแบบนี้คือ SDLC แบบใด",
+    "choices": [
+      "RAD (Rapid Application Development) แบบไม่ประเมินความเสี่ยง",
+      "Waterfall Model",
+      "V-Model แบบเส้นตรง",
+      "Spiral Model (แบบเกลียว)"
+    ],
+    "answer": 3,
+    "explanation": "Spiral Model (เสนอโดย Barry Boehm) ผสานข้อดีของการทำซ้ำแบบ Prototyping เข้ากับการบริหารความเสี่ยงอย่างเป็นระบบในทุกรอบ (4 จตุภาค: กำหนดวัตถุประสงค์ → ประเมินและลดความเสี่ยง → พัฒนาและทดสอบ → วางแผนรอบถัดไป) จึงเหมาะกับโครงการขนาดใหญ่ที่มีความเสี่ยงสูง",
+    "references": [],
+    "tags": [
+      "SAD",
+      "SDLC",
+      "Spiral Model"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-016",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "เมื่อสิ้นสุดรอบการทำงาน (Sprint) ใน Scrum กิจกรรมใดมีวัตถุประสงค์เพื่อ 'สาธิตผลงาน Increment ที่พัฒนาเสร็จ' ให้ Product Owner และผู้มีส่วนได้ส่วนเสียตรวจสอบเทียบกับกิจกรรมที่ 'ทีมทบทวนกระบวนการทำงานภายในเพื่อปรับปรุงรอบถัดไป'",
+    "choices": [
+      "Daily Scrum สำหรับสาธิตผลงาน และ Sprint Planning สำหรับทบทวนกระบวนการ",
+      "Backlog Refinement สำหรับสาธิตผลงาน และ UAT สำหรับทบทวนกระบวนการ",
+      "Sprint Review สำหรับสาธิตผลงาน และ Sprint Retrospective สำหรับทบทวนและปรับปรุงกระบวนการทำงานของทีม",
+      "Sprint Retrospective สำหรับสาธิตผลงาน และ Sprint Review สำหรับวางแผนงบประมาณประจำปี"
+    ],
+    "answer": 2,
+    "explanation": "ใน Scrum Events ช่วงปลาย Sprint: `Sprint Review` มุ่งเน้นการตรวจสอบ 'ตัวผลิตภัณฑ์ (Product Increment)' ร่วมกับ Stakeholders เพื่อรับข้อเสนอแนะปรับ Product Backlog ส่วน `Sprint Retrospective` มุ่งเน้นการทบทวน 'กระบวนการ คน และเครื่องมือ' ภายในทีมเพื่อปรับปรุงการทำงานใน Sprint ถัดไป",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Agile",
+      "Scrum",
+      "Sprint Review",
+      "Retrospective"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-017",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "โครงการพัฒนาระบบรับฟังความคิดเห็นประชาชนของหน่วยงานรัฐเกิดปัญหาความต้องการเปลี่ยนแปลงบ่อยทุกเดือน แต่บริษัทผู้รับจ้างเดิมยึดสัญญาแบบ Waterfall ที่ห้ามแก้ไขความต้องการหลังลงนามเอกสาร SRS ส่งผลให้ระบบที่ส่งมอบล่าช้าและใช้งานจริงไม่ได้ หากปรับมาใช้แนวทาง Agile ภายใต้บริบท TOR ภาครัฐ ควรบริหารจัดการอย่างไรจึงเหมาะสมที่สุด",
+    "choices": [
+      "เปลี่ยนไปใช้ V-Model เพื่อรวมการทดสอบระบบทั้งหมดไว้ในวันสุดท้ายก่อนตรวจรับงวดเดียว",
+      "แบ่งงวดส่งมอบเป็น Increment ที่ใช้งานและทดสอบได้จริงเป็นระยะ พร้อมเกณฑ์ DoD และ Product Owner ของหน่วยงาน",
+      "บังคับให้ผู้ใช้งานลงนามรับรองหน้าจอและรายงานทั้งหมดล่วงหน้า 1 ปีโดยห้ามแก้ไขภายหลัง",
+      "ยกเลิกการเขียนเอกสารสถาปัตยกรรมและชุดทดสอบทั้งหมดเพื่อให้ส่งมอบโค้ดได้เร็วที่สุด"
+    ],
+    "answer": 1,
+    "explanation": "การนำ Agile มาใช้ในโครงการภาครัฐจำเป็นต้องออกแบบงวดงาน (Milestones) ให้สอดคล้องกับ TOR โดยส่งมอบ Increment ที่ผ่านเกณฑ์ Definition of Done และทดสอบได้จริงเป็นระยะ เพื่อเปิดรับข้อเสนอแนะจากตัวแทนหน่วยงาน (Product Owner) และควบคุมความเสี่ยงได้ทันท่วงที โดยยังคงมีเอกสารสถาปัตยกรรมและหลักฐานการทดสอบที่จำเป็นสำหรับการตรวจรับงาน",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Agile",
+      "Waterfall",
+      "TOR"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-018",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ทีมพัฒนาซอฟต์แวร์แบบ Scrum มีความเร็วเฉลี่ย (Velocity) 30 Story Points ต่อ Sprint (ระยะเวลา Sprint ละ 2 สัปดาห์) และใน Product Backlog ที่เหลือมีงานรวม 120 Story Points หากพิจารณาจาก Sprint Burndown Chart ในวันที่ 6 ของ Sprint ปัจจุบัน พบว่าเส้นงานคงเหลือ (Remaining Work) อยู่สูงกว่าเส้นแนวโน้มอุดมคติมาก ข้อใดตีความได้ถูกต้องที่สุด",
+    "choices": [
+      "ทีมต้องเพิ่มสมาชิกใหม่ 10 คนทันทีกลาง Sprint เพื่อให้เส้น Burndown Chart ตกลงมาบรรจบแกนนอน",
+      "คาดว่าต้องใช้ราว 4 Sprints (8 สัปดาห์) และใน Sprint นี้มีความเสี่ยงส่งมอบไม่ทันหากไม่ขจัดอุปสรรค",
+      "ค่า Story Points แทนจำนวนชั่วโมงทำงานจริงต่อคน จึงใช้เวลาอีกเพียง 120 ชั่วโมงก็จะเสร็จสมบูรณ์",
+      "โครงการจะแล้วเสร็จทั้งหมดภายใน 2 สัปดาห์ และใน Sprint ปัจจุบันทีมทำงานได้เร็วกว่าแผนมาก"
+    ],
+    "answer": 1,
+    "explanation": "ด้วย Velocity 30 จุด/Sprint งาน 120 จุดจะใช้ประมาณ 120 / 30 = 4 Sprints (8 สัปดาห์) และบน Sprint Burndown Chart เส้นแกนตั้งคือปริมาณงานคงเหลือ หากเส้นจริงอยู่สูงกว่าเส้นอุดมคติมาก แสดงว่างานถูกปิด (Done) ช้ากว่าที่วางแผนไว้ จึงต้องตรวจสอบอุปสรรค (Impediments) หรือเจรจากับ Product Owner เพื่อจัดลำดับงานสำคัญ",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Agile",
+      "Velocity",
+      "Burndown Chart"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-019",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "sdlc-agile",
+    "taxonomyTag": "sad.sdlc-agile",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ระบบบริการยื่นภาษีออนไลน์ของกรมต้องการปรับปรุงเวอร์ชันใหม่โดยลดความเสี่ยงต่อประชาชนส่วนใหญ่ให้น้อยที่สุด ทีม DevOps จึงปล่อยทราฟฟิกเพียง 5% แรกของผู้ใช้งานไปยังเซิร์ฟเวอร์เวอร์ชันใหม่เพื่อเฝ้าดู Error Rate และ Latency ก่อนขยายเป็น 25% และ 100% กลยุทธ์การปรับใช้ระบบนี้เรียกว่าอะไร และต่างจาก Blue-Green Deployment อย่างไร",
+    "choices": [
+      "Blue-Green Deployment ที่ทยอยแบ่งทราฟฟิกทีละ 5% ต่างจาก Canary ที่ต้องปิดระบบบริการทั้งหมด 24 ชั่วโมง",
+      "Recreate Strategy ที่ลบสภาพแวดล้อมเดิมทั้งหมดก่อนติดตั้งเวอร์ชันใหม่ในเวลาที่ระบบล่มชั่วคราว",
+      "Direct Cutover ที่ทดสอบเฉพาะบนเครื่องนักพัฒนาแล้วปิดเซิร์ฟเวอร์เก่าทันทีโดยไม่มีระบบสำรอง",
+      "Canary Release ที่ทยอยส่งทราฟฟิกบางส่วนเข้าเวอร์ชันใหม่ ต่างจาก Blue-Green ที่สลับระบบคู่ขนานทั้งชุดพร้อมกัน"
+    ],
+    "answer": 3,
+    "explanation": "Canary Release คือการปล่อยซอฟต์แวร์เวอร์ชันใหม่ให้ผู้ใช้กลุ่มเล็ก ๆ (เช่น 5%) ทดลองรับทราฟฟิกจริงก่อน เพื่อจำกัดผลกระทบหากเกิดข้อผิดพลาดแล้วค่อยขยายสัดส่วนจนครบ 100% ส่วน Blue-Green Deployment จะเตรียมสภาพแวดล้อม Production คู่ขนาน 2 ชุด (Blue=เก่า, Green=ใหม่) เมื่อทดสอบ Green ผ่านจึงสลับ Load Balancer ไปยัง Green ทันทีและสลับกลับ (Rollback) ได้ไว",
+    "references": [],
+    "tags": [
+      "SAD",
+      "DevOps",
+      "Canary Release",
+      "Blue-Green Deployment"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-020",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในการเขียนแผนภาพกระแสข้อมูล (DFD) หลายระดับ กฎความสมดุล (DFD Balancing) กำหนดข้อบังคับใดไว้",
+    "choices": [
+      "ห้ามตั้งชื่อโพรเซสด้วยคำกริยา",
+      "แผนภาพ Level 0 ต้องมีโพรเซสอย่างน้อย 3 วงกลมเสมอ",
+      "จำนวนเส้นกระแสข้อมูลเข้าและออกทั้งหมดของแผนภาพระดับลูก (Child Diagram) ต้องสอดคล้องตรงกับเส้นข้อมูลเข้าและออกของโพรเซสแม่ (Parent Process)",
+      "ทุกโพรเซสในแผนภาพ Level 1 ต้องเชื่อมต่อกับ Data Store อย่างน้อย 5 แห่งเท่ากัน"
+    ],
+    "answer": 2,
+    "explanation": "DFD Balancing รับประกันความสอดคล้องของแบบจำลองเมื่อแตกย่อยโพรเซส (Decomposition) เช่น หาก Process 2.0 ใน Level-0 DFD มีข้อมูลเข้าคือ `ข้อมูลคำขอ` และข้อมูลออกคือ `ใบเสร็จ` แผนภาพ Level-1 ที่แตกย่อย Process 2.0 ก็ต้องมีกระแสข้อมูลเข้า-ออกสุทธิจากภายนอกตรงกัน",
+    "references": [],
+    "tags": [
+      "SAD",
+      "DFD",
+      "Balancing"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-021",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "นักวิเคราะห์ระบบต้องการเขียนแผนภาพแสดงขั้นตอนการทำงาน (Workflow) ของการขออนุมัติจัดซื้อครุภัณฑ์ที่มีการแบ่งเส้นทางแยกหน้าที่ตามหน่วยงาน (เช่น กองเจ้าของเรื่อง → กองคลัง → ผู้มีอำนาจอนุมัติ) พร้อมทั้งแสดงขั้นตอนที่ทำพร้อมกันได้แบบขนาน แผนภาพ UML ใดเหมาะสมที่สุด",
+    "choices": [
+      "Class Diagram",
+      "Component Diagram",
+      "Object Diagram",
+      "Activity Diagram แบบมี Swimlanes และ Fork/Join"
+    ],
+    "answer": 3,
+    "explanation": "UML Activity Diagram ใช้จำลองลำดับขั้นตอนกระบวนการทางธุรกิจ (Workflow) โดยใช้ Swimlanes แบ่งขอบเขตความรับผิดชอบของแต่ละหน่วยงานหรือบทบาท และใช้แถบ Fork/Join แสดงการแตกงานไปทำแบบขนานและรอรวมกันก่อนดำเนินขั้นตอนถัดไป",
+    "references": [],
+    "tags": [
+      "SAD",
+      "UML",
+      "Activity Diagram",
+      "Swimlanes"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-022",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ใน UML Class Diagram ความสัมพันธ์แบบใดสะท้อนความเป็นเจ้าของที่เข้มข้น (Composition) ซึ่งออบเจกต์ส่วนย่อยไม่สามารถดำรงอยู่ได้โดยลำพังหากออบเจกต์หลักถูกลบทำลาย เช่น 'ใบแจ้งหนี้ (Invoice)' กับ 'รายการย่อยในใบแจ้งหนี้ (LineItem)'",
+    "choices": [
+      "เส้นเชื่อมที่มีรูปสี่เหลี่ยมข้าวหลามตัดสีโปร่ง (Hollow Diamond) ฝั่ง Invoice",
+      "เส้นเชื่อมที่มีรูปสี่เหลี่ยมข้าวหลามตัดสีทึบ (Filled Diamond) ฝั่ง Invoice",
+      "เส้นประที่มีลูกศรสามเหลี่ยมโปร่งชี้ไปที่ LineItem",
+      "เส้นเชื่อมแบบ Dependency ปกติไม่มีหัวลูกศร"
+    ],
+    "answer": 1,
+    "explanation": "ใน Class Diagram ความสัมพันธ์แบบ Whole-Part แบ่งเป็น Aggregation (สี่เหลี่ยมข้าวหลามตัดโปร่ง: ส่วนย่อยยังอยู่ได้แม้ตัวหลักถูกทำลาย เช่น แผนกกับพนักงาน) และ Composition (สี่เหลี่ยมข้าวหลามตัดทึบ: วงจรชีวิตผูกติดกัน หากตัวหลักถูกลบ ส่วนย่อยก็ต้องถูกลบด้วย เช่น ใบแจ้งหนี้กับรายการย่อย) ส่วนลูกศรสามเหลี่ยมโปร่งคือ Inheritance/Realization",
+    "references": [],
+    "tags": [
+      "SAD",
+      "UML",
+      "Class Diagram",
+      "Composition"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-023",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ระบบออกใบอนุญาตออนไลน์ของกรมต้องการจำลองการเปลี่ยนสถานะของคำขอ ตั้งแต่ `Draft → Submitted → UnderReview → Approved / Rejected` โดยระบุเหตุการณ์และเงื่อนไขกำกับ (Guard Condition) ที่ทำให้เปลี่ยนสถานะ แผนภาพ UML ใดตอบโจทย์นี้โดยตรง",
+    "choices": [
+      "Deployment Diagram",
+      "Package Diagram",
+      "State Machine Diagram (Statechart Diagram)",
+      "Context Diagram"
+    ],
+    "answer": 2,
+    "explanation": "UML State Machine Diagram (หรือ Statechart Diagram) ออกแบบมาเพื่อแสดงวงจรชีวิตของออบเจกต์หนึ่ง ๆ ที่เปลี่ยนสถานะ (States) จากสถานะหนึ่งไปยังอีกสถานะหนึ่งเมื่อเกิดเหตุการณ์ (Events) และผ่านเงื่อนไขกำกับ (Guard Conditions) ที่กำหนดไว้",
+    "references": [],
+    "tags": [
+      "SAD",
+      "UML",
+      "State Machine Diagram"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-024",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ระหว่างการตรวจแบบจำลอง DFD ของระบบคำนวณภาษีท้องถิ่น ผู้ตรวจสอบพบ Process 3.2 'คำนวณยอดภาษีสุทธิ' มีเพียงเส้น Data Flow ไหลเข้า 2 เส้น แต่ไม่มีเส้น Data Flow ไหลออกจาก Process นั้นเลย และ Process 4.1 'ออกใบแจ้งหนี้' มีเพียงเส้นไหลออกแต่ไม่มีเส้นไหลเข้าเลย ความผิดปกติทั้งสองนี้เรียกว่าอะไรตามลำดับ",
+    "choices": [
+      "Black Hole และ Miracle",
+      "Context Violation และ Foreign Key Error",
+      "Data Store Leak และ Balancing Error",
+      "Miracle และ Gray Hole"
+    ],
+    "answer": 0,
+    "explanation": "ความผิดปกติในการเขียน DFD ที่พบบ่อยคือ 1) Black Hole: โพรเซสที่มีเฉพาะข้อมูลไหลเข้าแต่ไม่มีข้อมูลไหลออกเลย 2) Miracle: โพรเซสที่มีเฉพาะข้อมูลไหลออกโดยไม่มีข้อมูลไหลเข้าเลย (เสกข้อมูลจากความว่างเปล่า) และ 3) Gray Hole: ข้อมูลนำเข้าไม่เพียงพอที่จะผลิตข้อมูลส่งออกที่ระบุไว้",
+    "references": [],
+    "tags": [
+      "SAD",
+      "DFD",
+      "Black Hole",
+      "Miracle"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-025",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "dfd-erd-uml",
+    "taxonomyTag": "sad.dfd-erd-uml",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ใน UML Use Case Diagram ของระบบยื่นคำร้องออนไลน์ Use Case 'ยื่นคำร้อง' จะต้องเรียกใช้ 'ตรวจสอบสิทธิ์ผู้ใช้งาน (Verify Identity)' ทุกครั้งอย่างหลีกเลี่ยงไม่ได้ แต่บางครั้งอาจมี 'แนบไฟล์อุทธรณ์เพิ่มเติม' เฉพาะกรณีที่ผู้ยื่นเลือกใช้สิทธิ์อุทธรณ์ ความสัมพันธ์ทั้งสองต้องเขียนด้วย Stereotype และทิศทางลูกศรแบบใด",
+    "choices": [
+      "`ตรวจสอบสิทธิ์ผู้ใช้งาน` --`<<include>>`--> `ยื่นคำร้อง` และ `ยื่นคำร้อง` --`<<extend>>`--> `แนบไฟล์อุทธรณ์เพิ่มเติม`",
+      "ทั้งสองความสัมพันธ์ใช้ `<<extend>>` ชี้ออกจาก `ยื่นคำร้อง` เหมือนกัน",
+      "`ยื่นคำร้อง` --`<<include>>`--> `ตรวจสอบสิทธิ์ผู้ใช้งาน` และ `แนบไฟล์อุทธรณ์เพิ่มเติม` --`<<extend>>`--> `ยื่นคำร้อง`",
+      "ใช้เส้น Inheritance (หัวลูกศรสามเหลี่ยมโปร่ง) ทั้งสองความสัมพันธ์"
+    ],
+    "answer": 2,
+    "explanation": "ใน Use Case Diagram ความสัมพันธ์ `<<include>>` ใช้กับพฤติกรรมบังคับที่ต้องทำเสมอ โดยหัวลูกศรเส้นประชี้จาก Base Use Case ไปยัง Included Use Case (`ยื่นคำร้อง` → `ตรวจสอบสิทธิ์ฯ`) ส่วน `<<extend>>` ใช้กับพฤติกรรมเสริมที่เกิดขึ้นเฉพาะบางเงื่อนไข โดยหัวลูกศรเส้นประจะชี้จาก Extension Use Case กลับมายัง Base Use Case (`แนบไฟล์อุทธรณ์ฯ` → `ยื่นคำร้อง`)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "UML",
+      "Use Case Diagram",
+      "Include",
+      "Extend"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-026",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในการศึกษาความเป็นไปได้ตามกรอบ TELOS ก่อนเริ่มโครงการพัฒนาระบบจัดเก็บข้อมูลไบโอเมตริกซ์ของประชาชน การตรวจสอบว่าระบบสอดคล้องกับ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลฯ หรือไม่ และเจ้าหน้าที่หน้างานมีความพร้อมใช้งานจริงหรือไม่ จัดอยู่ในมิติใดตามลำดับ",
+    "choices": [
+      "Technical Feasibility และ Schedule Feasibility",
+      "Legal Feasibility และ Operational Feasibility",
+      "Economic Feasibility และ Technical Feasibility",
+      "Operational Feasibility และ Economic Feasibility"
+    ],
+    "answer": 1,
+    "explanation": "กรอบ TELOS ประกอบด้วย Technical (เทคโนโลยี/ทักษะทีม), Economic (ความคุ้มค่าทางการเงิน), Legal (ข้อกฎหมาย ระเบียบ และสัญญา), Operational (การยอมรับและความพร้อมใช้งานจริงในองค์กร) และ Schedule (ระยะเวลาแล้วเสร็จทันตามกำหนด)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Feasibility Study",
+      "TELOS"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-027",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "เทคนิคการรวบรวมความต้องการ (Requirements Elicitation) แบบใดที่เชิญผู้บริหาร ผู้ใช้หลัก นักวิเคราะห์ระบบ และนักพัฒนา มาประชุมร่วมกันอย่างมีโครงสร้างต่อเนื่องเพื่อหาข้อตกลงเรื่องความต้องการระบบให้ได้รวดเร็ว",
+    "choices": [
+      "JAD (Joint Application Development)",
+      "Unit Testing",
+      "Load Balancing",
+      "Code Refactoring"
+    ],
+    "answer": 0,
+    "explanation": "JAD (Joint Application Development) เป็นเวิร์กชอปร่วมกันระหว่างผู้มีส่วนได้ส่วนเสียทุกฝ่ายและทีมไอที โดยมีผู้นำการประชุม (Facilitator) เพื่อลดช่องว่างความเข้าใจและสรุปข้อกำหนดได้เร็วกว่าการสัมภาษณ์แยกทีละคน ส่วนเทคนิคอื่นที่ใช้เสริมคือการสังเกตหน้างาน (Observation), แบบสอบถาม (Questionnaire) และการศึกษาเอกสารเดิม (Document Analysis)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Requirements Engineering",
+      "JAD"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-028",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "หลังจากทีมพัฒนาแก้ไขข้อบกพร่องในโมดูลคำนวณค่าปรับเรียบร้อยแล้ว เหตุใดจึงต้องดำเนินการทดสอบแบบ Regression Testing ก่อนนำขึ้นระบบจริง",
+    "choices": [
+      "เพื่อเปลี่ยนระบบจากการทดสอบอัตโนมัติไปเป็นการตรวจดูด้วยสายตาเพียงอย่างเดียว",
+      "เพื่อลบข้อมูลผู้ใช้งานเก่าทั้งหมดออกจากฐานข้อมูล",
+      "เพื่อยืนยันว่าการแก้ไขโค้ดหรืออัปเดตเวอร์ชันใหม่ไม่ได้ก่อให้เกิดข้อผิดพลาดแฝงกับฟังก์ชันเดิมที่เคยทำงานถูกต้องอยู่แล้ว",
+      "เพื่อทดสอบความเร็วของสายเคเบิลไฟเบอร์ออปติกในห้องศูนย์ข้อมูล"
+    ],
+    "answer": 2,
+    "explanation": "Regression Testing คือการนำชุดทดสอบเดิม (โดยเฉพาะชุดทดสอบอัตโนมัติ) มารันซ้ำหลังมีการแก้บั๊ก เพิ่มฟีเจอร์ หรืออัปเดตระบบ เพื่อรับประกันว่าส่วนงานเดิมที่เคยผ่านการทดสอบแล้วยังคงทำงานได้ถูกต้องไม่ถดถอย",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Testing",
+      "Regression Testing"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-029",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "กรมหนึ่งต้องการนำระบบงานใหม่ไปใช้งานกับสำนักงานสาขา 76 จังหวัดทั่วประเทศ โดยเลือกทดลองใช้งานจริงเต็มรูปแบบใน 3 จังหวัดนำร่องเป็นเวลา 2 เดือนเพื่อเก็บปัญหาและปรับปรุงคู่มือก่อนขยายผลไปทั่วประเทศ กลยุทธ์การเปลี่ยนผ่านระบบนี้เรียกว่าอะไร",
+    "choices": [
+      "Direct Cutover",
+      "Parallel Conversion แบบทุกจังหวัดพร้อมกันตั้งแต่วันแรก",
+      "Pilot Conversion (การทดลองนำร่อง)",
+      "Uncontrolled Rollout"
+    ],
+    "answer": 2,
+    "explanation": "Pilot Conversion (Pilot Implementation) คือการนำระบบใหม่ไปใช้งานจริงในหน่วยงานหรือสาขานำร่องกลุ่มเล็กก่อน เพื่อพิสูจน์ความเสถียรและปรับปรุงกระบวนการทำงานโดยจำกัดความเสี่ยงไว้เฉพาะพื้นที่นำร่อง ต่างจาก Phased Conversion ที่ทยอยเปิดใช้งานทีละโมดูล/ทีละระยะในองค์กร และ Parallel ที่รันคู่กันทั้งระบบเก่า-ใหม่",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Deployment",
+      "Pilot Conversion"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-030",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ระบบรับสมัครสอบข้าราชการกำหนดเกณฑ์อายุผู้สมัครที่รับได้คือ `18` ถึง `35` ปีบริบูรณ์ (จำนวนเต็ม) หากนักทดสอบใช้เทคนิค Black-box แบบ Boundary Value Analysis (BVA) มาตรฐาน เพื่อตรวจจับข้อผิดพลาดของการเขียนเครื่องหมาย `<` กับ `<=` ชุดข้อมูลทดสอบใดครอบคลุมค่าขอบเขตทั้งฝั่งผ่านและไม่ผ่านได้ถูกต้อง",
+    "choices": [
+      "10, 20, 30, 40",
+      "18, 25, 35",
+      "17, 18, 19, 34, 35, 36",
+      "0, 50, 100"
+    ],
+    "answer": 2,
+    "explanation": "Boundary Value Analysis (BVA) เน้นทดสอบที่ค่าขอบเขตและค่าติดขอบทั้งสองด้าน (min-1, min, min+1, max-1, max, max+1) สำหรับช่วง [18, 35] ค่าขอบเขตสำคัญคือ 17 (ไม่ผ่านขอบล่าง), 18 (ผ่านขอบล่าง), 19, 34, 35 (ผ่านขอบบน) และ 36 (ไม่ผ่านขอบบน) ซึ่งเป็นจุดที่โปรแกรมเมอร์มักเขียนเงื่อนไขผิดพลาดบ่อยที่สุด",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Testing",
+      "Boundary Value Analysis",
+      "Black-box"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-031",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ในการทดสอบการเชื่อมโยงโมดูล (Integration Testing) หากทีมพัฒนาเลือกทดสอบจากโมดูลระดับบนสุด (Main Controller) ลงไปยังโมดูลย่อยที่ยังพัฒนาไม่เสร็จ จำเป็นต้องสร้างโปรแกรมจำลองชนิดใดแทนโมดูลระดับล่าง และถ้าทำย้อนจากล่างขึ้นบนต้องใช้โปรแกรมจำลองชนิดใดตามลำดับ",
+    "choices": [
+      "ใช้ Driver แทนโมดูลล่างในการทดสอบ Top-Down และใช้ Stub แทนโมดูลบนในการทดสอบ Bottom-Up",
+      "ใช้ Stub แทนโมดูลล่างในการทดสอบ Top-Down และใช้ Driver แทนโมดูลบนในการทดสอบ Bottom-Up",
+      "ใช้ Load Balancer แทนทั้งโมดูลบนและล่าง",
+      "ใช้ Mock Firewall ทั้งสองกรณี"
+    ],
+    "answer": 1,
+    "explanation": "ในการทดสอบแบบ Top-Down Integration เราเริ่มจากโมดูลหลักด้านบนและจำลองโมดูลลูกที่ถูกเรียกใช้ซึ่งยังไม่เสร็จด้วย 'Stub' (ตัวจำลองผู้ถูกเรียกที่ส่งค่าตอบกลับตายตัว) ส่วน Bottom-Up Integration เริ่มจากโมดูลย่อยด้านล่างจึงต้องสร้าง 'Driver' (ตัวจำลองผู้เรียก) เพื่อส่งพารามิเตอร์ลงไปทดสอบโมดูลล่าง",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Integration Testing",
+      "Stub",
+      "Driver"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-sad-032",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "sad",
+    "subtopic": "requirements-testing",
+    "taxonomyTag": "sad.requirements-testing",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ก่อนเปิดให้ประชาชนลงทะเบียนรับสิทธิภาครัฐพร้อมกันทั่วประเทศ ทีมวิศวกรทดสอบประสิทธิภาพจำลองผู้ใช้เพิ่มขึ้นเรื่อย ๆ เกินขีดความสามารถสูงสุดที่ระบุใน TOR (เช่น จาก 50,000 เป็น 150,000 คำขอ/วินาที) เพื่อดูจุดล่ม (Breaking Point) และดูว่าระบบฟื้นตัวกลับมาทำงานปกติได้หรือไม่เมื่อโหลดลดลง การทดสอบนี้เรียกว่าอะไร และต่างจาก Soak Testing อย่างไร",
+    "choices": [
+      "Stress Testing (ทดสอบเกินขีดจำกัดหา Breaking Point) ต่างจาก Soak/Endurance Testing ที่ทดสอบด้วยโหลดระดับปกติต่อเนื่องเป็นเวลานานเพื่อหา Memory Leak",
+      "Soak Testing (ทดสอบเกินขีดจำกัดระยะสั้น) ต่างจาก Stress Testing ที่ทดสอบ 10 วินาที",
+      "Smoke Testing (ทดสอบทุกฟีเจอร์อย่างละเอียด) ต่างจาก Load Testing ที่ห้ามจำลองผู้ใช้เกิน 10 คน",
+      "Unit Testing (ทดสอบความเร็วรายบรรทัด) ต่างจาก UAT ที่ทดสอบเฉพาะหน้าจอ"
+    ],
+    "answer": 0,
+    "explanation": "การทดสอบประสิทธิภาพแบ่งชัดเจนคือ Load Testing (ทดสอบที่โหลดคาดหวังตามเกณฑ์ SLA), Stress Testing (อัดโหลดเกินขีดจำกัดเพื่อดู Breaking Point และพฤติกรรมการกู้คืนตัวของระบบ) และ Soak/Endurance Testing (รันโหลดปานกลางถึงสูงต่อเนื่องหลายชั่วโมงหรือหลายวันเพื่อตรวจจับ Memory Leak หรือการเต็มของ Connection Pool)",
+    "references": [],
+    "tags": [
+      "SAD",
+      "Performance Testing",
+      "Stress Testing",
+      "Soak Testing"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-013",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในมาตรฐานสัญลักษณ์ผังงาน (Flowchart) เมื่อต้องการเชื่อมโยงเส้นทางการทำงานข้ามหน้ากระดาษ (Off-page Connector) หรือระบุการเรียกใช้โปรแกรมย่อย (Subroutine / Predefined Process) ควรใช้สัญลักษณ์คู่ใดตามลำดับ",
+    "choices": [
+      "รูปวงกลมเล็ก (On-page Connector) และรูปสี่เหลี่ยมข้าวหลามตัด (Decision)",
+      "รูปสามเหลี่ยมเชื่อมโยง (Merge) และรูปวงกลมขนาดใหญ่ (Loop Limit)",
+      "รูปห้าเหลี่ยมหัวชี้ลง (Off-page Connector) และสี่เหลี่ยมผืนผ้ามีขีดข้าง (Predefined Process)",
+      "รูปสี่เหลี่ยมด้านขนาน (Input/Output) และรูปวงรี (Terminator)"
+    ],
+    "answer": 2,
+    "explanation": "สัญลักษณ์ผังงานมาตรฐาน ISO 5807: วงกลมเล็กใช้เชื่อมจุดในหน้าเดียวกัน (On-page Connector), รูปห้าเหลี่ยมหัวชี้ลงใช้เชื่อมข้ามหน้า (Off-page Connector) และสี่เหลี่ยมผืนผ้าที่มีแถบแนวตั้งขนาบสองข้างแทน Predefined Process หรือการเรียกฟังก์ชัน/โปรแกรมย่อย",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Flowchart"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-014",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ความแตกต่างสำคัญระหว่างโครงสร้างวนซ้ำแบบ `while` และ `do-while` (เช่น ในภาษา C, Java, JavaScript) รวมถึงผลของคำสั่ง `continue` คือข้อใด",
+    "choices": [
+      "`do-while` ตรวจสอบเงื่อนไขก่อนเสมอจึงอาจไม่รันเลย ส่วน `continue` ใช้หยุดลูปทันทีทั้งหมด",
+      "`while` และ `do-while` ทำงานเหมือนกันทุกประการ ต่างกันแค่ชื่อ",
+      "`continue` ใช้เพื่อออกจากฟังก์ชันและคืนค่า 0 ทันที",
+      "`do-while` จะทำงานชุดคำสั่งภายในลูปก่อนอย่างน้อย 1 รอบแล้วจึงตรวจเงื่อนไข ส่วน `continue` ใช้ข้ามการทำงานที่เหลือในรอบปัจจุบันเพื่อขึ้นรอบถัดไป"
+    ],
+    "answer": 3,
+    "explanation": "`while` เป็น Pre-test Loop (ตรวจเงื่อนไขก่อนเข้า จึงอาจทำงาน 0 รอบได้) ส่วน `do-while` เป็น Post-test Loop (ทำก่อน 1 รอบแล้วค่อยตรวจเงื่อนไข) สำหรับคำสั่งควบคุมลูป `break` จะหยุดออกจากลูปทันที ส่วน `continue` จะข้ามคำสั่งที่เหลือเฉพาะในรอบปัจจุบันแล้วกลับไปตรวจเงื่อนไขเริ่มรอบถัดไป",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Loop",
+      "Control Flow"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-015",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "พิจารณาซูโดโค้ดต่อไปนี้:\n`arr = [4, 7, 2, 9, 5]`\n`x = arr[0]`\n`count = 0`\n`for i = 1 to 4:`\n`  if arr[i] > x then:`\n`    x = arr[i]`\n`    count = count + 1`\n(กำหนดดัชนีแรกของ `arr` คือ 0) เมื่อจบการทำงาน ค่าของ `x` และ `count` เท่ากับเท่าใดตามลำดับ",
+    "choices": [
+      "9 และ 1",
+      "9 และ 2",
+      "9 และ 4",
+      "5 และ 2"
+    ],
+    "answer": 1,
+    "explanation": "เริ่มต้น `x = arr[0] = 4`, `count = 0`: รอบ `i=1` (`7 > 4` จริง → `x = 7, count = 1`); รอบ `i=2` (`2 > 7` เท็จ); รอบ `i=3` (`9 > 7` จริง → `x = 9, count = 2`); รอบ `i=4` (`5 > 9` เท็จ) ดังนั้นจบการทำงาน `x = 9` และ `count = 2`",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Pseudocode",
+      "Array"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-016",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "นักวิชาการคอมพิวเตอร์ต้องเรียงลำดับรายชื่อผู้สมัครสอบจำนวน 500,000 รายการในหน่วยความจำ ควรเลือกอัลกอริทึมกลุ่มใดที่ให้ความซับซ้อนเชิงเวลาเฉลี่ยดีกว่าอัลกอริทึมแบบ O(n²) อย่างชัดเจน",
+    "choices": [
+      "Bubble Sort หรือ Selection Sort",
+      "Insertion Sort บนข้อมูลที่เรียงย้อนกลับทั้งหมด",
+      "Merge Sort หรือ Quick Sort (เฉลี่ย O(n log n))",
+      "Bogo Sort"
+    ],
+    "answer": 2,
+    "explanation": "Merge Sort (O(n log n) ทุกกรณี) และ Quick Sort (เฉลี่ย O(n log n)) เร็วกว่าอัลกอริทึมเรียงลำดับพื้นฐานอย่าง Bubble Sort, Selection Sort และ Insertion Sort กรณีทั่วไป (O(n²)) อย่างมหาศาลเมื่อข้อมูลมีจำนวนมาก (สำหรับ n=500,000 ค่า n² คือ 2.5×10¹¹ เทียบกับ n log₂n ราว 9.5×10⁶)",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Sorting",
+      "Big-O",
+      "Algorithms"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-017",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "พิจารณาฟังก์ชันเวียนเกิดต่อไปนี้:\n`function calc(n):`\n`  if n <= 1 then return n`\n`  return n + calc(n - 2)`\nหากเรียกใช้งาน `calc(6)` ค่าที่ฟังก์ชันคืนกลับมาคือเท่าใด",
+    "choices": [
+      "9",
+      "12",
+      "15",
+      "21"
+    ],
+    "answer": 1,
+    "explanation": "ไล่ลำดับการเรียกฟังก์ชัน: `calc(6) = 6 + calc(4)` → `calc(4) = 4 + calc(2)` → `calc(2) = 2 + calc(0)` → `calc(0)` เข้าเงื่อนไข `n <= 1` จึงคืนค่า `0` เมื่อรวมย้อนกลับจะได้ `0 + 2 + 4 + 6 = 12`",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Recursion",
+      "Trace"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-018",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "logic-algorithms",
+    "taxonomyTag": "programming.logic-algorithms",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ข้อใดระบุความซับซ้อนเชิงเวลา (Time Complexity) ของซูโดโค้ดสองส่วนนี้ได้ถูกต้อง:\nส่วนที่ A: `for i = 1 to n: for j = i to n: print(i, j)`\nส่วนที่ B: `k = n; while k > 1: k = k / 2`",
+    "choices": [
+      "ส่วนที่ A เป็น O(n²) และส่วนที่ B เป็น O(log n)",
+      "ส่วนที่ A เป็น O(2ⁿ) และส่วนที่ B เป็น O(n²)",
+      "ส่วนที่ A เป็น O(n log n) และส่วนที่ B เป็น O(1)",
+      "ส่วนที่ A เป็น O(n) และส่วนที่ B เป็น O(n)"
+    ],
+    "answer": 0,
+    "explanation": "ในส่วนที่ A ลูปชั้นในทำงาน `n + (n-1) + ... + 1 = n(n+1)/2` ครั้ง ซึ่งเป็นพหุนามกำลังสอง จึงเป็น O(n²) ส่วนในส่วนที่ B ตัวแปร `k` ถูกหารครึ่งในแต่ละรอบ จำนวนรอบที่ทำจน `k <= 1` จึงเป็นประมาณ log₂(n) รอบ หรือ O(log n)",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Big-O",
+      "Time Complexity"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-019",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในแนวคิด OOP การที่คลาสลูก `PermanentOfficer` และ `ContractEmployee` ต่างสืบทอดมาจากคลาสแม่ `Personnel` และเขียนเมธอด `calculateTax()` ใหม่ในแบบของตนเอง เมื่อเรียก `p.calculateTax()` ผ่านตัวแปรชนิด `Personnel` ระบบจะรันเมธอดตามชนิดออบเจกต์จริงขณะทำงาน คุณสมบัตินี้เรียกว่าอะไร",
+    "choices": [
+      "Serialization (การแปลงรูปข้อมูล)",
+      "Compilation (การคอมไพล์)",
+      "Polymorphism (การพ้องรูป ผ่าน Method Overriding)",
+      "Encapsulation (การห่อหุ้มข้อมูล)"
+    ],
+    "answer": 2,
+    "explanation": "Polymorphism (โดยเฉพาะ Runtime Polymorphism ผ่าน Method Overriding) ช่วยให้เมธอดชื่อเดียวกันแสดงพฤติกรรมแตกต่างกันตามคลาสจริงของออบเจกต์ที่เรียกใช้ ต่างจาก Method Overloading ที่มีเมธอดชื่อเดียวกันในคลาสเดียวกันแต่รับพารามิเตอร์ต่างกัน",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "OOP",
+      "Polymorphism",
+      "Overriding"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-020",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในการจัดการข้อยกเว้น (Exception Handling) ด้วยโครงสร้าง `try ... catch ... finally` ในภาษาอย่าง Java, C# หรือ JavaScript บล็อก `finally` มีหน้าที่สำคัญอย่างไร",
+    "choices": [
+      "ทำงานเสมอไม่ว่าจะเกิดข้อผิดพลาดหรือไม่ จึงเหมาะสำหรับปิดไฟล์หรือคืนการเชื่อมต่อฐานข้อมูล",
+      "ทำงานเฉพาะเมื่อคำสั่งภายในบล็อก `try` เกิดข้อยกเว้น (Exception) และผ่าน `catch` แล้วเท่านั้น",
+      "ทำงานก่อนบล็อก `try` เพื่อประกาศตัวแปรระบบและเตรียมหน่วยความจำก่อนเริ่มคำสั่งหลัก",
+      "ใช้ยกเลิกและซ่อนข้อความแจ้งเตือนความผิดพลาดทั้งหมดโดยไม่ให้โปรแกรมหยุดทำงาน"
+    ],
+    "answer": 0,
+    "explanation": "บล็อก `try` ครอบโค้ดที่อาจเกิด Exception, `catch` ใช้ดักจับและจัดการข้อผิดพลาดที่เกิดขึ้น ส่วน `finally` จะถูกรันเสมอทั้งกรณีสำเร็จและกรณีเกิดข้อผิดพลาด (มักใช้สำหรับ Cleanup เช่น ปิด File Handle หรือ DB Connection เพื่อป้องกัน Resource Leak)",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Exception Handling",
+      "try-catch-finally"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-021",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ในภาษาเชิงวัตถุอย่าง Java หรือ TypeScript ความแตกต่างหลักระหว่าง `Abstract Class` และ `Interface` คือข้อใด",
+    "choices": [
+      "Interface สามารถสร้างออบเจกต์ด้วยคำสั่ง `new` ได้โดยตรง ส่วน Abstract Class ต้องสร้างผ่านตัวแปรแบบ Static เท่านั้น",
+      "Abstract Class ห้ามมีเมธอดที่ยังไม่เขียนโค้ด (Abstract Method) ส่วน Interface ต้องประกาศตัวแปรเป็น Private ทั้งหมด",
+      "Interface รองรับเฉพาะการพัฒนาเว็บในภาษา JavaScript ส่วน Abstract Class ใช้ได้เฉพาะในระบบฐานข้อมูลเชิงวัตถุ",
+      "Abstract Class มีตัวแปรสถานะและโค้ดร่วมกันได้ (สืบทอดได้คลาสเดียว) ส่วน Interface กำหนดสัญญาเมธอด (Implement ได้หลายชุด)"
+    ],
+    "answer": 3,
+    "explanation": "Abstract Class เหมาะสำหรับแสดงความสัมพันธ์ 'is-a' เพื่อแบ่งปันโครงสร้างสถานะและโค้ดพื้นฐานร่วมกันแก่คลาสลูก (รองรับ Single Inheritance ใน Java/C#/TS) ส่วน Interface เหมาะสำหรับการกำหนดความสามารถร่วมกัน ('can-do' Contract) โดยหนึ่งคลาสสามารถ Implement ได้หลาย Interface พร้อมกัน",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "OOP",
+      "Abstract Class",
+      "Interface"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-022",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ข้อใดเปรียบเทียบระบบชนิดข้อมูล (Type System) ของภาษา Java/TypeScript กับ Python/JavaScript ได้ถูกต้อง",
+    "choices": [
+      "Java/TypeScript ตรวจชนิดข้อมูลแบบ Static ก่อนรันช่วยดักบั๊กเร็ว ส่วน Python/JavaScript ตรวจแบบ Dynamic ขณะรัน",
+      "Python เป็นภาษาแบบ Static Typing ที่บังคับประกาศชนิดตัวแปรทุกครั้งก่อนคอมไพล์เป็นไฟล์ไบนารี",
+      "JavaScript เป็นภาษาที่ไม่อนุญาตให้เปลี่ยนชนิดค่าในตัวแปร `let` ระหว่างรันโปรแกรมโดยเด็ดขาด",
+      "Static Typing ทำให้โปรแกรมรันช้าลงเสมอเพราะต้องตรวจสอบชนิดตัวแปรจากฐานข้อมูลขณะผู้ใช้กดปุ่ม"
+    ],
+    "answer": 0,
+    "explanation": "Static Typing (เช่น Java, C#, TypeScript, Go) ตรวจสอบความสอดคล้องของ Type ตั้งแต่ Compile/Transpile Time ช่วยลดบั๊กในระบบขนาดใหญ่และเพิ่มคุณภาพเครื่องมือช่วยเขียนโค้ด ส่วน Dynamic Typing (เช่น Python, JavaScript, PHP แบบดั้งเดิม) ยืดหยุ่นในการเขียนสคริปต์เร็ว แต่ข้อผิดพลาดด้านชนิดข้อมูลจะถูกพบเมื่อโค้ดบรรทัดนั้นถูกรันจริง",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Type System",
+      "Static Typing",
+      "Dynamic Typing"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-023",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "พิจารณาโค้ดภาษา Python/JavaScript ต่อไปนี้ เมื่อส่งลิสต์/อาร์เรย์เข้าไปในฟังก์ชัน:\n`def add_item(items):`\n`    items.append('doc_02')`\n`my_list = ['doc_01']`\n`add_item(my_list)`\nเหตุใดค่า `my_list` ภายนอกฟังก์ชันจึงเปลี่ยนเป็น `['doc_01', 'doc_02']`",
+    "choices": [
+      "เพราะฟังก์ชันไม่มีคำสั่ง `return` จึงบังคับแก้ตัวแปรทั้งหมดในหน่วยความจำ",
+      "เพราะตัวแปรอาร์เรย์ในทุกภาษาเป็นค่าคงที่ (Immutable) ที่เปลี่ยนแปลงไม่ได้",
+      "เพราะคำสั่ง `append` สร้างสำเนาตัวแปร Global ชื่อใหม่ขึ้นมาทุกครั้ง",
+      "เพราะภาษาส่งการอ้างอิงไปยังออบเจกต์เดิม (Pass-by-Object-Reference) การแก้ไขภายในออบเจกต์แบบ Mutable จึงมีผลต่อตัวแปรภายนอกด้วย"
+    ],
+    "answer": 3,
+    "explanation": "ใน Python และ JavaScript เมื่อส่งออบเจกต์ที่เปลี่ยนแปลงค่าได้ (Mutable Object เช่น List/Array/Object) เข้าสู่ฟังก์ชัน พารามิเตอร์จะได้รับ Reference ที่ชี้ไปยังออบเจกต์เดียวกันใน Heap การเรียก `.append()` หรือแก้ Property ภายในจึงสะท้อนออกมาที่ตัวแปรเดิม (ต่างจากชนิดข้อมูล Primitive/Immutable เช่น int, string ที่สร้างค่าใหม่เมื่อแก้ไข)",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Pass-by-Reference",
+      "Python",
+      "JavaScript"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-024",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "oop-languages",
+    "taxonomyTag": "programming.oop-languages",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "หากหน่วยงานต้องการพัฒนา API Gateway ที่รองรับการเชื่อมต่อ I/O พร้อมกันนับหมื่นรายการด้วย Node.js (Event Loop) เทียบกับระบบคำนวณคณิตศาสตร์/ประมวลผลภาพหนัก ๆ บน CPU ใน Java (JVM Multi-threading) ข้อใดวิเคราะห์สถาปัตยกรรมรันไทม์ของทั้งสองภาษาได้ถูกต้อง",
+    "choices": [
+      "Node.js ใช้ Single-threaded Event Loop เด่นงาน I/O-bound แต่ไม่เหมาะกับงาน CPU หนักบน Main Thread ต่างจาก JVM ที่ใช้ Multi-threading ขนานหลายแกนได้",
+      "Node.js สร้าง OS Thread แยกอิสระให้ทุกคำขอแบบ 1 ต่อ 1 ตั้งแต่เริ่มต้นจึงประมวลผลคณิตศาสตร์หนัก ๆ เร็วกว่า C++ และ Java เสมอ",
+      "PHP ในโหมดเว็บเซิร์ฟเวอร์ปกติ (FPM) จะเก็บสถานะตัวแปรของทุกคำขอค้างไว้ใน Event Loop เดียวกันตลอดเวลาโดยไม่รีเซ็ต",
+      "Java บน JVM ไม่รองรับการทำงานแบบ Multi-threading และนักพัฒนาต้องสั่งคืนหน่วยความจำเองทุกตัวแปรแบบไม่มี Garbage Collector"
+    ],
+    "answer": 0,
+    "explanation": "Node.js ทำงานบน Single Main Thread ด้วย Event Loop และ Asynchronous Non-blocking I/O ทำให้ใช้หน่วยความจำต่ำและรับมือกับ I/O Concurrency (เช่น เรียก API/DB พร้อมกัน) ได้ดีเยี่ยม แต่ไม่ควรรันงาน CPU-intensive บน Event Loop หลักโดยไม่แยก Worker Threads ขณะที่ Java (JVM) คอมไพล์เป็น Bytecode และบริหาร Multi-threading พร้อม Garbage Collection รองรับงานประมวลผล CPU และ Enterprise ได้แข็งแกร่ง",
+    "references": [],
+    "tags": [
+      "การเขียนโปรแกรม",
+      "Node.js",
+      "Java",
+      "Event Loop",
+      "Concurrency"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-025",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในการพัฒนาเว็บไซต์หน่วยงานภาครัฐให้เป็นไปตามมาตรฐานการเข้าถึงเว็บสำหรับผู้พิการ (WCAG 2.1) ข้อใดเป็นแนวปฏิบัติที่ถูกต้องในภาษา HTML5",
+    "choices": [
+      "ใช้สีแดงและสีเขียวเพียงอย่างเดียวเพื่อสื่อความหมายสถานะโดยไม่มีข้อความประกอบ",
+      "ใส่ข้อความสำคัญทั้งหมดไว้ในรูปภาพโดยไม่ใส่คำอธิบายข้อความ",
+      "ใช้เฉพาะแท็ก `<div>` และ `<span>` แทนแท็กทั้งหมดเพื่อซ่อนโครงสร้างหน้าเว็บ",
+      "ใช้ Semantic HTML (เช่น `<header>`, `<nav>`, `<main>`) พร้อมระบุแอตทริบิวต์ `alt` ให้ภาพและ `<label>` เชื่อมโยงกับช่องกรอกข้อมูล"
+    ],
+    "answer": 3,
+    "explanation": "Semantic HTML ช่วยให้โปรแกรมอ่านหน้าจอ (Screen Reader) และเครื่องมือช่วยเข้าถึงเข้าใจโครงสร้างเอกสารได้ถูกต้อง การใส่ `alt` สำหรับรูปภาพและการเชื่อม `<label for=\"...\">` กับ `<input>` เป็นพื้นฐานสำคัญของ WCAG 2.1 AA สำหรับเว็บไซต์บริการสาธารณะ",
+    "references": [],
+    "tags": [
+      "Web Development",
+      "HTML5",
+      "Accessibility",
+      "WCAG"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-026",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "เหตุใดการแลกเปลี่ยนข้อมูลผ่าน REST API ของเว็บแอปพลิเคชันสมัยใหม่จึงนิยมใช้รูปแบบ JSON มากกว่า XML",
+    "choices": [
+      "JSON มีขนาดกะทัดรัด อ่านง่าย แปลงเป็นออบเจกต์ใน JavaScript ได้โดยตรง และใช้แบนด์วิดท์น้อยกว่า XML ที่มีแท็กเปิด-ปิดซ้ำจำนวนมาก",
+      "JSON สามารถเข้ารหัสข้อมูลแบบ RSA ได้อัตโนมัติในตัวไฟล์โดยไม่ต้องใช้ HTTPS",
+      "JSON รองรับเฉพาะข้อมูลตัวเลขและข้อความ ไม่รองรับโครงสร้างซ้อนกันหรืออาร์เรย์",
+      "XML ไม่สามารถจัดเก็บข้อมูลภาษาไทยแบบ UTF-8 ได้"
+    ],
+    "answer": 0,
+    "explanation": "JSON (JavaScript Object Notation) ใช้คู่ Key-Value และ Array ที่กระชับกว่าโครงสร้างแท็กเปิด-ปิดของ XML ทำให้ประหยัดขนาด Payload และประมวลผลได้รวดเร็วในทั้งฝั่ง Frontend และ Backend (อย่างไรก็ตาม XML ยังคงใช้ในมาตรฐานเอกสารราชการบางประเภทที่ต้องการ XSD Schema หรือ SOAP แบบดั้งเดิม)",
+    "references": [],
+    "tags": [
+      "Web API",
+      "JSON",
+      "XML",
+      "REST"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-027",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ระบบรับคำร้องออนไลน์มี Endpoint `/api/petitions/{id}` หากต้องการแก้ไขเฉพาะฟิลด์ `phone_number` โดยไม่ส่งข้อมูลฟิลด์อื่นทั้งหมดของคำร้อง และต้องการให้การส่งคำขอเดิมซ้ำหลายครั้งยังคงผลลัพธ์ปลายทางเหมือนเดิม (Idempotent) ควรใช้ HTTP Method ใดตามลำดับความเหมาะสมกับความต้องการนี้เทียบกับ `POST`",
+    "choices": [
+      "ใช้ `OPTIONS` เพื่อส่งคำขอแก้ไขข้อมูลบางส่วนของระเบียนเดิมบนเครื่องแม่ข่าย",
+      "ใช้ `POST` เสมอเพราะเป็นเมธอดเดียวในโปรโตคอล HTTP ที่มีคุณสมบัติ Idempotent",
+      "ใช้ `GET` พร้อมแนบข้อมูลที่ต้องการแก้ไขใน Request Body เพื่อปรับปรุงฐานข้อมูลโดยตรง",
+      "ใช้ `PATCH` เพื่อแก้บางฟิลด์ (ต่างจาก `PUT` ที่แทนที่ทั้งชุด และ `POST` ที่ไม่เป็น Idempotent)"
+    ],
+    "answer": 3,
+    "explanation": "ตามข้อกำหนด HTTP/REST: `PUT` ใช้แทนที่ข้อมูลทรัพยากรทั้งก้อนและมีคุณสมบัติ Idempotent, `PATCH` ใช้แก้ไขข้อมูลบางส่วนของทรัพยากร (Partial Update) ส่วน `POST` ไม่เป็น Idempotent (ส่งซ้ำ 2 ครั้งมักสร้างทรัพยากรใหม่ 2 รายการ) และ `GET` ไม่ควรใช้เปลี่ยนแปลงสถานะข้อมูล",
+    "references": [],
+    "tags": [
+      "Web API",
+      "HTTP",
+      "PATCH",
+      "PUT",
+      "Idempotency"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-028",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "เมื่อผู้ใช้งานส่งคำขอไปยัง REST API ของระบบทะเบียน แล้วเซิร์ฟเวอร์พบว่า 1) สร้างทรัพยากรใหม่สำเร็จ 2) ผู้ใช้งานส่งคำขอถี่เกินโควตาที่กำหนด (Rate Limit) และ 3) API Gateway ไม่สามารถเชื่อมต่อ Backend Service ทันเวลา รหัสสถานะ HTTP ที่ควรตอบกลับทั้ง 3 กรณีตามลำดับคือข้อใด",
+    "choices": [
+      "201 Created, 429 Too Many Requests, 504 Gateway Timeout",
+      "200 OK, 404 Not Found, 401 Unauthorized",
+      "201 Created, 403 Forbidden, 400 Bad Request",
+      "204 No Content, 500 Internal Server Error, 301 Moved Permanently"
+    ],
+    "answer": 0,
+    "explanation": "รหัสสถานะ HTTP มาตรฐาน: `201 Created` หมายถึงสร้างทรัพยากรใหม่สำเร็จ (มักแนบ Header `Location`), `429 Too Many Requests` แจ้งว่าผู้เรียกส่งคำขอเกินอัตราที่อนุญาต (Rate Limiting), และ `504 Gateway Timeout` หมายถึง Gateway/Reverse Proxy รอการตอบกลับจากเซิร์ฟเวอร์เบื้องหลังนานเกินกำหนด (ต่างจาก `502 Bad Gateway` ที่ได้คำตอบผิดพลาดจากเบื้องหลัง และ `503 Service Unavailable` ที่ระบบปิดปรับปรุง/รับโหลดไม่ไหว)",
+    "references": [],
+    "tags": [
+      "Web API",
+      "HTTP Status Code",
+      "Rate Limiting"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-029",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "หน่วยงานต้องการสร้างเว็บไซต์เผยแพร่ข่าวสารและข้อมูลเปิดให้ประชาชนค้นหาผ่าน Search Engine (SEO) ได้ดีและแสดงผลหน้าแรกได้เร็วบนสมาร์ตโฟนราคาประหยัด เปรียบเทียบระหว่าง SSR (Server-Side Rendering) กับ CSR (Client-Side Rendering) ข้อใดกล่าวถูกต้อง",
+    "choices": [
+      "SSR สร้าง HTML พร้อมเนื้อหาจากเซิร์ฟเวอร์ช่วยให้เปิดหน้าแรกเร็วและดีต่อ SEO ส่วน CSR ให้เบราว์เซอร์รัน JS สร้างหน้าเว็บเอง",
+      "CSR ทำงานโดยไม่ต้องอาศัย JavaScript บนเบราว์เซอร์เลยแม้แต่น้อยจึงเปิดดูได้บนอุปกรณ์ที่ไม่รองรับสคริปต์",
+      "SSR ไม่สามารถดึงข้อมูลแบบไดนามิกจากฐานข้อมูลมาแสดงผลบนหน้าเว็บไซต์หน่วยงานได้",
+      "CSR ช่วยลดภาระการทำงานของ CPU และหน่วยความจำบนเครื่องของผู้ใช้งานให้เป็นศูนย์"
+    ],
+    "answer": 0,
+    "explanation": "SSR (Server-Side Rendering) ประมวลผลและส่ง HTML ที่มีเนื้อหาครบถ้วนมาจากฝั่ง Server ทำให้ First Contentful Paint เร็วบนอุปกรณ์สเปกต่ำและ Bot ค้นหาอ่านเนื้อหาได้ทันที ส่วน CSR (Client-Side Rendering เช่น SPA ทั่วไป) ลดภาระการเรนเดอร์ของเซิร์ฟเวอร์และสลับหน้าภายในแอปได้ลื่นไหลหลังโหลด JS เสร็จ แต่อาจโหลดครั้งแรกช้ากว่า",
+    "references": [],
+    "tags": [
+      "Web Development",
+      "SSR",
+      "CSR",
+      "SEO"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-030",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ระบบ Single Sign-On (SSO) ของหน่วยงานใช้โทเค็นมาตรฐาน JWT (JSON Web Token) และโปรโตคอล OAuth 2.0 ข้อใดกล่าวถึงความมั่นคงปลอดภัยของ JWT ได้ถูกต้องที่สุด",
+    "choices": [
+      "ส่วน Payload ของ JWT ถูกเข้ารหัสแบบลับสุดยอดโดยอัตโนมัติ ผู้ใช้งานหรือตัวกลางจึงไม่สามารถอ่านข้อมูลภายในได้",
+      "JWT (JWS) เพียงเข้ารหัส Base64URL และลงลายมือชื่อป้องกันการปลอมแปลง ผู้ถือโทเค็นอ่าน Payload ได้ จึงห้ามใส่ความลับ",
+      "JWT ไม่จำเป็นต้องกำหนดเวลาหมดอายุ (`exp`) เพราะไม่สามารถถูกดักจับหรือนำไปสวมสิทธิ์ซ้ำได้ผ่านเครือข่าย",
+      "OAuth 2.0 Implicit Flow เป็นแนวทางที่แนะนำเป็นอันดับแรกสำหรับแอปมือถือรุ่นใหม่แทน Authorization Code Flow with PKCE"
+    ],
+    "answer": 1,
+    "explanation": "โครงสร้าง JWT (`Header.Payload.Signature`) แบบ JWS ใช้ Base64URL encoding ซึ่งใครก็ได้ที่เห็นโทเค็นสามารถ Decode อ่าน Payload ได้ทันที (ไม่ใช่การ Encrypt แบบ JWE) จุดประสงค์ของ Signature คือตรวจยืนยันว่าโทเค็นไม่ถูกแก้ไขและออกโดยผู้ออกที่แท้จริง ดังนั้นจึงห้ามเก็บข้อมูลลับใน Payload และต้องใช้ผ่าน HTTPS พร้อมตั้ง `exp` สั้น ๆ สำหรับ OAuth 2.0 ในแอปยุคใหม่แนะนำ Authorization Code Flow + PKCE แทน Implicit Flow",
+    "references": [],
+    "tags": [
+      "Web API",
+      "JWT",
+      "OAuth 2.0",
+      "Security"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-031",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "web-api",
+    "taxonomyTag": "programming.web-api",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ทีมพัฒนาแอปมือถือและเว็บแดชบอร์ดเรียกใช้ REST API เดียวกัน แต่พบปัญหาว่าฝั่งเว็บต้องการข้อมูลเพียง 3 ฟิลด์ ขณะที่ API ส่งกลับ 40 ฟิลด์ (Over-fetching) และฝั่งมือถือต้องยิง HTTP Request 4 รอบกว่าจะได้ข้อมูลครบ (Under-fetching) หากพิจารณาเปลี่ยนมาใช้ GraphQL จะช่วยแก้อย่างไรและต้องระวังความท้าทายใดเพิ่มขึ้น",
+    "choices": [
+      "GraphQL ใช้ได้เฉพาะบนเครือข่ายภายในและไม่สามารถทำงานร่วมกับ HTTPS หรือรูปแบบข้อมูล JSON ได้",
+      "GraphQL ไม่รองรับการเรียกข้อมูลที่มีความสัมพันธ์ข้ามหลายเอนทิตีจึงเกิด Under-fetching มากขึ้นกว่าเดิม",
+      "GraphQL ให้ระบุฟิลด์ที่ต้องการในคำขอเดียว แต่ต้องระวังเรื่อง HTTP Caching, ปัญหา N+1 Query และ Query Depth",
+      "GraphQL บังคับให้เซิร์ฟเวอร์ส่งข้อมูลครบทั้ง 40 ฟิลด์เสมอเพื่อรักษาโครงสร้าง Schema มาตรฐาน"
+    ],
+    "answer": 2,
+    "explanation": "GraphQL แก้ปัญหา Over-fetching และ Under-fetching ของ REST โดยเปิดให้ Client ส่ง Query กำหนดโครงสร้างฟิลด์ที่ต้องการได้แม่นยำในคำขอเดียว อย่างไรก็ตาม GraphQL มักใช้ `POST` กับ Endpoint เดียวทำให้ทำ HTTP Edge Caching (CDN/Browser GET Cache) ได้ยากกว่า REST และฝั่ง Server ต้องป้องกันปัญหา N+1 Query (เช่น ใช้ DataLoader) รวมถึงจำกัด Query Depth/Complexity",
+    "references": [],
+    "tags": [
+      "Web API",
+      "GraphQL",
+      "REST API"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-032",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "mobile",
+    "taxonomyTag": "programming.mobile",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "หากหน่วยงานต้องการจ้างพัฒนาแอปพลิเคชันแบบ Native แท้แยกเฉพาะสำหรับระบบปฏิบัติการ Android และ iOS เพื่อให้รีดประสิทธิภาพฮาร์ดแวร์ได้สูงสุด ภาษาหลักและเครื่องมือพัฒนาอย่างเป็นทางการที่ควรระบุในเอกสารข้อกำหนดคือคู่ใด",
+    "choices": [
+      "PHP สำหรับ Android และ COBOL สำหรับ iOS",
+      "Kotlin บน Android Studio สำหรับ Android และ Swift บน Xcode สำหรับ iOS",
+      "Bash Script สำหรับทั้ง Android และ iOS",
+      "Dart สำหรับ iOS Native และ Visual Basic 6 สำหรับ Android"
+    ],
+    "answer": 1,
+    "explanation": "Google แนะนำภาษา Kotlin (ร่วมกับ Android Studio และ Jetpack Compose) เป็นภาษาหลักสำหรับการพัฒนา Native Android ส่วน Apple ใช้ภาษา Swift (ร่วมกับ Xcode และ SwiftUI/UIKit) สำหรับการพัฒนา Native iOS",
+    "references": [],
+    "tags": [
+      "Mobile App",
+      "Native",
+      "Kotlin",
+      "Swift"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-033",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "mobile",
+    "taxonomyTag": "programming.mobile",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "แอปพลิเคชันบริการประชาชนของรัฐควรขอสิทธิ์เข้าถึงทรัพยากรอุปกรณ์ (Mobile Permissions) เช่น กล้อง ตำแหน่ง GPS หรือรายชื่อผู้ติดต่อ ตามหลักการใด",
+    "choices": [
+      "ขอสิทธิ์เข้าถึงกล้อง พิกัด และรายชื่อทั้งหมดตั้งแต่เปิดแอปครั้งแรกเพื่อไม่ต้องขอซ้ำในอนาคต",
+      "บังคับปิดระบบยืนยันตัวตนด้วยไบโอเมตริกซ์ของเครื่องเพื่อลดขั้นตอนการตรวจสอบสิทธิ์ผู้ใช้",
+      "ขอเฉพาะสิทธิ์ที่จำเป็นต่อฟีเจอร์ ณ เวลาที่ใช้งานจริง (Least Privilege) พร้อมชี้แจงเหตุผลชัดเจน",
+      "แอบเก็บข้อมูลพิกัด GPS ในเบื้องหลังตลอดเวลาแม้ผู้ใช้ไม่ได้เปิดใช้งานฟีเจอร์ที่เกี่ยวข้อง"
+    ],
+    "answer": 2,
+    "explanation": "ตามหลัก Least Privilege และมาตรฐานของทั้ง Android และ iOS แอปควรขอ Runtime Permission เฉพาะที่จำเป็นและขอเมื่อผู้ใช้กดใช้งานฟีเจอร์ที่เกี่ยวข้องจริง ๆ พร้อมคำอธิบายชัดเจน หากผู้ใช้ปฏิเสธ แอปส่วนอื่นที่เกี่ยวข้องไม่ควรล่มและยังคงใช้งานได้",
+    "references": [],
+    "tags": [
+      "Mobile App",
+      "Permissions",
+      "Security"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-034",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "mobile",
+    "taxonomyTag": "programming.mobile",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "เจ้าหน้าที่กำลังกรอกแบบฟอร์มสำรวจภาคสนามบนแอป Android แล้วมีสายโทรศัพท์เรียกเข้าทำให้แอปสลับไปอยู่เบื้องหลัง (Background) เหตุการณ์ใดในวงจรชีวิตแอป (App Lifecycle) จะเกิดขึ้น และนักพัฒนาควรบันทึกสถานะแบบฟอร์มชั่วคราวไว้ที่ขั้นตอนใดเพื่อไม่ให้ข้อมูลหาย",
+    "choices": [
+      "บันทึกสถานะใน `onPause()` หรือ `onSaveInstanceState()` เพราะ OS อาจปิดโปรเซสเบื้องหลังเมื่อ RAM เหลือน้อย",
+      "บันทึกสถานะใน `onDestroy()` เท่านั้นเพราะระบบปฏิบัติการจะเรียกเมธอดนี้ทุกครั้งที่สลับหน้าจอ",
+      "สั่งล้างข้อมูลแบบฟอร์มในฐานข้อมูลท้องถิ่นทุกครั้งที่เกิดเหตุการณ์ `onStop()` เพื่อลดการใช้พื้นที่",
+      "ไม่ต้องเขียนโค้ดบันทึกสถานะเพราะระบบปฏิบัติการมือถือไม่มีวันยุติโปรเซสที่อยู่เบื้องหลัง"
+    ],
+    "answer": 0,
+    "explanation": "เมื่อแอปถูกบดบังหรือย้ายไปเบื้องหลัง ระบบจะเรียก `onPause()` และ `onStop()` ตามลำดับ แต่ `onDestroy()` อาจไม่ถูกเรียกเลยหาก OS สั่งยุติโปรเซสเพื่อคืน RAM กะทันหัน นักพัฒนาจึงควรบันทึกข้อมูลที่กำลังกรอกลงพื้นที่ถาวรหรือ State Preservation ตั้งแต่ `onPause()`/`onStop()` หรือ `onSaveInstanceState()`",
+    "references": [],
+    "tags": [
+      "Mobile App",
+      "Android Lifecycle",
+      "State Management"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-035",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "mobile",
+    "taxonomyTag": "programming.mobile",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "แอปพลิเคชันสำหรับเจ้าหน้าที่สำรวจพื้นที่ห่างไกลที่มักไม่มีสัญญาณอินเทอร์เน็ต ควรออกแบบสถาปัตยกรรมจัดเก็บและซิงก์ข้อมูลแบบ Offline-First อย่างไร",
+    "choices": [
+      "บันทึกลง Local DB (SQLite/Room) พร้อมคิวรอส่ง และซิงก์อัตโนมัติพร้อมแก้ Conflict เมื่อกลับมาออนไลน์",
+      "แสดงข้อความข้อผิดพลาดและปิดกั้นไม่ให้เปิดใช้งานแอปโดยเด็ดขาดเมื่อตรวจไม่พบสัญญาณ 4G/5G",
+      "ให้เจ้าหน้าที่พิมพ์ข้อมูลทั้งหมดส่งผ่าน SMS ข้อความเดียวรวมไฟล์ภาพถ่ายความละเอียดสูง",
+      "เก็บข้อมูลการสำรวจทั้งหมดไว้ในตัวแปร RAM ชั่วคราวโดยไม่บันทึกลงหน่วยความจำถาวรของอุปกรณ์"
+    ],
+    "answer": 0,
+    "explanation": "แนวทาง Offline-First ใช้ Local Storage/SQLite ในเครื่องเป็นแหล่งเก็บข้อมูลทันทีที่ผู้ใช้บันทึก ทำให้ทำงานได้ลื่นไหลแม้ไม่มีอินเทอร์เน็ต แล้วใช้ Background Sync Queue ส่งข้อมูลเมื่อเชื่อมต่อเครือข่ายได้ พร้อมกำหนด Timestamp/Version หรือ Idempotency Key เพื่อป้องกันการส่งซ้ำและจัดการ Conflict",
+    "references": [],
+    "tags": [
+      "Mobile App",
+      "Offline-First",
+      "SQLite",
+      "Sync"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-prog-036",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "programming",
+    "subtopic": "mobile",
+    "taxonomyTag": "programming.mobile",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ในการตรวจสอบความมั่นคงปลอดภัยของแอปพลิเคชันการเงินและบริการภาครัฐบนมือถือ ข้อใดเป็นช่องโหว่ร้ายแรงที่ควรหลีกเลี่ยงมากที่สุด และกลไกใดช่วยป้องกันการดักฟังแบบ Man-in-the-Middle แม้ผู้โจมตีจะพยายามติดตั้ง Root Certificate ปลอมลงในเครื่องผู้ใช้",
+    "choices": [
+      "ฝังรหัสผ่านฐานข้อมูลหลักไว้ในซอร์สโค้ดฝั่งแอปเพื่อลดขั้นตอนล็อกอินและปิดการตรวจสอบใบรับรอง TLS",
+      "ห้าม Hardcode API Secret ในแอป (APK/IPA) และใช้ Certificate Pinning เพื่อตรวจใบรับรองเซิร์ฟเวอร์ที่เชื่อถือ",
+      "เก็บโทเค็นยืนยันตัวตนไว้ใน SharedPreferences แบบข้อความธรรมดาและตั้งค่าให้ยอมรับทุก Certificate",
+      "เผยแพร่ไฟล์ Signing Keystore ส่วนตัวไว้บนเว็บไซต์สาธารณะเพื่อให้ประชาชนตรวจสอบความถูกต้องของแอป"
+    ],
+    "answer": 1,
+    "explanation": "ไฟล์ติดตั้งแอป (APK/IPA) ถูกดาวน์โหลดไปอยู่บนเครื่องผู้ใช้ จึงสามารถถูก Reverse Engineer / Decompile ดูค่าคงที่ภายในได้ ห้าม Hardcode Secret Keys ไว้ในแอปเด็ดขาด และควรเก็บข้อมูลสำคัญใน Keystore/Keychain ของระบบ ส่วน Certificate Pinning ช่วยให้แอปยอมรับเฉพาะ Public Key หรือ Certificate ของเซิร์ฟเวอร์หน่วยงานที่ระบุไว้ ป้องกันการสวมรอย MITM",
+    "references": [],
+    "tags": [
+      "Mobile App",
+      "Security",
+      "Certificate Pinning",
+      "Reverse Engineering"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-009",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ตามกรอบแนวทาง PMBOK เอกสารใดที่จัดทำขึ้นในระยะเริ่มต้นโครงการ (Initiating Process Group) เพื่ออนุมัติจัดตั้งโครงการอย่างเป็นทางการ พร้อมมอบอำนาจให้ผู้จัดการโครงการใช้ทรัพยากรของหน่วยงาน",
+    "choices": [
+      "User Acceptance Test Report",
+      "Server Maintenance Checklist",
+      "Project Charter (กฎบัตรโครงการ)",
+      "Source Code Repository Log"
+    ],
+    "answer": 2,
+    "explanation": "Project Charter เป็นเอกสารทางการฉบับแรกที่ออกโดยผู้สนับสนุนโครงการ (Project Sponsor) เพื่อรับรองการมีอยู่ของโครงการ ระบุวัตถุประสงค์ระดับสูง ผู้มีส่วนได้ส่วนเสียสำคัญ และมอบอำนาจให้ผู้จัดการโครงการดำเนินงานและจัดสรรทรัพยากร",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "PMBOK",
+      "Project Charter"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-010",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ข้อใดกล่าวถึงประโยชน์และข้อจำกัดของแผนภูมิแกนต์ (Gantt Chart) ในการบริหารโครงการพัฒนาระบบสารสนเทศได้ถูกต้อง",
+    "choices": [
+      "แสดงช่วงเวลาและความคืบหน้าได้ชัดเจน แต่แสดงความพึ่งพาซับซ้อนและค่า Float ไม่ชัดเจนเท่า Network Diagram",
+      "ใช้คำนวณประสิทธิภาพซีพียูของเครื่องแม่ข่ายและตรวจสอบความถูกต้องของ Subnet Mask บนเครือข่าย",
+      "สามารถใช้ทดแทนเอกสารสัญญาจ้าง ขอบเขตของงาน (TOR) และข้อตกลงระดับการให้บริการ (SLA) ได้ทั้งหมด",
+      "แสดงได้เฉพาะรายการกิจกรรมที่ดำเนินการเสร็จสิ้นแล้วเท่านั้น ไม่สามารถวางแผนงานล่วงหน้าในอนาคตได้"
+    ],
+    "answer": 0,
+    "explanation": "Gantt Chart เป็นแผนภูมิแท่งแนวนอนตามแกนเวลาที่สื่อสารกับผู้บริหารและทีมงานได้ง่ายมากว่ากิจกรรมใดเริ่ม-จบเมื่อใดและคืบหน้ากี่เปอร์เซ็นต์ แต่หากโครงการมีเงื่อนไขพึ่งพากันหลายทอด (Dependencies) แผนภาพเครือข่าย (Network Diagram) จะแสดงเส้นทางวิกฤตและค่า Float ได้ชัดเจนกว่า",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "Gantt Chart"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-011",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "ในสัญญาจ้างดูแลบำรุงรักษาระบบศูนย์ข้อมูล (MA) ของหน่วยงานราชการ ข้อตกลงระดับการให้บริการ (SLA: Service Level Agreement) มักกำหนดตัวชี้วัดสำคัญใดไว้บ้าง",
+    "choices": [
+      "ร้อยละความพร้อมใช้งาน (Uptime), เวลาตอบสนอง (Response Time), เวลาแก้ไข (Resolution Time) และเงื่อนไขค่าปรับ",
+      "รหัสผ่านผู้ดูแลระบบสูงสุดของเครื่องแม่ข่ายทุกเครื่องและบัญชีผู้ใช้งานทั้งหมดในหน่วยงาน",
+      "รายชื่อยี่ห้ออุปกรณ์คอมพิวเตอร์ส่วนตัวที่เจ้าหน้าที่ใช้ปฏิบัติงานนอกเวลาที่บ้านพัก",
+      "รูปแบบฟอนต์ สีสันกราฟิก และขนาดรูปภาพประกอบทั้งหมดที่ใช้ในเอกสารคู่มือผู้ใช้งาน"
+    ],
+    "answer": 0,
+    "explanation": "SLA เป็นข้อตกลงเชิงปริมาณระหว่างผู้ให้บริการและหน่วยงานผู้ใช้บริการ โดยระบุเกณฑ์มาตรฐานบริการที่วัดผลได้ เช่น Uptime 99.9%, ระยะเวลาเข้าแก้ไขเหตุฉุกเฉินระดับ Critical ภายใน 2 ชั่วโมง รวมถึงกลไกติดตามรายงานผลและบทลงโทษ/ค่าปรับหากไม่เป็นไปตามเกณฑ์",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "SLA",
+      "IT Service"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-012",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "กิจกรรมใดที่ต้องดำเนินการในระยะปิดโครงการ (Closing Process Group) หลังจากส่งมอบระบบสารสนเทศและผ่านการตรวจรับงวดสุดท้ายเรียบร้อยแล้ว",
+    "choices": [
+      "รวบรวมบทเรียนที่ได้รับ (Lessons Learned), ส่งมอบเอกสารและระบบเข้าสู่ฝ่ายปฏิบัติการ (Handover), ปิดสัญญาและปล่อยทรัพยากรทีมงาน",
+      "เริ่มเขียน WBS และประมาณการงบประมาณเบื้องต้น",
+      "ลบไฟล์ซอร์สโค้ดและคู่มือทั้งหมดเพื่อประหยัดพื้นที่เซิร์ฟเวอร์",
+      "เริ่มต้นจัดทำ Project Charter เพื่อขออนุมัติเริ่มโครงการเดิมใหม่อีกครั้ง"
+    ],
+    "answer": 0,
+    "explanation": "การปิดโครงการ (Project Closure) เป็นขั้นตอนสำคัญเพื่อให้มั่นใจว่างานส่งมอบได้รับการยอมรับเป็นทางการ เอกสารและบทเรียน (Lessons Learned) ถูกจัดเก็บเพื่อเป็นองค์ความรู้ให้โครงการถัดไป ระบบถูกส่งต่อให้ทีมดูแลรักษา (Operations/MA) และปิดสัญญาทางการเงินอย่างเรียบร้อย",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "PMBOK",
+      "Project Closure"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-013",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ระหว่างการพัฒนาระบบสารบรรณฯ หัวหน้าฝ่ายหนึ่งขอให้ทีมพัฒนาเพิ่มโมดูลรายงานวิเคราะห์พิเศษนอกเหนือจากขอบเขตที่กำหนดไว้ในสัญญาโดยไม่ปรับเพิ่มงบประมาณและระยะเวลา ปรากฏการณ์นี้เรียกว่าอะไร และควรจัดการตามกระบวนการใด",
+    "choices": [
+      "Gold Plating; และควรตัดฟังก์ชันหลักในสัญญาออกบางส่วนเพื่อนำเวลาไปพัฒนาโมดูลพิเศษแทนโดยไม่แจ้ง",
+      "Fast Tracking; และควรลดขั้นตอนการทดสอบระบบทั้งหมดลงเพื่อให้ส่งมอบงานได้ทันกำหนดสัญญาเดิม",
+      "Critical Path; และควรรับพัฒนาให้ทันทีโดยไม่ต้องบันทึกเป็นลายลักษณ์อักษรเพื่อความรวดเร็วในการบริการ",
+      "Scope Creep; และควรจัดการผ่านกระบวนการควบคุมการเปลี่ยนแปลง (Change Control) เพื่อประเมินผลกระทบก่อนอนุมัติ"
+    ],
+    "answer": 3,
+    "explanation": "Scope Creep คือการที่ขอบเขตงานขยายตัวเพิ่มขึ้นเรื่อย ๆ โดยไม่ได้รับการอนุมัติหรือปรับปรุงเวลา/ทรัพยากรอย่างเป็นทางการ ซึ่งมักนำไปสู่ความล่าช้าและงบบานปลาย แนวทางแก้ไขคือผ่าน Change Control Board (CCB) เพื่อทำ Impact Analysis ก่อนตัดสินใจอนุมัติ ปฏิเสธ หรือปรับแก้ไขสัญญา/แผนงาน",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "Scope Creep",
+      "Change Control"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-014",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "โครงการพัฒนาระบบล่าช้ากว่าแผน 3 สัปดาห์ ผู้จัดการโครงการจึงตัดสินใจ 1) จ้างโปรแกรมเมอร์อาวุโสเพิ่มเข้ามาช่วยกิจกรรมบนเส้นทางวิกฤต และ 2) สั่งให้เริ่มเขียนโค้ดบางโมดูลพร้อมกันไปกับการออกแบบหน้าจอที่ยังไม่เสร็จสมบูรณ์ เทคนิคเร่งรัดตารางเวลาทั้งสองเรียกว่าอะไรตามลำดับ",
+    "choices": [
+      "Fast Tracking และ Crashing",
+      "Bottom-Up Estimating และ Analogous Estimating",
+      "Crashing (เพิ่มทรัพยากร/ต้นทุน) และ Fast Tracking (ทำกิจกรรมขนานกัน)",
+      "Resource Leveling และ Scope Baseline"
+    ],
+    "answer": 2,
+    "explanation": "เทคนิคบีบอัดตารางเวลา (Schedule Compression) มี 2 วิธีหลัก: `Crashing` คือการทุ่มทรัพยากรเพิ่มเข้าไปในกิจกรรมบน Critical Path เพื่อให้เสร็จเร็วขึ้น (มักทำให้ต้นทุนสูงขึ้น) และ `Fast Tracking` คือการนำกิจกรรมที่เดิมทำเรียงต่อกันมาทำเหลื่อมซ้อน/ขนานกัน (ไม่เพิ่มต้นทุนโดยตรงแต่เพิ่มความเสี่ยงในการต้องแก้ไขงานซ้ำหรือ Rework)",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "Crashing",
+      "Fast Tracking",
+      "Schedule"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-015",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ในแผนภาพเครือข่ายงาน (Network Diagram) กิจกรรม K มีค่า Early Start (ES) = วันที่ 4, Early Finish (EF) = วันที่ 9, Late Start (LS) = วันที่ 7 และ Late Finish (LF) = วันที่ 12 ค่า Total Float (Slack) ของกิจกรรม K เท่ากับกี่วัน และจัดอยู่บนเส้นทางวิกฤตหรือไม่",
+    "choices": [
+      "0 วัน และอยู่บนเส้นทางวิกฤต",
+      "3 วัน และไม่อยู่บนเส้นทางวิกฤต",
+      "5 วัน และอยู่บนเส้นทางวิกฤต",
+      "12 วัน และไม่อยู่บนเส้นทางวิกฤต"
+    ],
+    "answer": 1,
+    "explanation": "ค่า Total Float คำนวณได้จาก `LS - ES` (7 - 4 = 3 วัน) หรือ `LF - EF` (12 - 9 = 3 วัน) ซึ่งหมายความว่ากิจกรรม K สามารถล่าช้าได้สูงสุด 3 วันโดยไม่กระทบวันเสร็จสิ้นรวมของโครงการ และเนื่องจาก Total Float มากกว่า 0 กิจกรรม K จึงไม่ได้อยู่บนเส้นทางวิกฤต (Critical Path ที่มี Float = 0)",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "CPM",
+      "Total Float",
+      "Network Diagram"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-016",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "ในการเตรียมจัดจ้างพัฒนาระบบสารสนเทศของหน่วยงานราชการ ข้อใดอธิบายบทบาทของการกำหนด 'ราคากลาง' (Reference Price) และเกณฑ์ประเมินข้อเสนอได้อย่างถูกต้องตามหลักความคุ้มค่าและโปร่งใส",
+    "choices": [
+      "ผู้เสนอราคาต่ำสุดต้องได้รับการคัดเลือกเสมอแม้ข้อเสนอด้านเทคนิคจะไม่ผ่านเกณฑ์ขั้นต่ำใน TOR",
+      "ราคากลางกำหนดขึ้นจากการประมาณการตามความพอใจโดยไม่ต้องอ้างอิงสเปกอุปกรณ์หรือค่าแรง",
+      "ราคากลางต้องปิดเป็นความลับราชการตลอดไปแม้หลังลงนามสัญญาเพื่อไม่ให้ผู้ตรวจสอบทราบวงเงิน",
+      "ราคากลางใช้อ้างอิงงบประมาณจากเกณฑ์มาตรฐานหรือสืบราคาตลาดอย่างสมเหตุสมผลและเปิดเผยโปร่งใส"
+    ],
+    "answer": 3,
+    "explanation": "การจัดทำราคากลางด้าน IT (เช่น อ้างอิงเกณฑ์ราคากลางอุปกรณ์ของกระทรวงดิจิทัลฯ หรือสืบราคาท้องตลาดและคำนวณ Man-Month พัฒนาซอฟต์แวร์) ช่วยให้หน่วยงานใช้งบประมาณอย่างคุ้มค่า โปร่งใส ตรวจสอบได้ และในการพิจารณาคัดเลือกข้อเสนอ ผู้รับจ้างต้องผ่านเกณฑ์คุณลักษณะเฉพาะทางเทคนิคตาม TOR ก่อน จึงจะพิจารณาเกณฑ์ราคาหรือคะแนนรวม (Price Performance)",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "ราคากลาง",
+      "การจัดซื้อจัดจ้าง IT"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-017",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "โครงการพัฒนาระบบฐานข้อมูลของกรม ณ เดือนที่ 4 มีมูลค่างานตามแผน (PV: Planned Value) = 2.0 ล้านบาท มูลค่างานที่ทำได้จริง (EV: Earned Value) = 1.6 ล้านบาท และต้นทุนที่จ่ายจริง (AC: Actual Cost) = 2.0 ล้านบาท เมื่อคำนวณดัชนี SPI และ CPI ข้อใดสรุปสถานะโครงการได้ถูกต้อง",
+    "choices": [
+      "SPI = 1.25, CPI = 1.00 แสดงว่าโครงการเร็วกว่าแผนและใช้งบตรงตามแผน",
+      "SPI = 0.80, CPI = 0.80 แสดงว่าโครงการล่าช้ากว่าแผนและใช้จ่ายเกินงบประมาณ",
+      "SPI = 1.00, CPI = 0.80 แสดงว่าโครงการตรงเวลาแต่ใช้จ่ายเกินงบประมาณ",
+      "SPI = 0.80, CPI = 1.25 แสดงว่าโครงการล่าช้าแต่ประหยัดงบประมาณ"
+    ],
+    "answer": 1,
+    "explanation": "ตามหลัก Earned Value Management (EVM): `SPI = EV / PV = 1.6 / 2.0 = 0.80` (< 1.0 หมายถึงล่าช้ากว่าแผน) และ `CPI = EV / AC = 1.6 / 2.0 = 0.80` (< 1.0 หมายถึงประสิทธิภาพต้นทุนต่ำกว่าแผนหรือใช้งบเกินกว่ามูลค่างานที่ทำได้จริง) ทั้งสองค่าจึงชี้ว่าโครงการต้องเร่งแก้ไขทั้งด้านเวลาและต้นทุน",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "EVM",
+      "SPI",
+      "CPI"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-018",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ในการประมาณการระยะเวลาพัฒนาโมดูลเชื่อมต่อ API หน่วยงานภายนอกที่มีความไม่แน่นอนสูง ผู้จัดการโครงการใช้เทคนิค Three-Point Estimation (PERT) โดยประเมินเวลาแบบดีที่สุด (Optimistic: O) = 6 วัน, ปกติที่คาดว่าจะเป็น (Most Likely: M) = 9 วัน และแย่ที่สุด (Pessimistic: P) = 24 วัน ค่าประมาณเวลาที่คาดหวัง (Expected Duration) เท่ากับกี่วัน",
+    "choices": [
+      "9 วัน",
+      "11 วัน",
+      "13 วัน",
+      "15 วัน"
+    ],
+    "answer": 1,
+    "explanation": "สูตร PERT (Beta Distribution) ให้น้ำหนักค่าปกติมากที่สุด 4 เท่า: `E = (O + 4M + P) / 6` แทนค่าจะได้ `(6 + 4×9 + 24) / 6 = (6 + 36 + 24) / 6 = 66 / 6 = 11` วัน (ต่างจากค่าเฉลี่ยสามจุดแบบธรรมดา `(6+9+24)/3 = 13` วัน)",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "PERT",
+      "Estimation"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-019",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ในฐานะนักวิชาการคอมพิวเตอร์ที่ได้รับแต่งตั้งเป็นกรรมการตรวจรับพัสดุโครงการพัฒนาระบบสารสนเทศของหน่วยงาน เมื่อผู้รับจ้างส่งมอบงานงวดสุดท้าย แต่ตรวจพบว่าฟังก์ชันส่งออกรายงานไม่ครบถ้วนตาม TOR และผลทดสอบประสิทธิภาพยังไม่ผ่านค่าเกณฑ์ตอบสนองที่กำหนด กรรมการตรวจรับควรดำเนินการอย่างไร",
+    "choices": [
+      "ลงนามตรวจรับงานให้ผ่านไปก่อนแล้วค่อยขอความร่วมมือให้ผู้รับจ้างเข้ามาแก้ไขเพิ่มเติมด้วยวาจาภายหลัง",
+      "สั่งแก้ไขข้อความข้อกำหนดใน TOR ย้อนหลังให้ลดลงสอดคล้องกับฟังก์ชันเท่าที่ผู้รับจ้างพัฒนาเสร็จ",
+      "อนุมัติเบิกจ่ายเงินงวดสุดท้ายเต็มจำนวนก่อนแล้วจึงตั้งงบประมาณโครงการใหม่มาแก้ไขส่วนที่ขาด",
+      "บันทึกข้อบกพร่องเป็นลายลักษณ์อักษรและยังไม่รับงานจนกว่าจะผ่านเกณฑ์ TOR/UAT และคิดค่าปรับหากเกินกำหนด"
+    ],
+    "answer": 3,
+    "explanation": "หน้าที่สำคัญของการตรวจรับงานจ้างภาครัฐคือการตรวจสอบความครบถ้วนและคุณภาพของส่งมอบงานให้ตรงตามข้อกำหนดใน TOR และเกณฑ์ UAT/SLA ทุกประการ หากยังไม่ครบถ้วนห้ามลงนามตรวจรับโดยเด็ดขาด ต้องแจ้งแก้ไขเป็นลายลักษณ์อักษรและตรวจสอบซ้ำ หากส่งมอบล่าช้ากว่ากำหนดสัญญาต้องดำเนินการคิดค่าปรับตามเงื่อนไขสัญญาอย่างเคร่งครัด",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "TOR",
+      "การตรวจรับงาน"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "pbc-itm-020",
+    "packId": "phase-b-computer-core",
+    "subject": "software-data",
+    "topic": "it-management",
+    "subtopic": "project-management",
+    "taxonomyTag": "it-management.project-management",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "ในการบริหารโครงการระบบขนาดใหญ่ที่มีหลายหน่วยงานร่วมกัน ผู้จัดการโครงการจัดทำตาราง RACI Matrix เพื่อกำหนดบทบาทในแต่ละกิจกรรม และพบว่าในกิจกรรม 'อนุมัติแผนย้ายข้อมูลขึ้นระบบจริง' มีผู้ถือบทบาท 'A' (Accountable) อยู่ 3 คนพร้อมกัน ข้อใดวิเคราะห์ปัญหาของตาราง RACI นี้และข้อควรระวังในการเลือกสัญญาแบบ Fixed-Price กับ Time & Materials ได้ถูกต้อง",
+    "choices": [
+      "RACI ควรมี 'A' อย่างน้อย 3 คนและไม่ต้องมี 'R'; สัญญา Fixed-Price ผู้ว่าจ้างต้องจ่ายตามชั่วโมงทำงานจริงโดยไม่จำกัดเพดาน",
+      "RACI ต้องมี 'A' เพียง 1 คนต่อกิจกรรม; สัญญา Fixed-Price ผู้ขายรับความเสี่ยงต้นทุน ส่วน Time & Materials ผู้ว่าจ้างรับความเสี่ยงงบ",
+      "ตัวอักษร 'R' ใน RACI ย่อมาจาก Risk Auditor เสมอ; สัญญา Time & Materials เหมาะกับงานที่สเปกนิ่งชัดเจน 100%",
+      "ตาราง RACI ใช้คำนวณระยะเวลาโครงการและเส้นทางวิกฤตแทนแผนภาพเครือข่าย (CPM) ได้โดยตรง"
+    ],
+    "answer": 1,
+    "explanation": "ใน RACI Matrix (Responsible, Accountable, Consulted, Informed) กฎสำคัญคือทุกกิจกรรมต้องมีผู้ลงมือทำ (R) และต้องมีผู้รับผิดชอบตัดสินใจขั้นสุดท้าย (A) 'เพียงคนเดียว' เพื่อไม่ให้เกิดการเกี่ยงความรับผิดชอบหรือความขัดแย้งในการอนุมัติ ส่วนประเภทสัญญาจ้าง IT แบบ Fixed-Price (เหมารวมราคาคงที่) เหมาะกับขอบเขตงานชัดเจนโดยผู้ขายแบกรับความเสี่ยงต้นทุน ส่วน Time & Materials คิดตามเวลา/ทรัพยากรจริงซึ่งผู้ว่าจ้างต้องควบคุมงบประมาณอย่างใกล้ชิด",
+    "references": [],
+    "tags": [
+      "Project Management",
+      "RACI Matrix",
+      "Procurement",
+      "PMBOK"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  }
+]

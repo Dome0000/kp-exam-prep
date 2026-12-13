@@ -9,6 +9,15 @@ export type DifficultyLevel = z.infer<typeof DifficultyLevelSchema>;
 export const QuestionTypeSchema = z.enum(['single-choice', 'multi-choice', 'passage-group']);
 export type QuestionType = z.infer<typeof QuestionTypeSchema>;
 
+export const GeneratorTypeSchema = z.enum([
+  'number-series',
+  'percentage',
+  'subnetting',
+  'sql',
+  'number-systems',
+]);
+export type GeneratorType = z.infer<typeof GeneratorTypeSchema>;
+
 export const ReferenceSchema = z.object({
   label: z.string().min(2),
   lawTitle: z.string().optional(),
@@ -23,7 +32,7 @@ export const TopicDefinitionSchema = z.object({
   name: z.string().min(1),
   description: z.string().min(1),
   order: z.number().int().nonnegative(),
-  supportsGenerator: z.enum(['number-series', 'percentage']).optional(),
+  supportsGenerator: GeneratorTypeSchema.optional(),
 });
 export type TopicDefinition = z.infer<typeof TopicDefinitionSchema>;
 
@@ -47,6 +56,9 @@ export const PackManifestSchema = z.object({
   description: z.string().min(1),
   positionCode: z.string().optional(),
   agency: z.string().optional(),
+  usesProfiles: z.boolean().default(false),
+  profileGroup: z.string().optional(),
+  defaultProfileId: z.string().optional(),
   subjects: z.array(SubjectDefinitionSchema).min(1),
 });
 export type PackManifest = z.infer<typeof PackManifestSchema>;
@@ -184,6 +196,7 @@ export const QuestionSchema = z
     subject: z.string().min(1),
     topic: z.string().min(1),
     subtopic: z.string().min(1),
+    taxonomyTag: z.string().min(1).optional(),
     difficulty: DifficultyLevelSchema,
     type: QuestionTypeSchema,
     passageGroupId: z.string().optional(),
@@ -213,7 +226,10 @@ export const QuestionSchema = z
         path: ['passageGroupId'],
       });
     }
-    const isLawTagged = q.subject === 'civics' || q.tags.includes('กฎหมาย');
+    const isLawTagged =
+      q.subject === 'civics' ||
+      q.tags.includes('กฎหมาย') ||
+      Boolean(q.taxonomyTag?.startsWith('law.'));
     if (isLawTagged) {
       const hasLawRef = q.references.some((r) => Boolean(r.lawTitle && r.section));
       if (!hasLawRef) {
@@ -227,11 +243,41 @@ export const QuestionSchema = z
   });
 export type Question = z.infer<typeof QuestionSchema>;
 
+export const RubricCriterionSchema = z.object({
+  id: z.string().min(1),
+  criterionTh: z.string().min(5),
+  points: z.number().positive(),
+});
+export type RubricCriterion = z.infer<typeof RubricCriterionSchema>;
+
+export const WrittenQuestionSchema = z.object({
+  id: z.string().min(1),
+  packId: z.string().min(1),
+  subject: z.string().min(1),
+  topic: z.string().min(1),
+  subtopic: z.string().min(1),
+  taxonomyTag: z.string().min(1),
+  difficulty: DifficultyLevelSchema,
+  type: z.literal('written-rubric'),
+  formatKind: z.enum(['essay', 'practical']),
+  stem: z.string().min(10),
+  modelAnswerMarkdown: z.string().min(30),
+  rubricChecklist: z.array(RubricCriterionSchema).min(2),
+  explanation: z.string().min(20),
+  references: z.array(ReferenceSchema).default([]),
+  tags: z.array(z.string()).default([]),
+  source: z.literal('original'),
+  reviewStatus: ReviewStatusSchema,
+  version: z.number().int().positive().default(1),
+});
+export type WrittenQuestion = z.infer<typeof WrittenQuestionSchema>;
+
 export const LessonFrontmatterSchema = z.object({
   id: z.string().min(1),
   packId: z.string().min(1),
   subject: z.string().min(1),
   topic: z.string().min(1),
+  taxonomyTag: z.string().optional(),
   title: z.string().min(1),
   summary: z.string().min(1),
   estimatedMinutes: z.number().int().positive(),
@@ -250,6 +296,7 @@ export const FlashcardSchema = z.object({
   packId: z.string().min(1),
   subject: z.string().min(1),
   topic: z.string().min(1),
+  taxonomyTag: z.string().optional(),
   lawTitle: z.string().min(3),
   section: z.string().min(1),
   front: z.string().min(5),
@@ -259,17 +306,152 @@ export const FlashcardSchema = z.object({
 });
 export type LawFlashcard = z.infer<typeof FlashcardSchema>;
 
+// --- Taxonomy, Keyword Dictionary, Add-ons & Agency Profiles ---
+
+export const TaxonomySubtopicSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, 'Subtopic tag must be dotted lowercase'),
+  nameTh: z.string().min(1),
+  nameEn: z.string().min(1),
+  evidenceBasis: z.enum(['verbatim-anchored', 'standard-depth-from-syllabus']),
+  supportsGenerator: GeneratorTypeSchema.optional(),
+});
+export type TaxonomySubtopic = z.infer<typeof TaxonomySubtopicSchema>;
+
+export const TaxonomyTopicSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)*$/, 'Topic tag must be dotted lowercase'),
+  nameTh: z.string().min(1),
+  nameEn: z.string().min(1),
+  tier: z.enum(['core', 'common', 'specialized', 'agency-specific']),
+  verbatimThaiAliases: z.array(z.string()).default([]),
+  subtopics: z.array(TaxonomySubtopicSchema).min(1),
+});
+export type TaxonomyTopic = z.infer<typeof TaxonomyTopicSchema>;
+
+export const TaxonomyFileSchema = z.object({
+  schemaVersion: z.string().min(1),
+  packId: z.string().min(1),
+  positionTh: z.string().min(1),
+  positionEn: z.string().min(1),
+  topics: z.array(TaxonomyTopicSchema).min(1),
+});
+export type TaxonomyFile = z.infer<typeof TaxonomyFileSchema>;
+
+export const KeywordRuleSchema = z.object({
+  tagPattern: z.string().min(1),
+  labelTh: z.string().min(1),
+  exactPhrases: z.array(z.string().min(1)).default([]),
+  acronyms: z.array(z.string().min(1)).default([]),
+  keywords: z.array(z.string().min(1)).default([]),
+  recommendedAddonId: z.string().optional(),
+});
+export type KeywordRule = z.infer<typeof KeywordRuleSchema>;
+
+export const KeywordDictionarySchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  rules: z.array(KeywordRuleSchema).min(1),
+});
+export type KeywordDictionary = z.infer<typeof KeywordDictionarySchema>;
+
+export const AddonExtraTagSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/),
+  parentTopicId: z.string().min(1),
+  nameTh: z.string().min(1),
+  nameEn: z.string().min(1),
+});
+export type AddonExtraTag = z.infer<typeof AddonExtraTagSchema>;
+
+export const AddonManifestSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'Addon ID must be lowercase kebab-case'),
+  targetPackId: z.string().min(1),
+  nameTh: z.string().min(1),
+  shortNameTh: z.string().min(1),
+  descriptionTh: z.string().min(1),
+  version: z.string().min(1),
+  extraTaxonomyTags: z.array(AddonExtraTagSchema).default([]),
+  sourceUrls: z.array(z.string().url()).default([]),
+  verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
+export type AddonManifest = z.infer<typeof AddonManifestSchema>;
+
+export const ProfileSectionSchema = z.object({
+  id: z.string().min(1).optional(),
+  labelTh: z.string().min(1),
+  tagPattern: z.string().min(1),
+  items: z.number().int().positive(),
+  scorePerItem: z.number().positive(),
+  weightNote: z.string().optional(),
+});
+export type ProfileSection = z.infer<typeof ProfileSectionSchema>;
+
+export const ProfilePassCriteriaSchema = z.object({
+  overallPercent: z.number().min(0).max(100),
+  phaseAPercent: z.number().min(0).max(100).optional(),
+  phaseAEnglishPercent: z.number().min(0).max(100).optional(),
+  sectionMinPercent: z.record(z.string(), z.number().min(0).max(100)).optional(),
+  descriptionTh: z.string().min(1),
+});
+export type ProfilePassCriteria = z.infer<typeof ProfilePassCriteriaSchema>;
+
+export const AgencyTypeSchema = z.enum([
+  'central-ocsc',
+  'local-dla',
+  'bma',
+  'university',
+  'public-org',
+  'custom',
+]);
+export type AgencyType = z.infer<typeof AgencyTypeSchema>;
+
+export const AgencyProfileSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/, 'Profile ID must be lowercase kebab-case'),
+  packId: z.string().min(1).default('phase-b-computer-core'),
+  nameTh: z.string().min(1),
+  shortNameTh: z.string().min(1),
+  agencyType: AgencyTypeSchema,
+  examYearBe: z.string().optional(),
+  sourceUrls: z.array(z.string().url()).default([]),
+  verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  sections: z.array(ProfileSectionSchema).min(1),
+  addons: z.array(z.string()).default([]),
+  timeLimitMin: z.number().int().positive(),
+  passCriteria: ProfilePassCriteriaSchema,
+  includesPhaseA: z.boolean().default(false),
+  phaseAPackId: z.string().default('pak-kor'),
+  phaseATimeLimitMin: z.number().int().positive().optional(),
+  hasWrittenOrPracticalComponent: z.boolean().default(false),
+  writtenComponentNoteTh: z.string().optional(),
+  notes: z.string().default(''),
+  isCustom: z.boolean().optional(),
+});
+export type AgencyProfile = z.infer<typeof AgencyProfileSchema>;
+
 export const PassageGroupsFileSchema = z.array(PassageGroupSchema);
 export const QuestionsFileSchema = z.array(QuestionSchema);
+export const WrittenQuestionsFileSchema = z.array(WrittenQuestionSchema);
 export const FlashcardsFileSchema = z.array(FlashcardSchema);
+
+export interface LoadedAddon {
+  manifest: AddonManifest;
+  questions: Question[];
+  writtenQuestions: WrittenQuestion[];
+  lessons: ParsedLesson[];
+  flashcards: LawFlashcard[];
+}
 
 export interface LoadedExamPack {
   manifest: PackManifest;
   blueprint: ExamBlueprint;
+  taxonomy?: TaxonomyFile;
+  keywordDictionary?: KeywordDictionary;
   passages: PassageGroup[];
   passagesById: Record<string, PassageGroup>;
   lessons: ParsedLesson[];
   questions: Question[];
   questionsById: Record<string, Question>;
+  writtenQuestions: WrittenQuestion[];
+  writtenQuestionsById: Record<string, WrittenQuestion>;
   flashcards: LawFlashcard[];
+  appliedAddons?: AddonManifest[];
+  activeProfile?: AgencyProfile;
 }

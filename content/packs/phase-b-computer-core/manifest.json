@@ -1,0 +1,143 @@
+{
+  "id": "phase-b-computer-core",
+  "name": "ภาค ข. นักวิชาการคอมพิวเตอร์ปฏิบัติการ (คลังกลาง + โปรไฟล์หน่วยงาน)",
+  "shortName": "ภาค ข. คอมพิวเตอร์",
+  "type": "phase-b",
+  "version": "1.0.0",
+  "description": "คลังข้อสอบกลาง บทเรียน แฟลชการ์ดกฎหมายดิจิทัล และโจทย์สุ่มอัตโนมัติสำหรับตำแหน่งนักวิชาการคอมพิวเตอร์ปฏิบัติการ ปรับสัดส่วนข้อสอบตามโปรไฟล์หน่วยงานจริงได้ทันที",
+  "positionCode": "computer-technical-officer",
+  "usesProfiles": true,
+  "profileGroup": "phase-b-computer",
+  "defaultProfileId": "central-general",
+  "subjects": [
+    {
+      "id": "cs-core",
+      "name": "โครงสร้างคอมพิวเตอร์ ระบบปฏิบัติการ เครือข่าย และความมั่นคงปลอดภัย",
+      "shortName": "โครงสร้างและเครือข่าย",
+      "description": "สถาปัตยกรรมคอมพิวเตอร์ เครื่องแม่ข่าย ระบบปฏิบัติการ เครือข่าย TCP/IP Subnetting และความมั่นคงปลอดภัยไซเบอร์",
+      "order": 1,
+      "isLawSubject": false,
+      "topics": [
+        {
+          "id": "hardware",
+          "name": "ฮาร์ดแวร์ คอมพิวเตอร์แม่ข่าย และระบบเลขฐาน",
+          "description": "สถาปัตยกรรมคอมพิวเตอร์ อุปกรณ์นำเข้า-แสดงผล เครื่องแม่ข่าย RAID/SAN และระบบเลขฐาน/หน่วยความจุข้อมูล",
+          "order": 1,
+          "supportsGenerator": "number-systems"
+        },
+        {
+          "id": "os",
+          "name": "ระบบปฏิบัติการและชุดคำสั่งสำเร็จรูป",
+          "description": "การจัดสรร Process/Memory/File System, Windows Server, Linux และซอฟต์แวร์ประยุกต์",
+          "order": 2
+        },
+        {
+          "id": "network",
+          "name": "ระบบเครือข่ายคอมพิวเตอร์และการสื่อสารข้อมูล",
+          "description": "OSI 7 Layers, TCP/IP, โปรโตคอลและพอร์ต, IPv4/IPv6, CIDR/Subnetting และอุปกรณ์เครือข่าย",
+          "order": 3,
+          "supportsGenerator": "subnetting"
+        },
+        {
+          "id": "security",
+          "name": "ความมั่นคงปลอดภัยสารสนเทศและไซเบอร์",
+          "description": "CIA Triad, การพิสูจน์ตัวตน, การเข้ารหัส, ภัยคุกคามไซเบอร์, ISO/IEC 27001, Log Retention และ Backup/DR",
+          "order": 4
+        }
+      ]
+    },
+    {
+      "id": "software-data",
+      "name": "ฐานข้อมูล การวิเคราะห์ออกแบบ การพัฒนาซอฟต์แวร์ และเทคโนโลยีสมัยใหม่",
+      "shortName": "ซอฟต์แวร์และฐานข้อมูล",
+      "description": "DBMS, SQL/NoSQL, SDLC/DFD/ERD/UML, การเขียนโปรแกรม Web/Mobile, Cloud, AI, Big Data และการบริหารโครงการ IT",
+      "order": 2,
+      "isLawSubject": false,
+      "topics": [
+        {
+          "id": "database",
+          "name": "ระบบฐานข้อมูลและภาษา SQL / NoSQL",
+          "description": "ER Diagram, Normalization, ภาษา SQL (JOIN/GROUP BY), ACID, DBMS และ NoSQL",
+          "order": 1,
+          "supportsGenerator": "sql"
+        },
+        {
+          "id": "sad",
+          "name": "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ",
+          "description": "SDLC, Agile/Scrum, Context Diagram, DFD, ERD, UML และการทดสอบระบบ (Unit/UAT)",
+          "order": 2
+        },
+        {
+          "id": "programming",
+          "name": "การเขียนโปรแกรมและพัฒนาแอปพลิเคชัน",
+          "description": "อัลกอริทึม ผังงาน OOP, PHP/JavaScript/Python, Web API และ Mobile App (Android/iOS)",
+          "order": 3
+        },
+        {
+          "id": "cloud-emerging",
+          "name": "คลาวด์ ปัญญาประดิษฐ์ (AI) และเทคโนโลยีดิจิทัลสมัยใหม่",
+          "description": "Cloud (IaaS/PaaS/SaaS, GDCC), Virtualization/Container, AI/ML/GenAI, Big Data และ Blockchain",
+          "order": 4
+        },
+        {
+          "id": "it-management",
+          "name": "การบริหารโครงการและความเสี่ยงด้านสารสนเทศ",
+          "description": "Project Management (WBS, Critical Path, TOR), IT Risk Management และ BCP/DRP",
+          "order": 5
+        }
+      ]
+    },
+    {
+      "id": "digital-laws",
+      "name": "กฎหมายดิจิทัล ไซเบอร์ และการปฏิบัติราชการทางอิเล็กทรอนิกส์",
+      "shortName": "กฎหมายดิจิทัล",
+      "description": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคลฯ พ.ร.บ.คอมพิวเตอร์ฯ พ.ร.บ.ไซเบอร์ฯ พ.ร.บ.ธุรกรรมฯ กฎหมายรัฐบาลดิจิทัล และเนื้อหาเฉพาะหน่วยงาน",
+      "order": 3,
+      "isLawSubject": true,
+      "topics": [
+        {
+          "id": "law-pdpa",
+          "name": "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. ๒๕๖๒ (PDPA)",
+          "description": "บทบาทผู้ควบคุม/ผู้ประมวลผล/DPO ฐานกฎหมาย สิทธิเจ้าของข้อมูล และการแจ้งเหตุละเมิดภายใน 72 ชั่วโมง",
+          "order": 1
+        },
+        {
+          "id": "law-computer-crime",
+          "name": "พ.ร.บ.คอมพิวเตอร์ฯ และประกาศข้อมูลจราจร พ.ศ. ๒๕๖๔",
+          "description": "ฐานความผิดมาตรา 5–16 อำนาจพนักงานเจ้าหน้าที่ และการเก็บรักษา Log ไม่น้อยกว่า 90 วัน",
+          "order": 2
+        },
+        {
+          "id": "law-cybersecurity",
+          "name": "พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ. ๒๕๖๒",
+          "description": "โครงสร้าง กมช./สกมช. หน่วยงาน CII 7 ด้าน และระดับภัยคุกคามทางไซเบอร์ 3 ระดับ",
+          "order": 3
+        },
+        {
+          "id": "law-e-transactions",
+          "name": "พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔",
+          "description": "ผลทางกฎหมายของข้อมูลอิเล็กทรอนิกส์ ลายมือชื่ออิเล็กทรอนิกส์ และ พ.ร.ฎ.ธุรกรรมภาครัฐ พ.ศ. ๒๕๔๙",
+          "order": 4
+        },
+        {
+          "id": "law-digital-government",
+          "name": "กฎหมายรัฐบาลดิจิทัลและการปฏิบัติราชการทางอิเล็กทรอนิกส์",
+          "description": "พ.ร.บ.การปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๖๕ และ พ.ร.บ.การบริหารงานฯ ผ่านระบบดิจิทัล พ.ศ. ๒๕๖๒",
+          "order": 5
+        },
+        {
+          "id": "law-public-admin-info",
+          "name": "กฎหมายข้อมูลข่าวสาร การรักษาความลับ และการบริหารราชการ",
+          "description": "พ.ร.บ.ข้อมูลข่าวสารฯ ๒๕๔๐ ระเบียบรักษาความลับฯ ๒๕๔๔ พ.ร.บ.บริหารราชการแผ่นดิน ๒๕๓๔ และ พ.ร.ฎ.บ้านเมืองที่ดี ๒๕๔๖",
+          "order": 6
+        },
+        {
+          "id": "agency-specific",
+          "name": "เนื้อหาเฉพาะหน่วยงาน (จาก Add-on Module)",
+          "description": "ภารกิจ โครงสร้าง กฎหมายเฉพาะหน่วยงาน และระเบียบที่เพิ่มเข้ามาตามโปรไฟล์หน่วยงานที่เลือก",
+          "order": 7
+        }
+      ]
+    }
+  ]
+}

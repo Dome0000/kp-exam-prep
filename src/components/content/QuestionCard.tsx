@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { LawCitationBox, LawReviewBadge } from './LawCitationBox';
+import { renderInlineMarkdown } from './inlineMarkdown';
 import { MarkdownRenderer } from './MarkdownRenderer';
 
 interface QuestionCardProps {
@@ -149,7 +150,9 @@ export function QuestionCard({
               >
                 ({idx + 1})
               </span>
-              <span className="thai-prose flex-1 pt-0.5 text-sm sm:text-base">{choiceText}</span>
+              <span className="thai-prose min-w-0 flex-1 break-words pt-0.5 text-sm sm:text-base">
+                {renderInlineMarkdown(choiceText)}
+              </span>
               {showAnswer && isRightChoice && (
                 <CheckCircle2
                   className="mt-1 h-5 w-5 shrink-0 text-success"
@@ -179,8 +182,9 @@ export function QuestionCard({
             ) : (
               <Badge variant="outline">ยังไม่ได้เลือกคำตอบ</Badge>
             )}
-            <span className="text-sm font-semibold text-foreground">
-              เฉลย: ({question.answer + 1}) {question.choices[question.answer]}
+            <span className="min-w-0 break-words text-sm font-semibold text-foreground">
+              เฉลย: ({question.answer + 1}){' '}
+              {renderInlineMarkdown(question.choices[question.answer] ?? '')}
             </span>
           </div>
 

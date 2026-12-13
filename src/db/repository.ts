@@ -1,8 +1,10 @@
 import { getLocalDateKey } from '@/lib/utils';
 import { createInitialSrsState, scheduleNextSrs, type SrsGrade } from '@/engine/srs';
+import type { AgencyProfile } from '@/packs/schema';
 import {
   db,
   type BookmarkRecord,
+  type CustomProfileRecord,
   type LessonProgressRecord,
   type MistakeRecord,
   type MockExamSessionRecord,
@@ -90,10 +92,13 @@ export async function recordQuestionAttempt(params: {
   questionId: string;
   subjectId: string;
   topicId: string;
+  taxonomyTag?: string;
   selectedAnswer: number;
   isCorrect: boolean;
   timeSpentMs?: number;
-  mode: 'practice' | 'mock' | 'placement' | 'srs' | 'generator';
+  mode: 'practice' | 'mock' | 'placement' | 'srs' | 'generator' | 'written-self-check';
+  selfScore?: number;
+  maxSelfScore?: number;
 }): Promise<void> {
   const now = Date.now();
   await db.transaction(
@@ -105,15 +110,18 @@ export async function recordQuestionAttempt(params: {
         questionId: params.questionId,
         subjectId: params.subjectId,
         topicId: params.topicId,
+        taxonomyTag: params.taxonomyTag,
         selectedAnswer: params.selectedAnswer,
         isCorrect: params.isCorrect,
         timeSpentMs: Math.max(0, Math.round(params.timeSpentMs ?? 0)),
         mode: params.mode,
+        selfScore: params.selfScore,
+        maxSelfScore: params.maxSelfScore,
         attemptedAt: now,
       });
 
-      // Only persist authored pack questions into mistake bank & SRS (skip transient generated IDs)
-      if (!params.questionId.startsWith('gen-')) {
+      // Only persist authored objective pack questions into mistake bank & SRS
+      if (!params.questionId.startsWith('gen-') && params.mode !== 'written-self-check') {
         const mistakeId = makeCompositeId(params.packId, params.questionId);
         const existingMistake = await db.mistakeBank.get(mistakeId);
 
@@ -142,7 +150,7 @@ export async function recordQuestionAttempt(params: {
             subjectId: params.subjectId,
             topicId: params.topicId,
             ...next,
-            dueAt: now, // Available for immediate review today
+            dueAt: now,
           });
         } else if (existingMistake && !existingMistake.resolved) {
           await db.mistakeBank.update(mistakeId, { resolved: true });
@@ -262,6 +270,42 @@ export async function deleteMockExam(id: string): Promise<void> {
   await db.mockExams.delete(id);
 }
 
+// --- Custom Agency Profiles (IndexedDB) ---
+
+export async function saveCustomProfile(profile: AgencyProfile): Promise<CustomProfileRecord> {
+  const existing = await db.customProfiles.get(profile.id);
+  const now = Date.now();
+  const record: CustomProfileRecord = {
+    id: profile.id,
+    packId: profile.packId,
+    profile: { ...profile, isCustom: true },
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+  };
+  await db.customProfiles.put(record);
+  return record;
+}
+
+export async function listCustomProfiles(packId?: string): Promise<AgencyProfile[]> {
+  const rows = packId
+    ? await db.customProfiles.where('packId').equals(packId).toArray()
+    : await db.customProfiles.toArray();
+  return rows
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .map((r) => ({ ...r.profile, isCustom: true }));
+}
+
+export async function getCustomProfile(profileId: string): Promise<AgencyProfile | undefined> {
+  const row = await db.customProfiles.get(profileId);
+  return row ? { ...row.profile, isCustom: true } : undefined;
+}
+
+export async function deleteCustomProfile(profileId: string): Promise<void> {
+  await db.customProfiles.delete(profileId);
+}
+
+// --- Study Streak & Accuracy Stats ---
+
 export interface StudyStreakStats {
   currentStreak: number;
   totalStudyDays: number;
@@ -334,6 +378,34 @@ export async function getPackTopicStats(packId: string): Promise<TopicAccuracySt
   }));
 }
 
+export interface TagAccuracyStat {
+  taxonomyTag: string;
+  attempts: number;
+  correct: number;
+  accuracy: number;
+}
+
+export async function getPackTagStats(packId: string): Promise<TagAccuracyStat[]> {
+  const attempts = await db.questionAttempts.where('packId').equals(packId).toArray();
+  const acc = new Map<string, { attempts: number; correct: number }>();
+
+  for (const a of attempts) {
+    const tag = a.taxonomyTag ?? a.topicId;
+    if (!tag) continue;
+    const item = acc.get(tag) ?? { attempts: 0, correct: 0 };
+    item.attempts += 1;
+    if (a.isCorrect) item.correct += 1;
+    acc.set(tag, item);
+  }
+
+  return Array.from(acc.entries()).map(([taxonomyTag, stat]) => ({
+    taxonomyTag,
+    attempts: stat.attempts,
+    correct: stat.correct,
+    accuracy: stat.attempts > 0 ? (stat.correct / stat.attempts) * 100 : 0,
+  }));
+}
+
 export async function clearAllUserData(): Promise<void> {
   await db.transaction(
     'rw',
@@ -345,6 +417,7 @@ export async function clearAllUserData(): Promise<void> {
       db.srsCards,
       db.mockExams,
       db.studyDays,
+      db.customProfiles,
     ],
     async () => {
       await db.lessonProgress.clear();
@@ -354,6 +427,7 @@ export async function clearAllUserData(): Promise<void> {
       await db.srsCards.clear();
       await db.mockExams.clear();
       await db.studyDays.clear();
+      await db.customProfiles.clear();
     },
   );
 }

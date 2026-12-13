@@ -1,0 +1,20 @@
+{
+  "id": "public-admin-digital-laws",
+  "targetPackId": "phase-b-computer-core",
+  "nameTh": "ชุดเสริมกระทรวงดีอี — พ.ร.ก.ปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 และภารกิจกระทรวงดิจิทัลฯ",
+  "shortNameTh": "เสริมกระทรวงดีอี (พ.ร.ก. 2566)",
+  "descriptionTh": "ข้อสอบเฉพาะหน่วยงานตามประกาศรับสมัครสำนักงานปลัดกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม พ.ศ. 2569 ครอบคลุม พ.ร.ก.มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 และที่แก้ไขเพิ่มเติม และบทบาทกระทรวงดีอี",
+  "version": "1.0.0",
+  "extraTaxonomyTags": [
+    {
+      "id": "agency-specific.mdes-tech-crime",
+      "parentTopicId": "agency-specific",
+      "nameTh": "พ.ร.ก.มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. ๒๕๖๖ และภารกิจกระทรวงดีอี",
+      "nameEn": "Emergency Decree on Cybercrime Prevention B.E. 2566 & MDES Mission"
+    }
+  ],
+  "sourceUrls": [
+    "https://personnel.moi.go.th/recruitment/4065%2011%2003%2069.pdf"
+  ],
+  "verifiedAt": "2026-12-13"
+}

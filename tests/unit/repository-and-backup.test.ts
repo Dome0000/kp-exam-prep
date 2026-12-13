@@ -1,17 +1,27 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   clearAllUserData,
+  deleteCustomProfile,
   getActiveMistakes,
   getDueSrsCards,
   getPackBookmarks,
   getPackLessonProgress,
+  getPackTagStats,
   getStudyStreak,
+  listCustomProfiles,
   recordQuestionAttempt,
   reviewSrsCard,
+  saveCustomProfile,
   setLessonCompleted,
   toggleBookmark,
 } from '@/db/repository';
-import { exportProgressBackup, importProgressBackup } from '@/db/backup';
+import {
+  exportAgencyProfileJson,
+  exportProgressBackup,
+  importProgressBackup,
+  parseImportedAgencyProfileJson,
+} from '@/db/backup';
+import type { AgencyProfile } from '@/packs/schema';
 
 describe('Dexie v2 repository, SM-2 queue, and JSON backup/restore', () => {
   beforeEach(async () => {
@@ -111,5 +121,62 @@ describe('Dexie v2 repository, SM-2 queue, and JSON backup/restore', () => {
 
     await expect(importProgressBackup('bad-json')).rejects.toThrow();
     await expect(importProgressBackup('{"version":999}')).rejects.toThrow();
+  });
+
+  it('persists custom agency profiles, taxonomyTag stats, and supports standalone JSON export/import', async () => {
+    const custom: AgencyProfile = {
+      id: 'custom-test-agency',
+      packId: 'phase-b-computer-core',
+      nameTh: 'หน่วยงานทดสอบ (สร้างเอง)',
+      shortNameTh: 'หน่วยงานทดสอบ',
+      agencyType: 'custom',
+      sourceUrls: ['https://example.go.th/announce.pdf'],
+      verifiedAt: '2026-12-13',
+      sections: [
+        { id: 's1', labelTh: 'เครือข่าย', tagPattern: 'network.*', items: 5, scorePerItem: 4 },
+        { id: 's2', labelTh: 'ฐานข้อมูล', tagPattern: 'database.*', items: 5, scorePerItem: 4 },
+      ],
+      addons: [],
+      timeLimitMin: 90,
+      passCriteria: { overallPercent: 60, descriptionTh: 'ผ่านร้อยละ 60' },
+      includesPhaseA: false,
+      phaseAPackId: 'pak-kor',
+      hasWrittenOrPracticalComponent: false,
+      notes: 'ทดสอบ',
+      isCustom: true,
+    };
+
+    await saveCustomProfile(custom);
+    const list = await listCustomProfiles('phase-b-computer-core');
+    expect(list).toHaveLength(1);
+    expect(list[0]?.nameTh).toBe('หน่วยงานทดสอบ (สร้างเอง)');
+
+    const standalone = exportAgencyProfileJson(custom);
+    const reimported = parseImportedAgencyProfileJson(standalone);
+    expect(reimported.id).toBe('custom-test-agency');
+    expect(reimported.sections).toHaveLength(2);
+
+    await recordQuestionAttempt({
+      packId: 'phase-b-computer-core',
+      questionId: 'pbc-net-001',
+      subjectId: 'cs-core',
+      topicId: 'network',
+      taxonomyTag: 'network.osi-tcpip',
+      selectedAnswer: 1,
+      isCorrect: true,
+      mode: 'practice',
+    });
+    const tagStats = await getPackTagStats('phase-b-computer-core');
+    expect(tagStats).toHaveLength(1);
+    expect(tagStats[0]?.taxonomyTag).toBe('network.osi-tcpip');
+
+    // Full v3 backup includes customProfiles
+    const backup = await exportProgressBackup();
+    await deleteCustomProfile('custom-test-agency');
+    expect(await listCustomProfiles('phase-b-computer-core')).toHaveLength(0);
+
+    const restored = await importProgressBackup(backup);
+    expect(restored.customProfiles).toBe(1);
+    expect(await listCustomProfiles('phase-b-computer-core')).toHaveLength(1);
   });
 });

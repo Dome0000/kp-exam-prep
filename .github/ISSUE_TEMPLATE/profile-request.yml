@@ -1,0 +1,70 @@
+name: เพิ่ม/แก้ไขโปรไฟล์หน่วยงาน (ภาค ข.)
+description: ขอเพิ่มโปรไฟล์หน่วยงานใหม่ หรือแจ้งแก้ไขโครงสร้างหลักสูตร/เกณฑ์สอบ ภาค ข. จากประกาศรับสมัครจริง
+title: "[Profile] เพิ่ม/แก้ไขโปรไฟล์หน่วยงาน: "
+labels: ["content", "agency-profile"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ขอบคุณที่ช่วยพัฒนาคลังโปรไฟล์หน่วยงาน ภาค ข. ให้แม่นยำตามประกาศรับสมัครจริง!
+        กรุณาแนบลิงก์ประกาศรับสมัครทางการ (`.go.th`, `.ac.th`, `.or.th`) เสมอ เพื่อใช้ตรวจสอบความถูกต้อง
+
+  - type: input
+    id: agency_name
+    attributes:
+      label: ชื่อหน่วยงานและปี พ.ศ. ของประกาศ
+      placeholder: เช่น กรมพัฒนาที่ดิน (พ.ศ. 2569) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ
+    validations:
+      required: true
+
+  - type: dropdown
+    id: agency_type
+    attributes:
+      label: ประเภทหน่วยงาน
+      options:
+        - ส่วนกลาง (ก.พ. — กระทรวง/กรม)
+        - ท้องถิ่น (กสถ. / อบจ. / เทศบาล / อบต.)
+        - กรุงเทพมหานคร (กทม.)
+        - มหาวิทยาลัย / สถาบันอุดมศึกษา
+        - องค์การมหาชน / หน่วยงานอิสระ
+    validations:
+      required: true
+
+  - type: input
+    id: announcement_url
+    attributes:
+      label: ลิงก์ประกาศรับสมัครทางการ (URL ไฟล์ PDF หรือหน้าประกาศ .go.th / .ac.th / .or.th)
+      description: จำเป็นต้องระบุแหล่งอ้างอิงทางการ (ไม่สามารถใช้เว็บไซต์ติวเอกชนเป็นหลักฐานได้)
+      placeholder: https://example.go.th/announcement-2569.pdf
+    validations:
+      required: true
+
+  - type: textarea
+    id: exam_format
+    attributes:
+      label: รูปแบบการสอบ คะแนนเต็ม เกณฑ์ผ่าน และเวลาสอบ (ตามประกาศจริง)
+      description: หากประกาศไม่ได้ระบุจำนวนข้อหรือเวลาสอบ ให้ระบุว่า "ไม่ระบุในประกาศ"
+      placeholder: |
+        - รูปแบบ: ปรนัย / อัตนัย / ปฏิบัติการ / สอบรวม ภาค ก. + ภาค ข.
+        - คะแนนเต็ม: 200 คะแนน (เกณฑ์ผ่าน ≥ 60%)
+        - เวลาสอบ: 3 ชั่วโมง (180 นาที)
+    validations:
+      required: true
+
+  - type: textarea
+    id: syllabus_text
+    attributes:
+      label: ข้อความหลักสูตร ภาค ข. ตามประกาศ (คัดลอกมาตรงตามต้นฉบับ)
+      placeholder: |
+        (๑) ความรู้เกี่ยวกับ...
+        (๒) ความรู้เกี่ยวกับ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: addon_notes
+    attributes:
+      label: กฎหมายหรือเนื้อหาเฉพาะหน่วยงานที่ควรทำเป็น Add-on (ถ้ามี)
+      placeholder: เช่น พ.ร.บ.เฉพาะภารกิจของหน่วยงาน หรือระเบียบภายใน
+    validations:
+      required: false

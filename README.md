@@ -31,9 +31,12 @@
 
 - **ตั้งเป้าหมายและทดสอบวัดระดับ (Onboarding & Placement Test):** กำหนดวันสอบเป้าหมาย ระดับวุฒิ (ป.ตรี / ป.โท) และทำแบบทดสอบวัดระดับ 18 ข้อ เพื่อวิเคราะห์จุดอ่อนตั้งแต่วันแรก
 - **แดชบอร์ดอัจฉริยะ (Dashboard):** นับถอยหลังวันสอบ ความต่อเนื่องในการอ่าน (Streak) **งานแนะนำวันนี้ (Today's Tasks)** และ **3 หัวข้อที่ควรเร่งปรับปรุง**
-- **คลังข้อสอบจัดทำใหม่ 500 ข้อ + บทเรียน 16 บทเรียน (Markdown):** รองรับการสุ่มชุดสอบเต็มรูปแบบไม่ซ้ำกันอย่างน้อย 5 ชุดตาม `blueprint.json` พร้อมบทเรียนสรุปหลักการ สูตรลัด เทคนิคทำโจทย์ให้เร็ว และตัวอย่างโจทย์ครบทั้ง 3 วิชาหลัก
-- **ฝึกทำโจทย์รายหัวข้อ + โจทย์สุ่มไม่จำกัด (Procedural Generator):** กรองตามวิชา หัวข้อ ระดับความยาก (1–3) และจำนวนข้อ พร้อมระบบสร้างโจทย์สุ่ม **อนุกรม** (12 รูปแบบ) และ **ร้อยละ** (9 รูปแบบ) แบบกำหนด Seed และตรวจคำตอบอัตโนมัติได้ไม่จำกัด
-- **จำลองสอบเสมือนจริงโหมดโฟกัส (Mock Exam Focus Mode):** สุ่มข้อสอบตาม `blueprint.json` จับเวลาจริง 180 นาที (หรือมินิเทสต์/แยกวิชา) รองรับคีย์ลัด (`1–4` เลือกตอบ, `F` ปักธง, `←/→` เปลี่ยนข้อ) ระบบป้องกันการปิดหน้าต่างโดยไม่ตั้งใจ บันทึกอัตโนมัติลง IndexedDB และ **แชร์ชุดสอบผ่านลิงก์ Seed** ได้
+- **คลังข้อสอบ ภาค ก. (500 ข้อ + 16 บทเรียน) และ ภาค ข. นักวิชาการคอมพิวเตอร์ปฏิบัติการ (Core Bank 424 ข้อ + 3 Add-ons 76 ข้อ = รวม 500 ข้อปรนัย รองรับสุ่มชุดสอบไม่ซ้ำ ≥ 5 ชุดทุกโปรไฟล์ + 15 บทเรียน + 12 โจทย์อัตนัย/ปฏิบัติการ + 20 แฟลชการ์ดกฎหมายดิจิทัล):** รองรับการสลับภาคสอบและปรับสัดส่วนข้อสอบตามหน่วยงานจริงทันที
+- **สถาปัตยกรรม Core Bank + Agency Profile + Add-on (ภาค ข. คอมพิวเตอร์):** มาพร้อม 5 โปรไฟล์หน่วยงานจากประกาศจริง พ.ศ. 2566–2569 (`ส่วนกลาง (ทั่วไป)`, `ท้องถิ่น (กสถ.)`, `กรมสรรพากร 2568`, `กระทรวงดีอี 2569`, `กทม. 2568`) พร้อม **Custom Profile Builder** วางข้อความประกาศเพื่อจับคู่หัวข้อแบบออฟไลน์และส่งออก/นำเข้า JSON ได้
+- **ฝึกทำโจทย์รายหัวข้อ + โจทย์สุ่มไม่จำกัด (Procedural Generators):** กรองตามวิชา หัวข้อ แท็ก (`taxonomyTag`) ระดับความยาก และจำนวนข้อ พร้อมระบบสร้างโจทย์สุ่มอัตโนมัติแบบกำหนด Seed สำหรับ **ภาค ก.** (อนุกรม 12 รูปแบบ, ร้อยละ 9 รูปแบบ) และ **ภาค ข. คอมพิวเตอร์** (**Subnetting/CIDR/VLSM**, **SQL พร้อมตัวประเมินผลลัพธ์จากตารางภาษาไทย**, **เลขฐาน/หน่วยข้อมูล/คำนวณ Log 90 วัน**)
+- **โหมดอัตนัย/ปฏิบัติการ (Self-Check Rubric) และโหมดสอบรวม ภาค ก. + ภาค ข. (Combined Mode):** ฝึกเขียนตอบโจทย์อัตนัย/ปฏิบัติการพร้อมแนวคำตอบและเช็กลิสต์ Rubric ประเมินตนเอง (ระบุชัดเจนว่าไม่มีการตรวจอัตโนมัติ) และจำลองสอบรวม 2 ช่วงต่อเนื่อง (เช่น สนามท้องถิ่น กสถ.) ที่แยกจับเวลาและคิดเกณฑ์ผ่านอิสระทั้งสองภาค
+- **ความพร้อมรายหัวข้อตามน้ำหนักโปรไฟล์ (Weighted Topic Coverage):** แสดงความแม่นยำเทียบกับน้ำหนักคะแนนของโปรไฟล์ที่เลือก พร้อมชี้เป้าหมวดน้ำหนักสูงที่ควรเร่งฝึก
+- **จำลองสอบเสมือนจริงโหมดโฟกัส (Mock Exam Focus Mode):** สุ่มข้อสอบตาม `blueprint.json` หรือโปรไฟล์หน่วยงาน จับเวลาจริง รองรับคีย์ลัด (`1–4` เลือกตอบ, `F` ปักธง, `←/→` เปลี่ยนข้อ) ระบบป้องกันการปิดหน้าต่างโดยไม่ตั้งใจ บันทึกอัตโนมัติลง IndexedDB และ **แชร์ชุดสอบผ่านลิงก์ Seed** ได้
 - **รายงานผลสอบละเอียด:** แสดงผลผ่าน/ไม่ผ่านรายวิชาตามเกณฑ์ ก.พ. คะแนนรายหัวข้อ **เวลาเฉลี่ยต่อข้อ** และเฉลยละเอียดทุกข้อ
 - **ศูนย์ทบทวน (Review Hub):** คลังข้อที่ทำผิด, ระบบทบทวนแบบเว้นระยะ **SM-2 Spaced Repetition**, ข้อสอบที่บันทึกไว้ และ **แฟลชการ์ดมาตรากฎหมาย 25 ใบ**
 - **รองรับการอ่านและออฟไลน์ (PWA):** โหมดสว่าง/มืด ปรับขนาดตัวอักษร 3 ระดับ ฟอนต์ `IBM Plex Sans Thai` แบบออฟไลน์ และส่งออก/นำเข้าข้อมูลสำรองแบบ JSON
@@ -144,24 +147,101 @@ npm run test:e2e
 
 ---
 
+## วิธีเพิ่มโปรไฟล์หน่วยงาน (ภาค ข.) โดยไม่ต้องแก้โค้ดแกนกลาง
+
+สำหรับตำแหน่งที่ใช้สถาปัตยกรรม **Core Bank + Agency Profile** (เช่น `phase-b-computer-core`) การเพิ่มสนามสอบของหน่วยงานใหม่ทำได้เพียงสร้างไฟล์ JSON เดียวที่ `content/profiles/phase-b-computer/<profile-id>.json`:
+
+```json
+{
+  "id": "dss-2568",
+  "packId": "phase-b-computer-core",
+  "nameTh": "กรมวิทยาศาสตร์บริการ (พ.ศ. 2568) — นักวิชาการคอมพิวเตอร์ปฏิบัติการ",
+  "shortNameTh": "กรมวิทย์ฯ 2568",
+  "agencyType": "central-ocsc",
+  "examYearBe": "2568",
+  "sourceUrls": ["https://www.dss.go.th/images/hr/2568/2568-06-04-1.pdf"],
+  "verifiedAt": "2026-12-13",
+  "sections": [
+    { "id": "sec-hw-os", "labelTh": "ระบบคอมพิวเตอร์ ระบบปฏิบัติการ และเครื่องแม่ข่าย", "tagPattern": "hardware.*|os.*", "items": 8, "scorePerItem": 4 },
+    { "id": "sec-net", "labelTh": "ระบบเครือข่ายคอมพิวเตอร์", "tagPattern": "network.*", "items": 7, "scorePerItem": 4 },
+    { "id": "sec-cloud-ai", "labelTh": "ระบบคลาวด์และการประยุกต์ใช้ปัญญาประดิษฐ์ (AI)", "tagPattern": "cloud-emerging.*", "items": 8, "scorePerItem": 4 },
+    { "id": "sec-db", "labelTh": "ระบบบริหารจัดการฐานข้อมูล", "tagPattern": "database.*", "items": 7, "scorePerItem": 4 },
+    { "id": "sec-sad", "labelTh": "การวิเคราะห์ ออกแบบ และพัฒนาระบบสารสนเทศ", "tagPattern": "sad.*|programming.*", "items": 7, "scorePerItem": 4 },
+    { "id": "sec-sec", "labelTh": "ระบบรักษาความมั่นคงปลอดภัยไซเบอร์", "tagPattern": "security.*", "items": 6, "scorePerItem": 4 },
+    { "id": "sec-laws", "labelTh": "กฎหมายดิจิทัลที่เกี่ยวข้อง", "tagPattern": "law.computer-crime.*|law.cybersecurity.*|law.pdpa.*|law.digital-government.*", "items": 7, "scorePerItem": 4 }
+  ],
+  "addons": [],
+  "timeLimitMin": 180,
+  "passCriteria": {
+    "overallPercent": 60,
+    "descriptionTh": "สอบข้อเขียน คะแนนเต็ม 200 คะแนน เกณฑ์ผ่านไม่ต่ำกว่าร้อยละ 60"
+  },
+  "includesPhaseA": false,
+  "phaseAPackId": "pak-kor",
+  "hasWrittenOrPracticalComponent": false,
+  "notes": "อ้างอิงประกาศรับสมัครกรมวิทยาศาสตร์บริการ พ.ศ. 2568 สัดส่วนจำนวนข้อรายหัวข้อเป็นการประมาณการเพื่อจำลองสอบ"
+}
+```
+
+จากนั้นรัน `npm run validate:content` สคริปต์จะตรวจสอบสกีมา Zod, แท็ก `tagPattern` และยืนยันว่าคลังข้อสอบกลาง + Add-on มีข้อสอบเพียงพอแบบไม่ซ้ำข้อสำหรับทุกหมวดทันที และโปรไฟล์ใหม่จะปรากฏในหน้า `/profiles` อัตโนมัติ
+
+---
+
+## วิธีสร้าง Add-on Module (เนื้อหาเฉพาะหน่วยงาน)
+
+หากหน่วยงานมีกฎหมายเฉพาะภารกิจหรือระเบียบเฉพาะทาง ให้สร้างโฟลเดอร์ใหม่ที่ `content/addons/<addon-id>/` เช่น `content/addons/rd-tax-basics/`:
+
+1. **`content/addons/<addon-id>/manifest.json`**:
+```json
+{
+  "id": "rd-tax-basics",
+  "targetPackId": "phase-b-computer-core",
+  "nameTh": "ชุดเสริมกรมสรรพากร — ความรู้เบื้องต้นประมวลรัษฎากรและภารกิจกรมสรรพากร",
+  "shortNameTh": "เสริมกรมสรรพากร",
+  "descriptionTh": "ข้อสอบเฉพาะหน่วยงานตามประกาศรับสมัครกรมสรรพากร พ.ศ. 2568",
+  "version": "1.0.0",
+  "extraTaxonomyTags": [
+    {
+      "id": "agency-specific.rd-tax",
+      "parentTopicId": "agency-specific",
+      "nameTh": "ความรู้เบื้องต้นเกี่ยวกับประมวลรัษฎากรและภารกิจกรมสรรพากร",
+      "nameEn": "Revenue Code Basics & Revenue Department Mission"
+    }
+  ],
+  "sourceUrls": ["https://www.rd.go.th/fileadmin/download/jortor/53360/announce_RD_19022568.pdf"],
+  "verifiedAt": "2026-12-13"
+}
+```
+2. **`content/addons/<addon-id>/questions/*.json`**: ใช้ Question Schema เดียวกับคลังกลาง โดยตั้ง `packId` เป็น `"phase-b-computer-core"` และระบุ `taxonomyTag` ให้ตรงกับ `extraTaxonomyTags` (ข้อสอบกฎหมายต้องระบุ `references` และ `"reviewStatus": "needs-review"`)
+3. **`content/addons/<addon-id>/lessons/*.md`** *(ไม่บังคับ)*: บทเรียนสรุปเฉพาะหน่วยงาน
+4. อ้างอิง `"addons": ["rd-tax-basics"]` ในโปรไฟล์หน่วยงานที่ต้องการ แล้วรัน `npm run validate:content`
+
+---
+
 ## โครงสร้างโฟลเดอร์ (Folder Structure)
 
 ```text
-content/packs/pak-kor/   # ชุดข้อสอบ ภาค ก. (manifest, blueprint, passages, flashcards, lessons/*.md, questions/*.json)
-scripts/                 # สคริปต์ validate-content.ts ตรวจสอบข้อมูลด้วย Zod
-src/components/          # UI Components (shadcn/ui, MarkdownRenderer, PassageGroupCard, QuestionCard, AppShell)
-src/db/                  # IndexedDB (Dexie), Repository และระบบสำรองข้อมูล JSON
-src/engine/              # Scoring, Blueprint Sampler, SM-2 SRS, Study Plan, Procedural Generators
-src/packs/               # Zod Schemas, Frontmatter Parser และ Auto-discovery Registry
-src/pages/               # หน้าจอหลักทั้งหมด (Onboarding, Dashboard, Learn, Practice, Mock, Review, Settings)
-tests/                   # Unit Tests (Vitest) และ E2E Tests (Playwright)
+content/
+  packs/
+    pak-kor/                 # ชุดข้อสอบ ภาค ก. (500 ข้อ, 16 บทเรียน, 40 passage groups, 25 แฟลชการ์ด)
+    phase-b-computer-core/   # คลังกลาง ภาค ข. คอมพิวเตอร์ (taxonomy, keyword-dictionary, 424 ข้อ, 12 อัตนัย, 15 บทเรียน, 20 แฟลชการ์ด)
+  addons/                    # ชุดเสริมเฉพาะหน่วยงาน (local-dla-laws 22 ข้อ, rd-tax-basics 22 ข้อ, public-admin-digital-laws 32 ข้อ)
+  profiles/phase-b-computer/ # โปรไฟล์หน่วยงาน (central-general, local-dla, rd-2568, mdes-2569, bma-2568)
+docs/research/phase-b-computer/ # งานวิจัยหลักสูตร ภาค ข. จาก 12 ประกาศทางการจริง พ.ศ. 2566–2569
+scripts/                     # สคริปต์ validate-content.ts ตรวจสอบ Packs, Add-ons และ Profiles ด้วย Zod
+src/components/              # UI Components (shadcn/ui, WrittenRubricCard, TopicCoveragePanel, ProfileSummaryBadge)
+src/db/                      # IndexedDB (Dexie v3 + customProfiles), Repository และ Backup/Import JSON
+src/engine/                  # Scoring (Blueprint/Profile/Combined), Samplers, Syllabus Parser, Topic Coverage, SM-2, Generators
+src/packs/                   # Zod Schemas, Taxonomy Matcher, Profile Resolver และ Auto-discovery Registry
+src/pages/                   # หน้าจอหลักทั้งหมดรวม ProfilesPage และ CustomProfileBuilderPage
+tests/                       # Unit Tests (Vitest) และ E2E Tests (Playwright)
 ```
 
 ---
 
 ## English Summary
 
-**kp-exam-prep (`พร้อมสอบ ก.พ.`)** is a static, offline-ready PWA for Thai Civil Service Exam (**สอบ ก.พ. ภาค ก.**) preparation hosted on GitHub Pages. It features an extensible **Exam Pack** plugin architecture (`content/packs/<pack-id>/`) allowing **ภาค ข.** position-specific packs to be added with zero core code changes, seeded blueprint-driven mock exams with shareable URLs, deterministic procedural generators for number series and percentages, Markdown lessons, SM-2 spaced repetition, Law Flashcards, focus-mode exam UX with keyboard shortcuts (`1–4`, `F`, `←/→`), and local IndexedDB storage with JSON export/import.
+**kp-exam-prep (`พร้อมสอบ ก.พ.`)** is a static, offline-ready PWA for Thai Civil Service Exam (**สอบ ก.พ. ภาค ก.** and **ภาค ข. Computer Technical Officer / นักวิชาการคอมพิวเตอร์ปฏิบัติการ**) preparation hosted on GitHub Pages. It features a modular **Core Bank + Add-on Modules + Agency Profiles** architecture (`content/packs/`, `content/addons/`, `content/profiles/`) allowing new positions, agencies, and agency-specific law modules to be added with zero core code changes. Highlights include 5 evidence-backed Phase B agency profiles (grounded in 12 verified B.E. 2566–2569 official announcements), an offline client-side **Custom Profile Builder** with Thai/EN keyword-to-taxonomy mapping, weighted topic coverage analytics, **Combined ภาค ก. + ภาค ข. 2-phase mock exams**, written/practical self-check rubric mode, seeded self-verifying procedural generators (**Number Series, Percentages, IPv4 Subnetting, Thai-table SQL, Number Systems & Data Units**), Markdown lessons, SM-2 spaced repetition, Law Flashcards, focus-mode exam UX with keyboard shortcuts (`1–4`, `F`, `←/→`), and local IndexedDB v3 storage with JSON export/import.
 
 > **Disclaimer:** This website is **not** an official website of the Office of the Civil Service Commission (สำนักงาน ก.พ.). All questions and lessons are original educational materials.
 

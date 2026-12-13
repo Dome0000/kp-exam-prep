@@ -4,6 +4,7 @@ import type {
   LoadedExamPack,
   Question,
 } from '@/packs/schema';
+import { matchesTagPattern } from '@/packs/taxonomy';
 import { createRng } from './generators/rng';
 
 interface QuestionUnit {
@@ -131,6 +132,7 @@ export function sampleExamByBlueprint(
 export interface PracticeFilterOptions {
   subject?: string;
   topic?: string;
+  tagPattern?: string;
   difficulty?: DifficultyLevel;
   verifiedOnly?: boolean;
   questionIds?: string[];
@@ -147,6 +149,9 @@ export function selectQuestionsForPractice(
   const filtered = pack.questions.filter((q) => {
     if (options.subject && q.subject !== options.subject) return false;
     if (options.topic && q.topic !== options.topic) return false;
+    if (options.tagPattern) {
+      if (!q.taxonomyTag || !matchesTagPattern(q.taxonomyTag, options.tagPattern)) return false;
+    }
     if (options.difficulty && q.difficulty !== options.difficulty) return false;
     if (options.verifiedOnly && q.reviewStatus !== 'verified') return false;
     if (idSet && !idSet.has(q.id)) return false;

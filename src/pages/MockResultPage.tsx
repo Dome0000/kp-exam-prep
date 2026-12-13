@@ -5,13 +5,16 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Layers,
   PenTool,
   Share2,
   XCircle,
 } from 'lucide-react';
-import { useActiveExamPack } from '@/hooks/useExamPack';
 import { getMockExamById } from '@/db/repository';
 import type { MockExamSessionRecord } from '@/db/database';
+import { resolvePackWithProfile } from '@/packs/profileResolver';
+import { loadExamPack } from '@/packs/registry';
+import type { LoadedExamPack } from '@/packs/schema';
 import { PassageGroupCard } from '@/components/content/PassageGroupCard';
 import { QuestionCard } from '@/components/content/QuestionCard';
 import { Badge } from '@/components/ui/badge';
@@ -24,8 +27,9 @@ import { cn, formatDuration, formatPercent, formatThaiDate } from '@/lib/utils';
 
 export function MockResultPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
-  const { pack, isLoading: packLoading, error: packError } = useActiveExamPack();
   const [session, setSession] = useState<MockExamSessionRecord | null>(null);
+  const [primaryPack, setPrimaryPack] = useState<LoadedExamPack | null>(null);
+  const [phaseAPack, setPhaseAPack] = useState<LoadedExamPack | null>(null);
   const [loading, setLoading] = useState(true);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong' | 'unanswered' | 'flagged'>(
     'all',
@@ -34,18 +38,45 @@ export function MockResultPage() {
 
   useEffect(() => {
     if (!sessionId) return;
-    getMockExamById(sessionId).then((rec) => {
-      setSession(rec ?? null);
-      setLoading(false);
-    });
+    let cancelled = false;
+    getMockExamById(sessionId)
+      .then(async (rec) => {
+        if (cancelled) return;
+        if (!rec) {
+          setSession(null);
+          setLoading(false);
+          return;
+        }
+        const loadedMain = await resolvePackWithProfile(
+          rec.packId,
+          rec.profileSnapshot ?? null,
+        );
+        let loadedA: LoadedExamPack | null = null;
+        if (rec.isCombined) {
+          loadedA = await loadExamPack(rec.profileSnapshot?.phaseAPackId ?? 'pak-kor');
+        }
+        if (!cancelled) {
+          setPrimaryPack(loadedMain);
+          setPhaseAPack(loadedA);
+          setSession(rec);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [sessionId]);
 
-  if (packLoading || loading) return <LoadingState message="กำลังโหลดรายงานผลสอบ..." />;
-  if (packError || !pack || !session || !session.result) {
+  if (loading) return <LoadingState message="กำลังโหลดรายงานผลสอบ..." />;
+  if (!primaryPack || !session || !session.result) {
     return (
       <ErrorState
         title="ไม่พบรายงานผลการสอบ"
-        message={packError ?? 'ไม่พบผลการสอบตามรหัสที่ระบุ'}
+        message="ไม่พบผลการสอบตามรหัสที่ระบุ"
         action={
           <Button asChild>
             <Link to="/mock">กลับหน้าจำลองสอบ</Link>
@@ -58,9 +89,21 @@ export function MockResultPage() {
   const report = session.result;
   const flaggedSet = new Set(session.flaggedIds);
 
+  const findQuestion = (qId: string) =>
+    primaryPack.questionsById[qId] ?? phaseAPack?.questionsById[qId];
+  const findPassage = (passageGroupId: string) =>
+    primaryPack.passagesById[passageGroupId] ?? phaseAPack?.passagesById[passageGroupId];
+  const findTopicName = (topicId: string) =>
+    primaryPack.manifest.subjects
+      .flatMap((s) => s.topics)
+      .find((t) => t.id === topicId)?.name ??
+    phaseAPack?.manifest.subjects
+      .flatMap((s) => s.topics)
+      .find((t) => t.id === topicId)?.name;
+
   const reviewQuestions = session.questionIds
     .map((qId, idx) => ({
-      question: pack.questionsById[qId],
+      question: findQuestion(qId),
       number: idx + 1,
       selected: session.answers[qId],
       flagged: flaggedSet.has(qId),
@@ -79,7 +122,10 @@ export function MockResultPage() {
     });
 
   const handleCopyShareLink = async () => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}#/mock/share?pack=${session.packId}&exam=${session.examId}&seed=${session.seed}`;
+    const shareUrl =
+      session.profileId && !session.profileSnapshot?.isCustom
+        ? `${window.location.origin}${window.location.pathname}#/mock/share?pack=${session.packId}&profile=${session.profileId}&seed=${session.seed}`
+        : `${window.location.origin}${window.location.pathname}#/mock/share?pack=${session.packId}&exam=${session.examId}&seed=${session.seed}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -90,7 +136,7 @@ export function MockResultPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Button asChild variant="ghost" size="sm">
           <Link to="/mock">
@@ -144,17 +190,24 @@ export function MockResultPage() {
               </div>
               <h1 className="text-xl font-bold text-foreground sm:text-2xl">{report.examName}</h1>
               <p className="text-sm text-muted-foreground">
-                {report.requiresAllSubjectsPass
-                  ? 'ตามเกณฑ์สำนักงาน ก.พ. ต้องสอบผ่านเกณฑ์ครบทุกวิชาแยกจากกันจึงจะถือว่าสอบผ่าน'
-                  : 'สรุปคะแนนรวมและรายหัวข้อ'}
+                {report.passDescriptionTh ??
+                  (report.requiresAllSubjectsPass
+                    ? 'ตามเกณฑ์สำนักงาน ก.พ. ต้องสอบผ่านเกณฑ์ครบทุกวิชาแยกจากกันจึงจะถือว่าสอบผ่าน'
+                    : 'สรุปคะแนนรวมและรายหมวดหัวข้อ')}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5 text-primary" />
-                  เวลาที่ใช้ทั้งหมด: <strong className="text-foreground">{formatDuration(report.totalTimeSpentSeconds)}</strong>
+                  เวลาที่ใช้ทั้งหมด:{' '}
+                  <strong className="text-foreground">
+                    {formatDuration(report.totalTimeSpentSeconds)}
+                  </strong>
                 </span>
                 <span>
-                  เวลาเฉลี่ยต่อข้อ: <strong className="text-foreground">{report.averageTimePerItemSeconds} วินาที</strong>
+                  เวลาเฉลี่ยต่อข้อ:{' '}
+                  <strong className="text-foreground">
+                    {report.averageTimePerItemSeconds} วินาที
+                  </strong>
                 </span>
               </div>
             </div>
@@ -173,39 +226,110 @@ export function MockResultPage() {
         </CardContent>
       </Card>
 
-      {/* Per-Subject Breakdown */}
-      <section className="space-y-3">
-        <h2 className="text-lg font-bold text-foreground">ผลคะแนนแยกตามรายวิชา</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {report.subjectResults.map((subj) => (
-            <Card key={subj.subjectId}>
-              <CardHeader className="pb-2">
-                <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-base">{subj.subjectName}</CardTitle>
-                  <Badge variant={subj.passed ? 'success' : 'destructive'}>
-                    {subj.passed ? 'ผ่าน' : 'ไม่ผ่าน'}
-                  </Badge>
-                </div>
-                <CardDescription>เกณฑ์ผ่านร้อยละ {subj.passThreshold}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-2xl font-bold text-foreground">
-                    {formatPercent(subj.percentage)}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {subj.score}/{subj.maxScore} คะแนน ({subj.correctCount}/{subj.totalQuestions} ข้อ)
-                  </span>
-                </div>
-                <Progress
-                  value={subj.percentage}
-                  indicatorClassName={subj.passed ? 'bg-success' : 'bg-destructive'}
-                />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+      {/* Combined 2-Phase Breakdown (ภาค ก. + ภาค ข.) */}
+      {report.phaseBreakdown && (
+        <section className="space-y-3 overflow-x-hidden">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+            <Layers className="h-5 w-5 shrink-0 text-primary" />
+            <span>ผลการประเมินแยกภาค (ต้องผ่านทั้ง ภาค ก. และ ภาค ข.)</span>
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              { key: 'a', label: 'ช่วงที่ 1 — ภาค ก.', data: report.phaseBreakdown.phaseA },
+              { key: 'b', label: 'ช่วงที่ 2 — ภาค ข.', data: report.phaseBreakdown.phaseB },
+            ].map(({ key, label, data }) => (
+              <Card
+                key={key}
+                className={cn(
+                  'min-w-0 overflow-hidden',
+                  data.passed ? 'border-success/40' : 'border-destructive/40',
+                )}
+              >
+                <CardHeader className="pb-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardTitle className="text-base">{label}</CardTitle>
+                    <Badge variant={data.passed ? 'success' : 'destructive'}>
+                      {data.passed ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์'}
+                    </Badge>
+                  </div>
+                  <CardDescription className="break-words">{data.examName}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-2xl font-bold text-foreground">
+                      {formatPercent(data.overallPercentage)}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {data.totalScore}/{data.maxScore} คะแนน ({data.correctCount}/{data.totalQuestions} ข้อ)
+                    </span>
+                  </div>
+                  <Progress
+                    value={data.overallPercentage}
+                    indicatorClassName={data.passed ? 'bg-success' : 'bg-destructive'}
+                  />
+                  <div className="space-y-1.5 border-t border-border pt-2 text-xs">
+                    {data.subjectResults.map((s) => (
+                      <div key={s.subjectId} className="flex items-center justify-between gap-2">
+                        <span className="min-w-0 flex-1 truncate text-muted-foreground">
+                          {s.subjectName}
+                        </span>
+                        <span
+                          className={cn(
+                            'shrink-0 whitespace-nowrap font-semibold',
+                            s.passed ? 'text-success' : 'text-destructive',
+                          )}
+                        >
+                          {formatPercent(s.percentage)} ({s.correctCount}/{s.totalQuestions})
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Per-Subject / Per-Section Breakdown */}
+      {!report.phaseBreakdown && (
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-foreground">
+            {report.profileId ? 'ผลคะแนนแยกตามหมวดโปรไฟล์หน่วยงาน' : 'ผลคะแนนแยกตามรายวิชา'}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {report.subjectResults.map((subj) => (
+              <Card key={subj.subjectId}>
+                <CardHeader className="pb-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <CardTitle className="text-sm font-semibold leading-snug">
+                      {subj.subjectName}
+                    </CardTitle>
+                    <Badge variant={subj.passed ? 'success' : 'destructive'}>
+                      {subj.passed ? 'ผ่าน' : 'ไม่ผ่าน'}
+                    </Badge>
+                  </div>
+                  <CardDescription>เกณฑ์อ้างอิงร้อยละ {subj.passThreshold}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2.5">
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-2xl font-bold text-foreground">
+                      {formatPercent(subj.percentage)}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {subj.score}/{subj.maxScore} คะแนน ({subj.correctCount}/{subj.totalQuestions} ข้อ)
+                    </span>
+                  </div>
+                  <Progress
+                    value={subj.percentage}
+                    indicatorClassName={subj.passed ? 'bg-success' : 'bg-destructive'}
+                  />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Per-Topic Breakdown */}
       <section className="space-y-3">
@@ -214,7 +338,7 @@ export function MockResultPage() {
           <CardContent className="divide-y divide-border p-4">
             {report.topicResults.map((topic) => (
               <div
-                key={topic.topicId}
+                key={`${topic.subjectId}-${topic.topicId}`}
                 className="flex flex-col gap-2 py-3 first:pt-1 last:pb-1 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-0.5">
@@ -264,7 +388,7 @@ export function MockResultPage() {
               setReviewFilter(v as 'all' | 'wrong' | 'unanswered' | 'flagged')
             }
           >
-            <TabsList>
+            <TabsList className="h-auto max-w-full flex-wrap justify-start">
               <TabsTrigger value="all">ทั้งหมด ({session.questionIds.length})</TabsTrigger>
               <TabsTrigger value="wrong">
                 ตอบผิด (
@@ -272,7 +396,7 @@ export function MockResultPage() {
                   session.questionIds.filter(
                     (id) =>
                       session.answers[id] !== undefined &&
-                      session.answers[id] !== pack.questionsById[id]?.answer,
+                      session.answers[id] !== findQuestion(id)?.answer,
                   ).length
                 }
                 )
@@ -297,14 +421,12 @@ export function MockResultPage() {
           <div className="space-y-5">
             {reviewQuestions.map(({ question, number, selected }, idx) => {
               const passageGroup = question.passageGroupId
-                ? pack.passagesById[question.passageGroupId]
+                ? findPassage(question.passageGroupId)
                 : undefined;
               const prevGroupId =
                 idx > 0 ? reviewQuestions[idx - 1]?.question.passageGroupId : undefined;
               const showGroup = passageGroup && passageGroup.id !== prevGroupId;
-              const topicName = pack.manifest.subjects
-                .flatMap((s) => s.topics)
-                .find((t) => t.id === question.topic)?.name;
+              const topicName = findTopicName(question.topic);
 
               return (
                 <div key={question.id} className="space-y-3">

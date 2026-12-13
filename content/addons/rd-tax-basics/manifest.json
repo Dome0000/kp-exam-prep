@@ -1,0 +1,20 @@
+{
+  "id": "rd-tax-basics",
+  "targetPackId": "phase-b-computer-core",
+  "nameTh": "ชุดเสริมกรมสรรพากร — ความรู้เบื้องต้นประมวลรัษฎากรและภารกิจกรมสรรพากร",
+  "shortNameTh": "เสริมกรมสรรพากร",
+  "descriptionTh": "ข้อสอบเฉพาะหน่วยงานตามประกาศรับสมัครกรมสรรพากร พ.ศ. 2568 ข้อ (10) ครอบคลุมโครงสร้าง วิสัยทัศน์ ภารกิจ ระบบภาษีอิเล็กทรอนิกส์ และประมวลรัษฎากรเบื้องต้น",
+  "version": "1.0.0",
+  "extraTaxonomyTags": [
+    {
+      "id": "agency-specific.rd-tax",
+      "parentTopicId": "agency-specific",
+      "nameTh": "ความรู้เบื้องต้นเกี่ยวกับประมวลรัษฎากรและภารกิจกรมสรรพากร",
+      "nameEn": "Revenue Code Basics & Revenue Department Mission"
+    }
+  ],
+  "sourceUrls": [
+    "https://www.rd.go.th/fileadmin/download/jortor/53360/announce_RD_19022568.pdf"
+  ],
+  "verifiedAt": "2026-12-13"
+}
