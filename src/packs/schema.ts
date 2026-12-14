@@ -202,6 +202,24 @@ export const QuestionSchema = z
     passageGroupId: z.string().optional(),
     passageOrder: z.number().int().positive().optional(),
     stem: z.string().min(5),
+    figureSvg: z
+      .string()
+      .refine((svg) => {
+        const trimmed = svg.trim();
+        const lower = trimmed.toLowerCase();
+        return (
+          lower.startsWith('<svg') &&
+          lower.endsWith('</svg>') &&
+          !lower.includes('<script') &&
+          !lower.includes('<foreignobject') &&
+          !lower.includes('<iframe') &&
+          !lower.includes('<object') &&
+          !lower.includes('<embed') &&
+          !lower.includes('javascript:') &&
+          !/\son[a-z]+\s*=/.test(lower)
+        );
+      }, 'figureSvg must be a safe, self-contained <svg> element')
+      .optional(),
     choices: z.array(z.string().min(1)).length(4),
     answer: z.number().int().min(0).max(3),
     explanation: z.string().min(20, 'Explanation must teach the reasoning (min 20 chars)'),

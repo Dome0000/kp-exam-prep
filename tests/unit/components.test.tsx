@@ -88,4 +88,30 @@ describe('Content UI components', () => {
     expect(screen.getByText('ภาคเหนือ')).toBeInTheDocument();
     expect(screen.getByText('150')).toBeInTheDocument();
   });
+
+  it('renders inline figureSvg when present on a question', () => {
+    const svgQuestion: Question = {
+      id: 'q-svg-ui-test',
+      packId: 'pak-kor',
+      subject: 'analytical',
+      topic: 'number-series',
+      subtopic: 'อนุกรมรูปภาพ',
+      difficulty: 1,
+      type: 'single-choice',
+      stem: 'พจน์ถัดไปมีวงกลมกี่วง?',
+      figureSvg:
+        "<svg viewBox='0 0 100 40' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='ภาพอนุกรมวงกลม'><circle cx='20' cy='20' r='8' stroke='currentColor'/></svg>",
+      choices: ['1 วง', '2 วง', '3 วง', '4 วง'],
+      answer: 3,
+      explanation: 'จำนวนวงกลมเพิ่มขึ้นทีละ 1 วงในแต่ละพจน์',
+      references: [],
+      tags: ['analytical'],
+      source: 'original',
+      reviewStatus: 'verified',
+      version: 1,
+    };
+
+    render(<QuestionCard question={svgQuestion} questionNumber={1} totalQuestions={5} showAnswer={false} />);
+    expect(screen.getByRole('img', { name: 'ภาพอนุกรมวงกลม' })).toBeInTheDocument();
+  });
 });

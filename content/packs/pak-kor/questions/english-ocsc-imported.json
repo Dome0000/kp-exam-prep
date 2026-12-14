@@ -1,0 +1,2082 @@
+[
+  {
+    "id": "q-ocsc-s2-conv-0011",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "phone_request",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "A: Hello, Finance Department. How may I help you?\nB: ______",
+    "choices": [
+      "I want money.",
+      "What time do you close?",
+      "Could I speak to Khun Anan, please?",
+      "No, you can't."
+    ],
+    "answer": 2,
+    "explanation": "บริบทโทรศัพท์ทางการ — B ควรขอสายด้วยสำนวนสุภาพ Could I speak to…? (ค) (ก) ตรงและหยาบ (ข) ไม่เข้ากับคำถาม how may I help you (ง) ตอบกลับผิดหน้าที่\n\n**เทคนิคลัด:** ขอสาย: Could I speak to (ชื่อ), please?",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0011)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0012",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "office_request",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: The projector in Meeting Room 2 is not working.\nB: ______",
+    "choices": [
+      "I'll call IT support right away.",
+      "So what?",
+      "It's your problem.",
+      "Use another one, I don't care."
+    ],
+    "answer": 0,
+    "explanation": "A รายงานปัญหา → B ควรดำเนินการแก้ไข → แจ้ง IT (ก) (ข)(ค)(ง) ไม่รับผิดชอบ\n\n**เทคนิคลัด:** พบปัญหา → รับทราบ + ดำเนินการ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0012)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0013",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "apology_response",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: I'm sorry I submitted the report late.\nB: ______",
+    "choices": [
+      "It happens. Just submit it tomorrow morning, please.",
+      "That's terrible. You are fired.",
+      "I don't believe you.",
+      "Late is never okay."
+    ],
+    "answer": 0,
+    "explanation": "A ขอโทษ → B ควรรับคำขอโทษและให้ทางออกอย่างสุภาพ (ก) (ข) รุนแรงเกินเหตุ (ค) ไม่ใช่การตอบรับ (ง) กว้างไป ไม่ช่วยแก้ปัญหา\n\n**เทคนิคลัด:** ขอโทษ → รับ + ทางออก ไม่ใช่ลงโทษทันที",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0013)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0014",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "formal_refusal",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "A: Could you take over my duties while I'm on leave?\nB: I'm afraid I can't ______",
+    "choices": [
+      "because I'm free.",
+      "because I hate extra work.",
+      "because it's impossible.",
+      "because I already have a full workload, but I can suggest someone who might help."
+    ],
+    "answer": 3,
+    "explanation": "ปฏิเสธในบริบททางการต้องมีเหตุผล + ทางเลือก → (ง) เหตุผล+เสนอทางออก (ก) ไม่ใช่เหตุผลปฏิเสธ (ข) ไม่สุภาพ (ค) ไม่มีทางออก\n\n**เทคนิคลัด:** ปฏิเสธสุภาพ: I'm afraid… because…, but… (+ ทางออก)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0014)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0015",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "suggestion",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: The team seems confused about the new procedure.\nB: Why don't we ______",
+    "choices": [
+      "ignore it?",
+      "hold a short briefing this week?",
+      "cancel the procedure?",
+      "blame them?"
+    ],
+    "answer": 1,
+    "explanation": "เสนอทางแก้ → ประชุมชี้แจงสั้น ๆ เหมาะที่สุด (ข) (ก)(ค)(ง) ไม่แก้ปัญหา\n\n**เทคนิคลัด:** Why don't we + V1 = เสนอแนวทาง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0015)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0011",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "synonym",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The word \"significant\" in \"There has been a significant improvement\" is closest in meaning to:",
+    "choices": [
+      "minor",
+      "important/noticeable",
+      "late",
+      "small"
+    ],
+    "answer": 1,
+    "explanation": "significant = สำคัญ/เห็นได้ชัด ≈ important (ข) (ก)(ง) ตรงข้าม (ค) ไม่เกี่ยว\n\n**เทคนิคลัด:** significant ≈ important ≈ considerable — ออกบ่อยมาก",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0011)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0012",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "collocation",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "We need to ______ a decision before Friday.",
+    "choices": [
+      "make",
+      "do",
+      "take",
+      "get"
+    ],
+    "answer": 0,
+    "explanation": "make a decision = ตัดสินใจ (collocation มาตรฐาน) (ก) (ข) do a decision ผิด (ค) take a decision ใช้ได้ในภาษาอังกฤษแบบบริติช แต่สำนวนที่เป็นมาตรฐานสากล/ข้อสอบคือ make (ง) get a decision ใช้ไม่ได้กับผู้ตัดสินใจโดยตรง\n\n**เทคนิคลัด:** make a decision · make a mistake · make progress",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0012)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0013",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "effect_vs_affect",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The new regulations will ______ every department in the ministry.",
+    "choices": [
+      "effect",
+      "be affected",
+      "affect",
+      "effective"
+    ],
+    "answer": 2,
+    "explanation": "ต้องการกริยา 'กระทบ' → affect (ค) (ก) effect เป็นนาม (ผล) (ข) be affected ใช้โครง pass ไม่เข้ากับwill + (ง) effective คือคุณศัพท์ (มีผล)\n\n**เทคนิคลัด:** affect = กระทบ (v.) · effect = ผล (n.) · effective = มีผล (adj.)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0013)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0014",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "phrasal_verb",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The manager had to ______ the angry customers during the busy season.",
+    "choices": [
+      "put off",
+      "put away",
+      "put on",
+      "put up with"
+    ],
+    "answer": 3,
+    "explanation": "put up with = ทนกับ (ก) put off = เลื่อน (ข) put away = เก็บเข้าที่ (ค) put on = สวม/จัดขึ้น — บริบททนลูกค้า → (ง)\n\n**เทคนิคลัด:** put up with = ยอมทน · put off = เลื่อน · put away = เก็บ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0014)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0015",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "context_clue",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "\"The instructions are too complicated; nobody can understand them.\" The word \"complicated\" most nearly means:",
+    "choices": [
+      "clear",
+      "difficult to understand",
+      "simple",
+      "short"
+    ],
+    "answer": 1,
+    "explanation": "บริบท: คำสั่งซับซ้อนจนไม่มีใครเข้าใจ → complicated = ยากที่จะเข้าใจ (ข) (ก)(ค) ตรงข้าม (ง) ไม่ตรง\n\n**เทคนิคลัด:** complicated ≈ difficult to understand ≈ complex",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0015)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0011",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "subject_verb",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The number of applications ______ increased this year.",
+    "choices": [
+      "has",
+      "have",
+      "are",
+      "were"
+    ],
+    "answer": 0,
+    "explanation": "The number of + พหูพจน์ → กริยาเอกพจน์ → has increased (ก) (ข)(ค)(ง) พหูพจน์ผิดกฎ\n\n**เทคนิคลัด:** The number of + N พหูพจน์ → กริยาเอกพจน์ · A number of → พหูพจน์",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0011)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0012",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "past_perfect",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "By the time the inspector arrived, the staff ______ the venue.",
+    "choices": [
+      "cleaned",
+      "clean",
+      "have cleaned",
+      "had cleaned"
+    ],
+    "answer": 3,
+    "explanation": "by the time + เหตุการณ์อดีต → เหตุการณ์ก่อนหน้าใช้ Past Perfect (had + V3) (ง) (ก) Past Simple (ข) Present (ค) Present Perfect\n\n**เทคนิคลัด:** by the time + V2 → had + V3",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0012)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0013",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "passive",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The report ______ by the legal division last week.",
+    "choices": [
+      "checked",
+      "was checked",
+      "checks",
+      "is checking"
+    ],
+    "answer": 1,
+    "explanation": "report (นาม) + อดีต + 'ถูกตรวจ' → Past passive: was + V3 (ข) (ก)(ค)(ง) ขาด was หรือผิดโครง\n\n**เทคนิคลัด:** นาม + ถูกกระทำ + อดีต → was/were + V3",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0013)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0014",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "conditional_type2",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "If I ______ the director, I would approve the budget.",
+    "choices": [
+      "am",
+      "was",
+      "were",
+      "will be"
+    ],
+    "answer": 2,
+    "explanation": "Conditional Type 2: If + V2 (สำหรับbe ใช้ were) → would + V1 → were (ค) (ก) ผิด (ข) was ใช้ไม่ได้ในภาษาทางการ (ง) will be ผิดกฎ\n\n**เทคนิคลัด:** If I were you — were กับทุกประธานใน Type 2",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0014)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0015",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "despite_vs_although",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "______ the high cost, the board decided to proceed.",
+    "choices": [
+      "Despite",
+      "Although",
+      "Because",
+      "However"
+    ],
+    "answer": 0,
+    "explanation": "ช่องว่างตามด้วยนามวลี 'the high cost' → despite + นาม (ก) (ข) although + ประโยค (ค) because + ประโยค (ง) however คั่นประโยค ไม่ใช่คำเชื่อมหน้าวลี\n\n**เทคนิคลัด:** despite/in spite of + นาม · although + ประโยค",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0015)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0016",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "gerund_after_preposition",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "I look forward to ______ from you soon.",
+    "choices": [
+      "hear",
+      "hearing",
+      "heard",
+      "be heard"
+    ],
+    "answer": 1,
+    "explanation": "look forward to + V-ing (to เป็นบุพบท) → hearing (ข) (ก) to + V1 ผิด (ค)(ง) ผิดรูป\n\n**เทคนิคลัด:** look forward to + V-ing — to ไม่ใช่ to-infinitive",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0016)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0017",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "parallel",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The job requires typing, filing, and ______.",
+    "choices": [
+      "answer the phone",
+      "answering the phone",
+      "to answering",
+      "to answer the phone"
+    ],
+    "answer": 1,
+    "explanation": "โครงขนาน: typing, filing, and … → ต้องเป็น gerund เช่นกัน → answering (ข) (ก)(ง) infinitive ไม่ขนาน (ค) ผิดโครงสร้าง\n\n**เทคนิคลัด:** and เชื่อมโครงสร้างเดียวกัน — typing, filing, answering",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0017)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0011",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "จับใจความสำคัญภาษาไทย",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Read: \"The library will extend its opening hours during the exam period. Starting 1 April, it will open from 7 a.m. to 10 p.m. on weekdays.\" What is the main point?",
+    "choices": [
+      "The library is closing.",
+      "The library will charge a fee.",
+      "The library will open longer during exams.",
+      "The library changes ownership."
+    ],
+    "answer": 2,
+    "explanation": "ทั้งข้อความพูดเรื่องการเพิ่มเวลาเปิดของห้องสมุดช่วงสอบ (ค) (ก)(ข)(ง) ไม่มีในเนื้อเรื่อง\n\n**เทคนิคลัด:** main point = สิ่งที่ทั้งข้อความกล่าวถึง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0011)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0012",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "การอ่านจับรายละเอียด",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Read: \"The library will extend its opening hours during the exam period. Starting 1 April, it will open from 7 a.m. to 10 p.m. on weekdays.\" When do the new hours begin?",
+    "choices": [
+      "1 March",
+      "1 May",
+      "1 April",
+      "Next Monday"
+    ],
+    "answer": 2,
+    "explanation": "'Starting 1 April' → (ค) (ก)(ข)(ง) ไม่ตรงกับเนื้อเรื่อง\n\n**เทคนิคลัด:** สแกนคีย์เวิร์ดเวลาในเนื้อเรื่อง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0012)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0013",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "การอนุมานจากบทความ",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read: \"Registration for the seminar closes on 30 June. Late registrations will be placed on a waiting list and confirmed only if seats become available.\" What can be inferred?",
+    "choices": [
+      "Latecomers are guaranteed seats.",
+      "The seminar will be cancelled.",
+      "Everyone can attend.",
+      "Registering before 30 June is safer for securing a seat."
+    ],
+    "answer": 3,
+    "explanation": "ข้อความ: ลงทะเบียนช้าอยู่ใน waiting list และได้ที่นั่งเฉพาะเมื่อมีที่ว่าง → ลงทะเบียนก่อน 30 มิ.ย. ปลอดภัยกว่าสำหรับการได้ที่นั่ง (ง) (ก)(ค) ขัดกับเงื่อนไขในข้อความ (ข) ไม่มีข้อมูลว่าถูกยกเลิก\n\n**เทคนิคลัด:** inference → เลือกข้อที่ข้อความรองรับ ไม่ใช่ข้อเดาเอง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0013)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0014",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "vocab_in_context",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read: \"The committee's decision was unanimous.\" In this sentence, \"unanimous\" means:",
+    "choices": [
+      "divided",
+      "postponed",
+      "controversial",
+      "involving everyone in agreement"
+    ],
+    "answer": 3,
+    "explanation": "unanimous = เป็นเอกฉันท์ (ทุกคนเห็นพ้อง) (ง) (ก)(ค) ตรงข้าม (ข) ไม่เกี่ยว\n\n**เทคนิคลัด:** unanimous ≈ agreed by all",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0014)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0015",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "email_purpose",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Read the email: \"Dear Team, Please bring your laptop to tomorrow's workshop. We will practise on our own machines. — Pim\" What does Pim want the team to do?",
+    "choices": [
+      "Buy new laptops",
+      "Cancel the workshop",
+      "Work from home",
+      "Bring their laptops to the workshop"
+    ],
+    "answer": 3,
+    "explanation": "ประโยคคำสั่งตรง: 'Please bring your laptop' → (ง) (ก)(ข)(ค) ไม่ตรงกับอีเมล\n\n**เทคนิคลัด:** call to action → หา please + กริยา",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0015)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0016",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "not_true",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Read: \"The museum offers free entry every first Sunday of the month. Other days, tickets cost 100 baht. Groups of ten or more receive a 20% discount.\" Which is NOT true?",
+    "choices": [
+      "Entry is free on the first Sunday of each month.",
+      "Groups of 10+ get a discount.",
+      "Entry costs 100 baht on regular days.",
+      "Tickets always cost 100 baht."
+    ],
+    "answer": 3,
+    "explanation": "ข้อความบอก first Sunday = ฟรี → 'tickets always cost 100 baht' เป็นสิ่งที่ไม่จริง (ง) (ก)(ข)(ค) ตรงกับข้อความ\n\n**เทคนิคลัด:** NOT true → หาข้อที่ขัดเงื่อนไข/ยกเว้น (ฟรี vs 100 บาท)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0016)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0017",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "passage_tone",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read: \"It is with deep regret that the committee announces the cancellation of the charity concert due to insufficient ticket sales. Refunds will be processed within 14 days.\" What is the tone of the message?",
+    "choices": [
+      "Celebratory",
+      "Apologetic",
+      "Angry",
+      "Humorous"
+    ],
+    "answer": 1,
+    "explanation": "'with deep regret' + 'refunds' → โทนขอโทษ/เสียใจ (ข) (ก)(ค)(ง) ไม่ใช่โทนของข้อความ\n\n**เทคนิคลัด:** tone → ดูคำอารมณ์หลัก (regret → apologetic)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0017)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0018",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "detail_scan",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read: \"Applicants must submit their application form, a copy of their ID card, and two passport-sized photos by 15 August. Incomplete applications will not be considered.\" What happens to incomplete applications?",
+    "choices": [
+      "They are accepted with a warning.",
+      "They are returned with comments.",
+      "They will not be considered.",
+      "They get priority."
+    ],
+    "answer": 2,
+    "explanation": "'Incomplete applications will not be considered.' (ค) (ก)(ข)(ง) ไม่ตรงกับข้อความ\n\n**เทคนิคลัด:** หาประโยคที่พูดถึง 'incomplete applications' ตรง ๆ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0018)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0001",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "thanks_response",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "A: Thank you very much for your help with the report.\nB: ______",
+    "choices": [
+      "It's nothing. Don't mention it.",
+      "You're welcome. Glad I could help.",
+      "No, thank you.",
+      "That's right."
+    ],
+    "answer": 1,
+    "explanation": "A ขอบคุณ B → คำตอบมาตรฐานคือ You're welcome / My pleasure ตัวเลือก (ก) ฟังดูเหมือนเหน็บว่าไม่ได้ช่วยอะไร ไม่สุภาพในบริบททำงาน (ค) ตอบขอบคุณกลับแบบผิดหน้าที่ (ง) ไม่ตอบประเด็น\n\n**เทคนิคลัด:** จำคู่มาตรฐาน: Thank you ↔ You're welcome / My pleasure / Don't mention it",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0001)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0002",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "phone_call",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "A: Good morning, this is Somjai from IT Support. How can I help you?\nB: ______",
+    "choices": [
+      "Give me IT now.",
+      "I have a problem with my computer login. Could you help?",
+      "Who are you?",
+      "Yes, I am."
+    ],
+    "answer": 1,
+    "explanation": "บริบทโทรศัพท์ทางการ — B ควรบอกปัญหาสั้น ๆ และขอความช่วยเหลืออย่างสุภาพ (ข) ตรงที่สุด (ก) หยาบ ไม่สุภาพ (ค) ไม่เกี่ยวกับการขอความช่วยเหลือ (ง) ตอบรูปประโยคผิด (Yes, I am ใช้ตอบคำถาม yes/no แบบ Are you…? เท่านั้น)\n\n**เทคนิคลัด:** โทรศัพท์ทางการ: แจ้งชื่อ + ปัญหาสั้น ๆ + ขอความช่วยเหลือด้วย Could/Would you…?",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0002)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0003",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "apology",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "A: I'm sorry, I didn't bring the file you asked for.\nB: ______",
+    "choices": [
+      "That's okay. You can send it later.",
+      "I'm sorry too.",
+      "You must bring it now.",
+      "It's your business."
+    ],
+    "answer": 0,
+    "explanation": "A ขอโทษ → B ควรตอบรับคำขอโทษอย่างใจกว้าง (ก) คือคำตอบมาตรฐาน (ข) เหมือนขอโทษกลับทั้งที่ไม่ได้ผิด (ค) สั่งห้วน ไม่สุภาพ (ง) เฉยเมย ไม่ใช่การตอบรับคำขอโทษ\n\n**เทคนิคลัด:** Sorry ↔ It's okay / That's alright / Never mind / No problem",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0003)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0004",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "request",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: ______ sign here, please?\nB: Of course.",
+    "choices": [
+      "You sign",
+      "Could you",
+      "Why you",
+      "Are you"
+    ],
+    "answer": 1,
+    "explanation": "ขอร้องอย่างสุภาพต้องใช้ modal สุภาพ + กริยา — Could you sign here, please? (ข) ถูกต้อง (ก) เป็นการสั่ง (ค) โครงสร้างผิด (ง) ถาม yes/no ไม่เข้ากับคำตอบ\n\n**เทคนิคลัด:** ขออย่างสุภาพ: Could/Would you…? + please — ห้ามใช้โครงกริยาล้วน ๆ สั่ง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0004)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0005",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "suggestion",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: The deadline is tomorrow and the data is not ready yet.\nB: Why don't we ______",
+    "choices": [
+      "complain to the director?",
+      "ask for a one-day extension from the supervisor?",
+      "submit it incomplete?",
+      "do nothing?"
+    ],
+    "answer": 1,
+    "explanation": "A เสนอปัญหา → B ควรเสนอทางแก้ที่สมเหตุสมผลและสุภาพ (ข) ขอเวลาเพิ่มเป็นทางแก้ที่เหมาะสม (ก) ไม่แก้ปัญหาจริง (ค) ทำงานไม่เสร็จและผิดมาตรฐาน (ง) เพิกเฉย ไม่รับผิดชอบ\n\n**เทคนิคลัด:** Why don't we…? = เสนอไอเดีย — เลือกคำตอบที่แก้ปัญหาจริง ไม่ใช่หนีปัญหา",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0005)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0006",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "meeting_invite",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: Would you like to join us for lunch after the meeting?\nB: ______",
+    "choices": [
+      "I don't like lunch.",
+      "I'd love to, but I have another appointment.",
+      "No, you wouldn't.",
+      "Yes, I would like it."
+    ],
+    "answer": 1,
+    "explanation": "เชิญ → ตอบรับหรือปฏิเสธอย่างสุภาพ พร้อมเหตุผล (ข) สุภาพที่สุด (ก) ปฏิเสธตรงเกินไปโดยไม่มีเหตุผล (ค) ตอบกลับผิดรูป (ง) ใช้ would เกินจำเป็นและไม่ได้ปฏิเสธ\n\n**เทคนิคลัด:** Would you like…? → I'd love to / Yes, please / I'd love to, but… (+ เหตุผล)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0006)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0007",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "complaint",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: The printer on this floor has been out of order for two days.\nB: ______",
+    "choices": [
+      "So?",
+      "I see. I'll report it to the maintenance team right away.",
+      "It's not my job.",
+      "Buy a new one."
+    ],
+    "answer": 1,
+    "explanation": "A รายงานปัญหา → B ควรรับทราบและดำเนินการ (ข) คือคำตอบที่รับผิดชอบและเป็นมืออาชีพ (ก)(ค)(ง) ไม่รับผิดชอบ/หยาบ ไม่เหมาะกับการทำงานเป็นทีม\n\n**เทคนิคลัด:** พบปัญหา → รับทราบ + แจ้งคนที่เกี่ยวข้อง ไม่ใช่โบ้ยหรือเพิกเฉย",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0007)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0008",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "offering_help",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "A: This box is quite heavy.\nB: ______",
+    "choices": [
+      "Be careful.",
+      "Let me help you carry it.",
+      "Yes, it is heavy.",
+      "Put it down."
+    ],
+    "answer": 1,
+    "explanation": "A สื่อว่าของหนัก → B ควรเสนอช่วย (ข) เสนอความช่วยเหลือตรงจุด (ก) เตือนเฉย ๆ ไม่ช่วย (ค) แค่ยืนยัน (ง) สั่งโดยไม่ช่วย\n\n**เทคนิคลัด:** เห็นคนเดือดร้อน → เสนอช่วย: Let me help you… / May I help you…?",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0008)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0009",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "formal_refusal",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "A: Could you finish the report by this afternoon?\nB: I'm afraid that won't be possible because ______",
+    "choices": [
+      "I don't want to.",
+      "I have already committed to another urgent task, but I can submit it tomorrow morning.",
+      "no.",
+      "it's impossible."
+    ],
+    "answer": 1,
+    "explanation": "ปฏิเสธในบริบททางการต้องมีเหตุผล + ทางเลือก (ข) ปฏิเสธอย่างสุภาพพร้อมเสนอทางออก สอดคล้อง I'm afraid… (ก) ไม่สุภาพ (ค) ไม่สุภาพและไม่มีเหตุผล (ง) แข็ง ไร้ทางออก\n\n**เทคนิคลัด:** ปฏิเสธทางการ: I'm afraid… + เหตุผล + ทางเลือก — ห้ามตอบ no ลอย ๆ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0009)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-conv-0010",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "conversation",
+    "subtopic": "congratulation",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "A: I've been promoted to senior analyst.\nB: ______",
+    "choices": [
+      "About time.",
+      "Congratulations! You really deserve it.",
+      "That's your business.",
+      "I don't care."
+    ],
+    "answer": 1,
+    "explanation": "A แจ้งข่าวดี/ความสำเร็จส่วนตัว → B ควรแสดงความยินดี (ข) ถูกต้องและเหมาะสม (ก) ดูถูก (ค) เฉยชา (ง) ไม่ให้เกียรติเพื่อนร่วมงาน\n\n**เทคนิคลัด:** ข่าวดี → Congratulations! · ข่าวร้าย → I'm sorry to hear that.",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-CONV-0010)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "conversation",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0001",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "synonym",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The word \"crucial\" in the sentence \"It is crucial that we finish on time\" is closest in meaning to:",
+    "choices": [
+      "optional",
+      "important",
+      "frequent",
+      "late"
+    ],
+    "answer": 1,
+    "explanation": "crucial = สำคัญมาก ใกล้เคียงกับ important ที่สุด (ข) (ก) optional = ทางเลือก ไม่บังคับ ตรงข้าม (ค) frequent = บ่อย ไม่เกี่ยวความสำคัญ (ง) late = ช้า ไม่เข้าบริบท\n\n**เทคนิคลัด:** crucial ≈ vital ≈ essential ≈ significant — ทุกตัว = สำคัญมาก เลือกความแรงใกล้เคียงกัน",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0001)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0002",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "office_vocab",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The word \"approve\" in \"The committee will approve the budget next week\" means:",
+    "choices": [
+      "officially accept",
+      "reject",
+      "sign",
+      "delay"
+    ],
+    "answer": 0,
+    "explanation": "approve = อนุมัติ/รับรองอย่างเป็นทางการ → officially accept (ก) (ข) reject = ปฏิเสธ ตรงข้าม (ค) sign = ลงนาม ไม่ใช่ความหมายของ approve โดยตรง (ง) delay = เลื่อน\n\n**เทคนิคลัด:** approve ≈ officially agree to / authorize — คู่ตรงข้ามคือ reject",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0002)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0003",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "confusing_words",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The new rule will ______ all government offices from January.",
+    "choices": [
+      "effect",
+      "effort",
+      "affect",
+      "afford"
+    ],
+    "answer": 2,
+    "explanation": "ต้องการกริยา 'ส่งผลกระทบ' → affect (ค) (ก) effect เป็นนามแปลว่า ผล หรือกริยาแปลว่า ทำให้เกิด แต่ใช้ในความหมายนี้ไม่ตรง (ข) effort = ความพยายาม (ง) afford = มีกำลังซื้อ/พอจ่าย\n\n**เทคนิคลัด:** affect (v.) = กระทบ · effect (n.) = ผล — affect มาก่อน effect เสมอเมื่อแปลว่ากระทบ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0003)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0004",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "collocation",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The team managed to ______ the deadline with two days to spare.",
+    "choices": [
+      "have",
+      "do",
+      "take",
+      "meet"
+    ],
+    "answer": 3,
+    "explanation": "meet the deadline = ส่งทันกำหนด (collocation มาตรฐาน) (ง) (ก) have the deadline เป็นโครงผิด (ข) do the deadline ไม่ใช่ collocation (ค) take the deadline ไม่ใช่ collocation\n\n**เทคนิคลัด:** collocation ทอง: meet a deadline / meet expectations — meet = ทำให้ได้ตาม",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0004)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0005",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "phrasal_verb",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The inspectors will ______ the factory next week.",
+    "choices": [
+      "carry out",
+      "put off",
+      "turn down",
+      "look forward to"
+    ],
+    "answer": 0,
+    "explanation": "carry out = ดำเนินการ (carry out an inspection) (ก) ถูกต้อง (ข) put off = เลื่อนออกไป (ค) turn down = ปฏิเสธ (ง) look forward to = รอคอย (ใช้กับ -ing)\n\n**เทคนิคลัด:** carry out = ดำเนินการ — collocation กับ inspection/plan/survey",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0005)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0006",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "government_vocab",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "All departments must ______ with the new procurement regulations.",
+    "choices": [
+      "apply",
+      "supply",
+      "comply",
+      "imply"
+    ],
+    "answer": 2,
+    "explanation": "comply with = ปฏิบัติตาม (กริยาที่คู่กับ with เสมอ) (ค) (ก) apply for = สมัคร/ขอ (ข) supply = จัดหาให้ (ง) imply = สื่อความหมายโดยนัย\n\n**เทคนิคลัด:** comply **with** = ปฏิบัติตาม — ออกซ้ำแทบทุกปี ต้องจำคู่ with",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0006)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0007",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "context_clue",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Although the report was lengthy, it was clear and concise at the same time. The word \"concise\" most nearly means:",
+    "choices": [
+      "confusing",
+      "brief and clear",
+      "detailed",
+      "boring"
+    ],
+    "answer": 1,
+    "explanation": "บริบทขัดแย้งกับ lengthy (ยาว) → concise ต้องหมายถึงสั้นและชัด (ข) (ก) confusing = สับสน (ค) detailed = ละเอียด ตรงข้ามกับ concise (ง) boring = น่าเบื่อ ใช้บริบทนี้ไม่ได้\n\n**เทคนิคลัด:** เจอ however/although/but → คำที่ตามมามักมีความหมายตรงข้าม",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0007)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0008",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "confusing_words",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "She gave me useful ______ about preparing the exam.",
+    "choices": [
+      "advise",
+      "advices",
+      "advising",
+      "advice"
+    ],
+    "answer": 3,
+    "explanation": "advice เป็นคำนามนับไม่ได้ แปลว่า คำแนะนำ (ง) ถูกต้อง (ก) advise เป็นกริยา (แนะนำ) (ข) advices ไม่มีรูปพหูพจน์ (ค) advising เป็น gerund ไม่เข้ากับบริบทนี้\n\n**เทคนิคลัด:** advice (n.) นับไม่ได้ — ห้ามเติม -s · advise (v.) = แนะนำ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0008)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0009",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "business_vocab",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The company's ______ rose steadily after the new marketing campaign.",
+    "choices": [
+      "revenue",
+      "losses",
+      "expense",
+      "debt"
+    ],
+    "answer": 0,
+    "explanation": "บริบทการตลาดดี → รายได้เพิ่ม → revenue (ก) (ข) losses คือขาดทุน ตรงข้ามบริบท (ค) expense คือรายจ่าย ไม่ใช่สิ่งที่ขึ้นเพื่อบอกผลดีของแคมเปญ (ง) debt = หนี้ ไม่สัมพันธ์โดยตรง\n\n**เทคนิคลัด:** revenue = รายได้ · expense = รายจ่าย — ธุรกิจดี = revenue ขึ้น",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0009)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-voc-0010",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "vocabulary",
+    "subtopic": "phrasal_verb",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Many staff were on sick leave, so the manager decided to ______ the meeting.",
+    "choices": [
+      "called on",
+      "put off",
+      "taken off",
+      "called off"
+    ],
+    "answer": 1,
+    "explanation": "put off = เลื่อนออกไป — บริบทขาดเจ้าหน้าที่จำนวนมาก → เลื่อนประชุม (ข) (ก) called on = แวะเยี่ยม/เรียกร้อง (ค) taken off = ถอดออก/เครื่องบินขึ้น (ง) called off = ยกเลิกถาวร — ถ้าโจทย์บอกว่า 'ยกเลิกช่วงนี้' เฉพาะคราวนี้ใช้ put off เหมาะกว่า\n\n**เทคนิคลัด:** put off = เลื่อน · call off = ยกเลิก — ดูว่าเลื่อน (ไม่แน่นอนว่าเมื่อไหร่) หรือ ยกเลิกเลย",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-VOC-0010)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "vocabulary",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0001",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "tense_past",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "The committee ______ the proposal yesterday.",
+    "choices": [
+      "approves",
+      "will approve",
+      "approved",
+      "has approved"
+    ],
+    "answer": 2,
+    "explanation": "คำใบ้ 'yesterday' → เหตุการณ์จบแล้วในอดีต ใช้ Past Simple (ค) approved (ก) approves = ปัจจุบัน (ข) will approve = อนาคต (ง) has approved = Present Perfect ห้ามใช้กับคำบอกเวลาอดีต\n\n**เทคนิคลัด:** เห็น yesterday/last/ago/in + ปีอดีต → ตอบ V2 เท่านั้น",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0001)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0002",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "present_perfect",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The project ______ under development since 2022.",
+    "choices": [
+      "is",
+      "has been",
+      "was",
+      "had been"
+    ],
+    "answer": 1,
+    "explanation": "since + จุดเริ่มในอดีต + ต่อเนื่องถึงปัจจุบัน → Present Perfect (continuous) (ข) has been (ก) is = ปัจจุบันธรรมดา ไม่เข้ากับ since (ค) was = จบแล้ว ขัดกับ since (ง) had been = Past Perfect ใช้เมื่อเล่าอดีตเชิงลำดับเหตุการณ์\n\n**เทคนิคลัด:** since + จุดเริ่ม → have/has + V3 · for + ระยะเวลา → have/has + V3",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0002)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0003",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "subject_verb_agreement",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The quality of the training materials ______ improved significantly this year.",
+    "choices": [
+      "have",
+      "are",
+      "were",
+      "has"
+    ],
+    "answer": 3,
+    "explanation": "ประธานคือ 'The quality' (เอกพจน์) — วลี 'of the training materials' เป็นส่วนขยาย ไม่เปลี่ยนจำนวนประธาน → has improved (ง) (ก)(ข)(ค) เป็นกริยาพหูพจน์\n\n**เทคนิคลัด:** ตัด of/with/together with … ออกแล้วนับประธานจริงก่อนผันกริยา",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0003)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0004",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "article",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "______ email must be sent to ______ director by ______ end of the week.",
+    "choices": [
+      "An / the / the",
+      "A / a / the",
+      "An / a / an",
+      "The / the / a"
+    ],
+    "answer": 0,
+    "explanation": "email ขึ้นเสียงสระ → an email · director เจาะจงคนเดียวที่รู้กัน → the · 'the end of the week' เป็นวลีตายตัว → the (ก) (ข) A ผิดเพราะ email ขึ้นเสียงสระ และ a director ไม่ระบุเจาะจง (ค) a/an ผิดตำแหน่ง (ง) the email ไม่ตรงความหมายทั่วไป\n\n**เทคนิคลัด:** a/an ดูเสียงไม่ใช่ตัวอักษร · the = เจาะจง/มีอันเดียว · the end of the week จำเป็นสำนวน",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0004)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0005",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "conditional",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "If the budget ______ approved, the project will start in December.",
+    "choices": [
+      "will be",
+      "is",
+      "would be",
+      "was"
+    ],
+    "answer": 1,
+    "explanation": "Conditional Type 1: If + Present Simple → will + V1 — ห้าม will/would ใน if-clause → is approved (ข) (ก) will be ผิดกฎ (ค) would be ผิด (ง) was = Past Simple ใช้ไม่ได้ใน if-clause แบบนี้\n\n**เทคนิคลัด:** If + V1 → will + V1 · ตัดตัวเลือกที่มี will/would ในส่วน if ทิ้งได้เลย",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0005)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0006",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "passive_voice",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "All applications ______ by the committee before the interview.",
+    "choices": [
+      "will review",
+      "are reviewing",
+      "reviewed",
+      "will be reviewed"
+    ],
+    "answer": 3,
+    "explanation": "applications (นาม) + ต้องการความหมาย 'ถูกพิจารณา' + เวลาอนาคต (before the interview) → Future passive: will be + V3 (ง) (ก) will review = active ต้องมีกรรมตาม (ข) are reviewing = active continuous ผิดความหมาย (ค) reviewed ขาดกริยาช่วย\n\n**เทคนิคลัด:** นามถูกกระทำ + อนาคต → will be + V3",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0006)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0007",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "relative_clause",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "The officer ______ handles procurement will contact you.",
+    "choices": [
+      "whom",
+      "which",
+      "who",
+      "whose"
+    ],
+    "answer": 2,
+    "explanation": "ขยาย 'The officer' (คน) ในตำแหน่งประธานของอนุประโยค → who (ค) (ก) whom = กรรม ไม่ใช่ประธาน (ข) which = สิ่งของ (ง) whose = ความเป็นเจ้าของ\n\n**เทคนิคลัด:** who = คน(ประธาน) · whom = คน(กรรม) · which = สิ่ง · whose = เจ้าของ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0007)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0008",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "connector",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The report was well researched; ______, it lacked clear recommendations.",
+    "choices": [
+      "moreover",
+      "therefore",
+      "however",
+      "consequently"
+    ],
+    "answer": 2,
+    "explanation": "ใจความสองฝั่งขัดแย้งกัน (ดี แต่ขาดคำแนะนำ) → ตัวเชื่อมขัดแย้ง however (ค) (ก) moreover = เพิ่มเติม (ข) therefore = ดังนั้น (ง) consequently = ผลที่ตามมา ทั้งสามตัวเป็นเหตุ-ผล/เพิ่มเติม ไม่เข้ากับความขัดแย้ง\n\n**เทคนิคลัด:** สองฝั่งขัดแย้ง → however/nevertheless · สองฝั่งไปทางเดียวกัน → moreover · เหตุ-ผล → therefore/consequently",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0008)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0009",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "parallel_structure",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "The new procedure saves time, reduces errors, and ______.",
+    "choices": [
+      "improvement of morale",
+      "improves morale",
+      "morale improves",
+      "to improve morale"
+    ],
+    "answer": 1,
+    "explanation": "โครงขนานหลัง and: saves …, reduces … → ต้องเป็นกริยาเอกพจน์เฉพาะตัว 'improves' + กรรม (ข) (ก) เป็นนามวลี ไม่ขนานกับกริยา (ค) 'morale improves' ลำดับผิดและไม่ขนาน (ง) infinitive ไม่ขนาน\n\n**เทคนิคลัด:** เจอ and/or/but → เช็คว่าโครงสร้างสองฝั่งเหมือนกันไหม (กริยาคู่กริยา)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0009)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-gram-0010",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "grammar",
+    "subtopic": "error_identification",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Choose the underlined part that is WRONG:\n\n(ก) All staff must (ข) comply (ค) to the new security regulations (ง) immediately.",
+    "choices": [
+      "(ก)",
+      "(ข)",
+      "(ค)",
+      "(ง)"
+    ],
+    "answer": 2,
+    "explanation": "comply คู่กับ with ไม่ใช่ to — 'comply to' ผิด collocation ต้องเป็น 'comply with' (ค) (ก) All staff must = ถูก (ข) comply = ถูก (ง) immediately = ถูกเสมอ\n\n**เทคนิคลัด:** comply **with** · depend **on** · apply **for** · responsible **for** — คู่บุพบทต้องจำ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-GRAM-0010)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "grammar",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0001",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "จับใจความสำคัญภาษาไทย",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"The annual staff meeting of the Finance Division will be held on 28 November 2026 at 9:30 a.m. in Meeting Room 3. All staff members are required to attend. Those who cannot attend must notify their supervisor in writing by 20 November.\"\n\nWhat is the main purpose of the notice?",
+    "choices": [
+      "To cancel the meeting",
+      "To inform staff about the upcoming meeting",
+      "To recruit new staff",
+      "To announce a budget cut"
+    ],
+    "answer": 1,
+    "explanation": "ทั้งประกาศพูดถึงการประชุมประจำปี วัน เวลา สถานที่ และเงื่อนไขการเข้าร่วม → วัตถุประสงค์คือแจ้งให้ทราบเรื่องประชุม (ข) (ก) ตรงข้ามกับเนื้อหา (ค)(ง) ไม่มีข้อมูลในเนื้อเรื่อง\n\n**เทคนิคลัด:** main idea = สิ่งที่ทั้งข้อความพูดร่วมกัน — ตัดข้อที่แคบ/กว้างเกิน และข้อที่ไม่มีในเนื้อเรื่อง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0001)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0002",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "การอ่านจับรายละเอียด",
+    "difficulty": 1,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"The annual staff meeting of the Finance Division will be held on 28 November 2026 at 9:30 a.m. in Meeting Room 3. All staff members are required to attend. Those who cannot attend must notify their supervisor in writing by 20 November.\"\n\nWho must inform their supervisor in writing, and by when?",
+    "choices": [
+      "Everyone, by 28 November",
+      "Those who cannot attend, by 20 November",
+      "New staff only, by 1 December",
+      "Supervisors, by 9:30 a.m."
+    ],
+    "answer": 1,
+    "explanation": "ข้อความระบุตรง ๆ ว่า 'Those who cannot attend must notify their supervisor in writing by 20 November' → (ข) (ก) ไม่ถูกเพราะคนที่มาได้ไม่ต้องแจ้ง (ค) ไม่ระบุ (ง) ไม่ใช่หน้าที่ของหัวหน้างานตามข้อความ\n\n**เทคนิคลัด:** ข้อ detail → สแกนคีย์เวิร์ด (who/by when) แล้วอ่านประโยคตรงนั้น",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0002)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0003",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "การอนุมานจากบทความ",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"The annual staff meeting of the Finance Division will be held on 28 November 2026 at 9:30 a.m. in Meeting Room 3. All staff members are required to attend. Those who cannot attend must notify their supervisor in writing by 20 November.\"\n\nWhich of the following can be inferred from the notice?",
+    "choices": [
+      "The meeting is optional for managers.",
+      "Attendance is mandatory unless excused in advance.",
+      "The meeting will be cancelled.",
+      "Only finance staff know the date."
+    ],
+    "answer": 1,
+    "explanation": "'required to attend' + 'those who cannot attend must notify… by 20 November' → การเข้าร่วมเป็นข้อบังคับ ยกเว้นแจ้งล่วงหน้า (ข) (ก) ขัดกับ required (ค) ไม่ระบุในเนื้อเรื่อง (ง) ไม่มีหลักฐานในเนื้อเรื่อง\n\n**เทคนิคลัด:** inference → เลือกข้อที่มี 'ร่องรอยในเนื้อเรื่อง' รองรับ ไม่ใช่ข้อเดาเอง",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0003)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0004",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "vocab_in_context",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"Dear Team, The project deadline has been moved from 5 to 12 December due to a delay in data submission from the partner agency. Please adjust your work plans accordingly. — Nok\"\n\nThe word \"delay\" most nearly means:",
+    "choices": [
+      "a quick action",
+      "a postponement",
+      "a cancellation",
+      "a celebration"
+    ],
+    "answer": 1,
+    "explanation": "บริบท: deadline ถูกขยับจาก 5→12 ธ.ค. เพราะข้อมูลส่งช้า → delay = ความล่าช้า/เลื่อนออกไป (ข) (ก) ตรงข้าม (ค) cancellation = ยกเลิก ไม่ใช่แค่เลื่อน (ง) ไม่เข้าบริบท\n\n**เทคนิคลัด:** vocab in context → แทนคำด้วยตัวเลือกแต่ละตัวในประโยคเดิม ดูความลื่นไหล",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0004)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0005",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "email_purpose",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read the email:\n\n\"Dear Team, The project deadline has been moved from 5 to 12 December due to a delay in data submission from the partner agency. Please adjust your work plans accordingly and submit the revised timelines to me by this Friday. — Nok\"\n\nWhat does Nok want the team to do?",
+    "choices": [
+      "Cancel the project",
+      "Submit revised timelines by Friday",
+      "Contact the partner agency",
+      "Work overtime"
+    ],
+    "answer": 1,
+    "explanation": "ประโยคสั่งตรง: 'submit the revised timelines to me by this Friday' → (ข) (ก)(ค)(ง) ไม่ได้ระบุในอีเมล\n\n**เทคนิคลัด:** อีเมล → หา 'call to action' — ประโยคที่สั่งให้ทำอะไร คือจุดตอบ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0005)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0006",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "not_true",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"Bangkok residents can borrow up to 5 books at a time from district libraries. The loan period is 14 days, renewable once if no one else has reserved the book. A late fee of 5 baht per day applies after the due date.\"\n\nWhich of the following is NOT true?",
+    "choices": [
+      "Borrowers can take 5 books at once.",
+      "Books can be renewed more than once.",
+      "The loan period is two weeks.",
+      "A late fee applies after the due date."
+    ],
+    "answer": 1,
+    "explanation": "ข้อความระบุ 'renewable once' (ต่อได้อีกครั้งเดียว) → ต่อได้มากกว่าหนึ่งครั้งเป็นสิ่งที่ไม่จริง (ข) (ก)(ค)(ง) ทุกข้อตรงกับเนื้อหา\n\n**เทคนิคลัด:** ข้อ NOT true → หาตัวเลข/เงื่อนไขที่ถูก 'ขยายเกินจริง' — ข้อความระบุไว้จำกัดแค่ไหน ห้ามคิดเกิน",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0006)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0007",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "passage_source",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"All staff are reminded that the cafeteria will be closed for renovation from 1 to 15 December. Temporary food trucks will be provided near Gate 2 during this period. Meal allowances will not be paid during the closure.\"\n\nThis passage is most likely taken from:",
+    "choices": [
+      "a weather report",
+      "a staff announcement",
+      "a novel",
+      "a restaurant review"
+    ],
+    "answer": 1,
+    "explanation": "เนื้อเรื่องเน้นแจ้งพนักงาน: โรงอาหารปิด มีรถขายอาหารชั่วคราว งดเบี้ยเลี้ยง → เป็นประกาศภายในสำหรับพนักงาน (ข) (ก)(ค)(ง) ไม่เข้ากับน้ำเสียงและเนื้อหา\n\n**เทคนิคลัด:** passage source → ดูน้ำเสียงและคำที่ใช้เรียกผู้อ่าน (All staff → ประกาศภายใน)",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0007)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0008",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "inference_tone",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"Complaints about noise from the construction site have increased sharply since July. Residents report sleep disturbance on weekdays between 6 and 8 a.m. The contractor states that work before 7 a.m. is limited to low-noise tasks.\"\n\nWhat does the passage suggest about the current situation?",
+    "choices": [
+      "Construction has stopped completely.",
+      "Residents and the contractor disagree about the noise level.",
+      "The construction site is closed on weekdays.",
+      "No complaints have been filed."
+    ],
+    "answer": 1,
+    "explanation": "ประชาชนร้องเรียนเรื่องเสียง แต่ผู้รับเหมาโต้ว่างานก่อน 7 โมงเช้าเป็นงานเบา → สองฝ่ายมองไม่ตรงกันเรื่องระดับเสียง (ข) (ก)(ค)(ง) ขัดแย้งหรือไม่มีในเนื้อเรื่อง\n\n**เทคนิคลัด:** อ่านแบบมีจุดขัดแย้งสองฝั่ง → คำตอบ inference มักอยู่ตรงรอยต่อนั้น",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0008)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0009",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "detail_scan",
+    "difficulty": 2,
+    "type": "single-choice",
+    "stem": "Read the notice:\n\n\"The annual flu vaccination will be offered to all officers on 18 November, 09:00–15:00, in Room 402. Officers with a history of severe allergic reactions must consult a doctor before receiving the vaccine. Bring your staff ID card.\"\n\nWhat must officers with severe allergies do?",
+    "choices": [
+      "Bring two staff ID cards",
+      "Avoid the vaccination entirely",
+      "Consult a doctor before vaccination",
+      "Register online instead"
+    ],
+    "answer": 2,
+    "explanation": "ข้อความระบุตรง: 'Officers with a history of severe allergic reactions must consult a doctor before receiving the vaccine' → (ค) (ก) ไม่ระบุ (ข) ข้อความไม่ได้ห้าม แค่ให้ปรึกษาหมอก่อน (ง) ไม่มีข้อมูล\n\n**เทคนิคลัด:** ข้อ detail หาข้อบังคับตรง ๆ — ห้ามเดาเกินกว่าที่ข้อความระบุ",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0009)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  },
+  {
+    "id": "q-ocsc-s2-read-0010",
+    "packId": "pak-kor",
+    "subject": "english",
+    "topic": "reading-en",
+    "subtopic": "vocabulary_in_context",
+    "difficulty": 3,
+    "type": "single-choice",
+    "stem": "Read the passage:\n\n\"The library will remain closed until further notice while the air-conditioning system is repaired. Members are advised to use the digital lending service, which offers the same catalogue online.\"\n\nIn this passage, \"catalogue\" most nearly means:",
+    "choices": [
+      "a type of furniture",
+      "a list of available items",
+      "a membership fee",
+      "a repair schedule"
+    ],
+    "answer": 1,
+    "explanation": "digital lending service ให้ยืมออนไลน์จากรายการหนังสือ — catalogue = รายการที่มีให้ (ข) (ก)(ค)(ง) ไม่เกี่ยวกับบริบทการยืมหนังสือ\n\n**เทคนิคลัด:** catalogue = รายการสิ่งของ/หนังสือ — ในบริบทห้องสมุด = รายชื่อหนังสือทั้งหมด",
+    "references": [
+      {
+        "label": "ชุดข้อสอบฝึก ก.พ. (ocsc-kpor-k-prep: S2-READ-0010)",
+        "url": "https://github.com/Dome0000/ocsc-kpor-k-prep"
+      }
+    ],
+    "tags": [
+      "english",
+      "reading-en",
+      "ocsc-imported"
+    ],
+    "source": "original",
+    "reviewStatus": "verified",
+    "version": 1
+  }
+]

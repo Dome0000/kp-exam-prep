@@ -99,6 +99,13 @@ export function QuestionCard({
         <MarkdownRenderer content={question.stem} />
       </div>
 
+      {question.figureSvg && (
+        <div
+          className="mb-5 flex justify-center overflow-x-auto rounded-xl border border-border bg-secondary/30 p-4 text-foreground [&_svg]:max-w-full"
+          dangerouslySetInnerHTML={{ __html: question.figureSvg }}
+        />
+      )}
+
       <div
         role="radiogroup"
         aria-label={`ตัวเลือกสำหรับข้อที่ ${questionNumber}`}

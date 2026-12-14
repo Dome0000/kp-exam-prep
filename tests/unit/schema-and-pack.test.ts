@@ -13,16 +13,17 @@ describe('Exam Pack registry and Zod schemas', () => {
     expect(pakKor?.subjects.map((s) => s.id)).toEqual(['analytical', 'english', 'civics']);
   });
 
-  it('loads 500 original questions (250 analytical, 125 english, 125 civics), 16 Markdown lessons, 40 passage groups, and 25 law flashcards', async () => {
+  it('loads 830 original questions (450 analytical, 190 english, 190 civics), 16 Markdown lessons, 41 passage groups, and 25 law flashcards', async () => {
     const pack = await loadExamPack('pak-kor');
-    expect(pack.questions).toHaveLength(500);
+    expect(pack.questions).toHaveLength(830);
     expect(pack.lessons).toHaveLength(16);
-    expect(pack.passages).toHaveLength(40);
+    expect(pack.passages).toHaveLength(41);
     expect(pack.flashcards).toHaveLength(25);
 
     // Verify passages from both passages.json and passages/*.json are loaded
     expect(pack.passagesById['pg-table-budget']).toBeDefined();
     expect(pack.passagesById['pg-table-2']).toBeDefined();
+    expect(pack.passagesById['pg-table-ocsc-sales']).toBeDefined();
     expect(pack.passagesById['pg-symbol-set2']).toBeDefined();
     expect(pack.passagesById['pg-en-dialogue-2']).toBeDefined();
 
@@ -30,9 +31,9 @@ describe('Exam Pack registry and Zod schemas', () => {
     const english = pack.questions.filter((q) => q.subject === 'english');
     const civics = pack.questions.filter((q) => q.subject === 'civics');
 
-    expect(analytical).toHaveLength(250);
-    expect(english).toHaveLength(125);
-    expect(civics).toHaveLength(125);
+    expect(analytical).toHaveLength(450);
+    expect(english).toHaveLength(190);
+    expect(civics).toHaveLength(190);
 
     for (const q of civics) {
       expect(q.references.length).toBeGreaterThanOrEqual(1);
@@ -80,5 +81,45 @@ describe('Exam Pack registry and Zod schemas', () => {
       version: 1,
     });
     expect(outOfRangeAnswer.success).toBe(false);
+  });
+
+  it('accepts safe self-contained figureSvg and rejects unsafe SVG markup', () => {
+    const baseQuestion = {
+      id: 'q-svg-test',
+      packId: 'pak-kor',
+      subject: 'analytical',
+      topic: 'number-series',
+      subtopic: 'อนุกรมรูปภาพ',
+      difficulty: 1 as const,
+      type: 'single-choice' as const,
+      stem: 'รูปถัดไปมีกี่จุด',
+      choices: ['1', '2', '3', '4'],
+      answer: 3,
+      explanation: 'จำนวนจุดเพิ่มขึ้นทีละ 1 จุดในแต่ละรูป จึงได้ 4 จุด',
+      references: [],
+      tags: ['analytical', 'number-series'],
+      source: 'original' as const,
+      reviewStatus: 'verified' as const,
+      version: 1,
+    };
+
+    const validSvg = QuestionSchema.safeParse({
+      ...baseQuestion,
+      figureSvg:
+        "<svg viewBox='0 0 100 40' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='วงกลม'><circle cx='20' cy='20' r='8' stroke='currentColor'/></svg>",
+    });
+    expect(validSvg.success).toBe(true);
+
+    const scriptSvg = QuestionSchema.safeParse({
+      ...baseQuestion,
+      figureSvg: '<svg><script>alert(1)</script></svg>',
+    });
+    expect(scriptSvg.success).toBe(false);
+
+    const handlerSvg = QuestionSchema.safeParse({
+      ...baseQuestion,
+      figureSvg: '<svg onload="alert(1)"><circle cx="10" cy="10" r="5"/></svg>',
+    });
+    expect(handlerSvg.success).toBe(false);
   });
 });
